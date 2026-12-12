@@ -34,7 +34,8 @@
   let ogImage = '';
   if ((is_post() || is_page()) && page.content) {
     const imgMatch = page.content.match(/<img[^>]+src="([^"]+)"/);
-    if (imgMatch) ogImage = full_url_for(imgMatch[1]);
+    // Post asset paths already include the Pages subdirectory.
+    if (imgMatch) ogImage = new URL(imgMatch[1], canonicalUrl).href;
   }
 
   /* ---- feed ---- */
@@ -52,10 +53,10 @@
     page.content.indexOf('$') !== -1;
 
   /* ---- nav ---- */
-  const currentPath = '/' + (page.path || '').replace(/index\.html$/, '');
+  const currentPath = url_for(page.path || '/').replace(/index\.html$/, '');
   const isCurrentNav = (target) => {
     const t = url_for(target);
-    if (t === '/') return currentPath === '/';
+    if (t === url_for('/')) return currentPath === t;
     return currentPath === t || currentPath.startsWith(t.replace(/\/$/, '') + '/');
   };
 %>

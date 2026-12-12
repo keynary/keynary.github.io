@@ -7,6 +7,11 @@ const projectRoot = path.resolve(__dirname, '..');
 const publicRoot = path.join(projectRoot, 'public');
 const postsRoot = path.join(projectRoot, 'source', '_posts');
 const problems = [];
+// Pass the deployed Pages URL to catch builds for the wrong host or subdirectory.
+const siteConfig = fs.readFileSync(path.join(projectRoot, '_config.yml'), 'utf8');
+const configuredUrl = siteConfig.match(/^url:\s*['"]?([^\s'"]+)/m)?.[1];
+const site = new URL(process.env.PAGES_URL || configuredUrl);
+if (!site.pathname.endsWith('/')) site.pathname += '/';
 
 function walk(directory, predicate = () => true) {
   if (!fs.existsSync(directory)) return [];
@@ -52,21 +57,29 @@ function validatePost(postPath) {
 }
 
 function localTargetExists(htmlPath, rawReference) {
-  if (!rawReference || /^(?:[a-z]+:|\/\/|#)/i.test(rawReference)) return true;
+  if (!rawReference || rawReference.startsWith('#')) return true;
+  // Some older notes include editor deep links or pasted social sharing text.
+  // This is a site-routing check, not a validator for external links.
+  if (/^(?:[a-z]+:|\/\/)/i.test(rawReference) &&
+      !rawReference.includes(site.host) && !rawReference.includes('stoic-yang.github.io')) return true;
 
   let url;
   try {
     const relativeHtml = path.relative(publicRoot, htmlPath).split(path.sep).join('/');
-    url = new URL(rawReference, `https://local.invalid/${relativeHtml}`);
+    url = new URL(rawReference, new URL(relativeHtml, site));
   } catch {
     return false;
   }
 
-  let pathname;
+  if (url.hostname === 'stoic-yang.github.io') return false;
+  if (url.origin !== site.origin) return true;
+  if (url.pathname === site.pathname.slice(0, -1)) url.pathname += '/';
+  if (!url.pathname.startsWith(site.pathname)) return false;
+  let pathname = '/' + url.pathname.slice(site.pathname.length);
   try {
-    pathname = decodeURIComponent(url.pathname);
+    pathname = decodeURIComponent(pathname);
   } catch {
-    pathname = url.pathname;
+    return false;
   }
 
   const candidate = path.resolve(publicRoot, `.${pathname}`);
@@ -76,7 +89,7 @@ function localTargetExists(htmlPath, rawReference) {
   if (pathname.endsWith('/') || !path.extname(candidate)) {
     targets.push(path.join(candidate, 'index.html'));
   }
-  return targets.some(target => fs.existsSync(target));
+  return targets.some(target => fs.statSync(target, { throwIfNoEntry: false })?.isFile());
 }
 
 if (!fs.existsSync(publicRoot)) {
@@ -90,6 +103,16 @@ const htmlFiles = walk(publicRoot, file => path.extname(file) === '.html');
 const attributePattern = /\b(?:href|src)=(?:"([^"]+)"|'([^']+)')/g;
 for (const htmlPath of htmlFiles) {
   const html = fs.readFileSync(htmlPath, 'utf8');
+  const relative = path.relative(publicRoot, htmlPath).split(path.sep).join('/');
+  const expected = new URL(relative.replace(/(^|\/)index\.html$/, '$1'), site);
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (!canonical || decodeURI(canonical) !== decodeURI(expected.href)) {
+    problems.push(relative + ' 的规范链接与发布地址不一致 ' + canonical);
+  }
+  const image = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  if (image && !localTargetExists(htmlPath, image)) {
+    problems.push(relative + ' 的分享图片地址无效 ' + image);
+  }
   let match;
   while ((match = attributePattern.exec(html))) {
     const reference = match[1] || match[2];
@@ -97,6 +120,18 @@ for (const htmlPath of htmlFiles) {
       problems.push(`${path.relative(projectRoot, htmlPath)}: 本地引用不存在 ${reference}`);
     }
   }
+}
+
+const feedPath = path.join(publicRoot, 'atom.xml');
+if (fs.existsSync(feedPath)) {
+  const feed = fs.readFileSync(feedPath, 'utf8');
+  for (const [, href] of feed.matchAll(/<link\b[^>]*\bhref="([^"]+)"/g)) {
+    if (new URL(href).origin !== site.origin || !localTargetExists(feedPath, href)) {
+      problems.push('订阅源中的站内地址无效 ' + href);
+    }
+  }
+} else {
+  problems.push('缺少 atom.xml 订阅源');
 }
 
 if (fs.existsSync(path.join(publicRoot, '1970'))) {

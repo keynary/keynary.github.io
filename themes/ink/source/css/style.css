@@ -476,6 +476,8 @@ main.container {
 
 .post-list-item {
   position: relative;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 25px 28px 28px;
   border: 1px solid var(--line);
   border-radius: 18px;

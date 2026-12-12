@@ -8,7 +8,7 @@ language: zh-CN
 timezone: Asia/Shanghai
 
 # URL
-url: https://stoic-yang.github.io/
+url: https://keynary.github.io/
 permalink: :year/:month/:day/:title/
 pretty_urls:
   trailing_index: true

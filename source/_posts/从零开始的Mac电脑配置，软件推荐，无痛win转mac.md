@@ -13,11 +13,11 @@ zhihu_id: "2002864664279786218"
 
 用 kitty 单纯就是因为 kitty 可以做到 neovide 的光标光滑移动的效果，虽然对实际编程没有太多作用吧，但光标晃来晃去的就会给我一种我写代码很快的感觉（）
 
-我的 kitty 配置：[https://github.com/stoic-yang/kitty](https://github.com/stoic-yang/kitty)
+我的 kitty 配置：[https://github.com/keynary/kitty](https://github.com/keynary/kitty)
 
 fish 的话，我觉得 fish 自带的补全和颜色要比 zsh 好很多，但我对 fish 的理解还比较浅显，觉得比 zsh 好用所以就用了，配置插件也非常简单
 
-我的 fish 配置：[https://github.com/stoic-yang/fish](https://github.com/stoic-yang/fish)
+我的 fish 配置：[https://github.com/keynary/fish](https://github.com/keynary/fish)
 
 ![](2002864664279786218-01.png)
 
@@ -49,7 +49,7 @@ neovim 还能直接实践你的一些想法，比如：
 
 我是真的喜欢这一套只用快捷键做任何事情的哲学，可能不会比鼠标快太多，写代码的效率可能更大程度上取决于一个人其他的能力，但这套哲学可以让你减少不少重复性的工作，让你在写代码的过程中变得更加轻松，更容易享受于纯粹的 coding
 
-我的neovim配置（在 lazyvim 上魔改的）：[https://github.com/stoic-yang/nvim](https://github.com/stoic-yang/nvim)
+我的neovim配置（在 lazyvim 上魔改的）：[https://github.com/keynary/nvim](https://github.com/keynary/nvim)
 
 下面是一些其他开发以外的，我觉得好用的软件：
 

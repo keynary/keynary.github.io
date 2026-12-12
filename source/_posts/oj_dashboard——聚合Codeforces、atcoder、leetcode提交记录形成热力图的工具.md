@@ -23,4 +23,4 @@ zhihu_id: "2012655494389597455"
 
 更详细的使用方法，你可以在这个项目的仓库里找到，这里就不多赘述了
 
-地址：[https://github.com/stoic-yang/oj\_dashboard](https://github.com/stoic-yang/oj_dashboard)
+地址：[https://github.com/keynary/oj\_dashboard](https://github.com/keynary/oj_dashboard)
