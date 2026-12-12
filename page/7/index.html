@@ -14,16 +14,21 @@
         : (media.matches ? 'dark' : 'light');
       var root = document.documentElement;
       root.setAttribute('data-theme', theme);
-      if (!stored && media.addEventListener) {
+      try {
+        var size = localStorage.getItem('ink-size');
+        if (size === 'small' || size === 'large') root.dataset.size = size;
+      } catch (e) {}
+      if (media.addEventListener) {
         media.addEventListener('change', function (event) {
+          try { if (localStorage.getItem('ink-theme')) return; } catch (e) {}
           root.setAttribute('data-theme', event.matches ? 'dark' : 'light');
           var meta = document.getElementById('meta-theme-color');
-          if (meta) meta.content = event.matches ? '#141519' : '#f6f5f2';
+          if (meta) meta.content = event.matches ? '#1c1b19' : '#faf8f1';
         });
       }
       document.addEventListener('DOMContentLoaded', function () {
         var meta = document.getElementById('meta-theme-color');
-        if (meta && root.getAttribute('data-theme') === 'dark') meta.content = '#141519';
+        if (meta && root.getAttribute('data-theme') === 'dark') meta.content = '#1c1b19';
       });
     })();
   </script>
@@ -31,7 +36,7 @@
   <meta name="description" content="stay hungry, stay foolish">
   <meta name="author" content="keynary">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f5f2" id="meta-theme-color">
+  <meta name="theme-color" content="#faf8f1" id="meta-theme-color">
   <link rel="canonical" href="https://keynary.github.io/page/7/">
   <meta property="og:site_name" content="keynary">
   <meta property="og:title" content="keynary · 第 7 页">
@@ -43,263 +48,271 @@
     <meta name="twitter:card" content="summary">
   
   
-  <link rel="icon" href="/images/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/art/plane.svg">
   
     <link rel="alternate" type="application/atom+xml" title="keynary" href="/atom.xml">
   
   
-  <link rel="stylesheet" href="/css/style.css?v=20261212-pages">
+  <link rel="stylesheet" href="/css/style.css?v=20261213-magazine">
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body class="site-shell">
   <a class="skip-link" href="#main">跳到正文</a>
 
-  <div class="ambient-background" aria-hidden="true">
-    <span class="ambient-glow ambient-glow--pointer"></span>
-    <span class="ambient-glow ambient-glow--blue"></span>
-    <span class="ambient-glow ambient-glow--warm"></span>
-  </div>
-
   <header class="site-header">
     <div class="container header-inner">
-      <a class="site-title" href="/">keynary</a>
+      <a class="site-title" href="/">keynary<img src="/art/plane.svg" width="34" height="23" alt=""></a>
       <div class="header-tools">
         <nav class="site-nav" aria-label="主导航">
           
-            <a href="/">首页</a>
+            <a href="/" aria-current="page">首页</a>
           
             <a href="/archives/">归档</a>
           
             <a href="/about/">关于</a>
           
         </nav>
-        <button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <button class="search-toggle" type="button" aria-label="搜索文章" title="搜索文章 (⌘ K / Ctrl K)" aria-haspopup="dialog" hidden>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
+          <kbd>⌘ K</kbd>
+        </button>
+        <button hidden class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <circle cx="12" cy="12" r="4.4"></circle>
             <path d="M12 2.8v2.2M12 19v2.2M2.8 12h2.2M19 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"></path>
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"></path>
           </svg>
         </button>
       </div>
     </div>
+    
   </header>
 
   <main class="container" id="main">
     
 
-<section class="post-list" aria-label="文章列表">
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2025-02-21T13:23:22.000Z">2025-02-21</time>
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <a class="item-category" href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>1.0k 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2025/02/21/%E4%B9%94%E5%B8%83%E6%96%AF%E4%BC%A0/">乔布斯传</a>
-      </h2>
-      
-      
-        <p>第一次认识乔布斯是在YouTube上无意看到了他的演讲，”stay foolish，stay hungry”这句话在我看完他在斯坦福大学（2005）毕业典礼演讲后变成了我的座右铭，他平静地叙述了关于自己的三个故事，却以饱满的情感打动了我，从此我便对乔布斯产生了浓厚的兴趣。不过我当时对他的了解也...</p>
-      
-    </article>
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2025-02-05T16:48:16.000Z">2025-02-06</time>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>2.0k 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2025/02/06/%E8%87%B4%E9%AB%98%E4%B8%AD%E7%94%9F%E2%80%94%E2%80%94%E5%9C%A8%E8%8D%92%E8%AF%9E%E7%9A%84%E4%B8%96%E7%95%8C%E9%87%8C%E4%BD%A0%E8%A6%81%E6%88%90%E4%B8%BA%E8%87%AA%E5%B7%B1%E7%9A%84%E8%8B%B1%E9%9B%84/">致高中生——在荒诞的世界里你要成为自己的英雄</a>
-      </h2>
-      
-      
-        <p>有时候，高中生活的布景会突然坍塌。6:50起床，7:10早读, 2 小时课，泡面， 2 小时课， 20 分钟午饭，1 个小时午睡，3 小时课，20 分钟晚饭，4 个小时考试自习，回家。周一、周二、周三、周四、周五、周日，期中期末，月考周考，质检考，全是同样的节奏，在大多数时间里，这条路你会走得...</p>
-      
-    </article>
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2025-02-04T03:27:46.000Z">2025-02-04</time>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>2.0k 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2025/02/04/data100%20lecture6%20%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F/">data100 lecture6 正则表达式</a>
-      </h2>
-      
-      
-        <p>lab01 q2 py的基础知识：指数计算用** total = x**2 + x**3 $total &amp;#x3D; x^2 + x^3$ 用np的数组相加，对应序号的数相加，然后输出一个新的数组 q3a $$ $$f’(x) &amp;#x3D; 2x $$f’(x)|_{x&amp;#x3D;0}&amp;#x3...</p>
-      
-    </article>
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2025-01-24T16:28:27.000Z">2025-01-25</time>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>446 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2025/01/25/2025-1-24/">2025-1-24</a>
-      </h2>
-      
-      
-        <p>代办事项 [ ] anki英语 [x] 每晚复盘 ✅ 2025-01-25 时间统计计算机学习:: 4h 学业:: 睡眠:: 8h41m reflection状态相对于前两周是最好的一天，不过确实是还有很多需要改进的地方 今天把Javaweb速通完了最后一部分，明天复习和整理结课Javaweb...</p>
-      
-    </article>
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2025-01-24T16:00:00.000Z">2025-01-25</time>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>363 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2025/01/25/hello-world/">Hello World</a>
-      </h2>
-      
-      
-        <p>Welcome to Hexo! This is your very first post. Check documentation for more info. If you get any problems when using Hexo, you can find the answer ...</p>
-      
-    </article>
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2025-01-21T17:03:42.000Z">2025-01-22</time>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>326 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2025/01/22/2025-1-21/">2025-1-21</a>
-      </h2>
-      
-      
-        <p>代办事项 [ ] anki英语 [ x ] 每晚复盘 [ ] 考研阅读一篇 [ ] 项目登入界面 [ ] 线代一套真题 [ ] 乔布斯传 时间统计计算机学习:: 2h 学业:: 睡眠:: 8h reflection时间真的不够用的朋友 ，今天上午去剪了头发，中午去吃席了，下午睡觉和背朋友邀请去...</p>
-      
-    </article>
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2025-01-21T15:43:19.000Z">2025-01-21</time>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>1.4k 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2025/01/21/2025-1-20/">2025-1-20</a>
-      </h2>
-      
-      
-        <p>昨天忘记打卡了，总结复盘是有做的 代办事项 [ ] anki英语 [x] 每晚复盘 [ ] 继续学习前端，把剩下的前端基础学完 时间统计计算机学习:: 1.5h 学业:: 睡眠:: 7h 信息流:: 4h 聊天:: 4h reflection今天回家跟鹏哥聊了几个小时的天——只学技术可能会丢失...</p>
-      
-    </article>
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2025-01-19T15:32:55.000Z">2025-01-19</time>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>258 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2025/01/19/2025-1-19/">2025-1-19</a>
-      </h2>
-      
-      
-        <p>review 今天实现的主页：什么才是真正的主页？. png 里面的统计图都是我画的(小声ai写的 今天主要是重新翻新了一下obsidian，新学习了好多插件的使用，给自己配了一个工作主页，然后最主要的是看了一下画图，我自己本身没有画，全找ai代画的，我怀疑我要是一直这样下去，这个代码能力要废...</p>
-      
-    </article>
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2025-01-14T14:46:51.000Z">2025-01-14</time>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>290 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2025/01/14/2025-1-14/">2025-1-14</a>
-      </h2>
-      
-      
-        <p>需要补交一下线代第七周的作业，第十周补交 这也太痛苦了，英语和数学的联合打击 ，要死了的感觉 先突破数学和英语才是真的，哎哎 今天把线代剩下的内容速通了，明天开始刷题 data100 lab01 + data100 lec3 pandas基础知识回顾+latex练习 英语anki卡组打卡 明天...</p>
-      
-    </article>
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2025-01-09T13:55:31.000Z">2025-01-09</time>
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <a class="item-category" href="/categories/summary/">summary</a>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>6.5k 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2025/01/09/2024%E5%9B%9E%E9%A1%BE%E4%B8%8E2025%E7%9A%84%E6%9C%BA%E9%81%87%E4%B8%8E%E6%8C%91%E6%88%98/">2024回顾与2025的机遇与挑战</a>
-      </h2>
-      
-      
-        <p>思来想去，还是要好好回忆一下这一对我来说有这非凡意义的一年，如果没有好好记录，以后忘记了，这大概会是我很大的损失。写这样的回顾的意义也不仅仅是记录过去的一年，更是跟自己的心灵对话，寻觅过去的自己，重新去解读过去的自己，与过去的自己和解，写这篇文章的目的大抵如此。 高考前后以及暑假虚无主义我对 ...</p>
-      
-    </article>
-  
-</section>
+  <header class="page-header"><h1>文章</h1><p>第 7 页，共 9 页</p></header>
 
-<nav class="pagination" aria-label="分页">
-  <a class="extend prev" rel="prev" href="/page/6/">←</a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/5/">5</a><a class="page-number" href="/page/6/">6</a><span class="page-number current">7</span><a class="page-number" href="/page/8/">8</a><a class="page-number" href="/page/9/">9</a><a class="extend next" rel="next" href="/page/8/">→</a>
-</nav>
+
+<div class="contents">
+  <section class="post-list" aria-labelledby="latest">
+    <header class="section-title">
+      <h2 id="latest">往期文章</h2>
+      <a class="topic-jump" href="#picks">专题选读 ↓</a>
+      <a class="archive-link" href="/archives/">全部 87 篇 <span aria-hidden="true">↗</span></a>
+    </header>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2025-02-21T13:23:22.000Z">2025.02.21</time>
+          <span>3 分钟</span>
+          <span><a href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a></span>
+        </div>
+        <h3><a href="/2025/02/21/%E4%B9%94%E5%B8%83%E6%96%AF%E4%BC%A0/">乔布斯传</a></h3>
+        
+        <p>第一次认识乔布斯是在YouTube上无意看到了他的演讲，”stay foolish，stay hungry”这句话在我看…</p>
+      </article>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2025-02-05T16:48:16.000Z">2025.02.06</time>
+          <span>5 分钟</span>
+          
+        </div>
+        <h3><a href="/2025/02/06/%E8%87%B4%E9%AB%98%E4%B8%AD%E7%94%9F%E2%80%94%E2%80%94%E5%9C%A8%E8%8D%92%E8%AF%9E%E7%9A%84%E4%B8%96%E7%95%8C%E9%87%8C%E4%BD%A0%E8%A6%81%E6%88%90%E4%B8%BA%E8%87%AA%E5%B7%B1%E7%9A%84%E8%8B%B1%E9%9B%84/">致<span class="word">高中生</span>——在<span class="word">荒诞</span>的<span class="word">世界</span>里<span class="word">你要</span><span class="word">成为</span><span class="word">自己</span>的<span class="word">英雄</span></a></h3>
+        
+        <p>有时候，高中生活的布景会突然坍塌。6:50起床，7:10早读, 2 小时课，泡面， 2 小时课， 20 分钟午饭，1 个…</p>
+      </article>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2025-02-04T03:27:46.000Z">2025.02.04</time>
+          <span>5 分钟</span>
+          
+        </div>
+        <h3><a href="/2025/02/04/data100%20lecture6%20%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F/">data100 lecture6 <span class="word">正则</span><span class="word">表达</span>式</a></h3>
+        
+        <p>lab01 q2 py的基础知识：指数计算用** $total = x^2 + x^3$ 用np的数组相加，对应序号的数…</p>
+      </article>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2025-01-24T16:28:27.000Z">2025.01.25</time>
+          <span>1 分钟</span>
+          
+        </div>
+        <h3><a href="/2025/01/25/2025-1-24/">2025-1-24</a></h3>
+        
+        <p>代办事项 [ ] anki英语 [x] 每晚复盘 ✅ 2025-01-25 计算机学习:: 4h 学业:: 睡眠:: 8…</p>
+      </article>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2025-01-24T16:00:00.000Z">2025.01.25</time>
+          <span>1 分钟</span>
+          
+        </div>
+        <h3><a href="/2025/01/25/hello-world/">Hello World</a></h3>
+        
+        <p>Welcome to Hexo! This is your very first post. Check documen…</p>
+      </article>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2025-01-21T17:03:42.000Z">2025.01.22</time>
+          <span>1 分钟</span>
+          
+        </div>
+        <h3><a href="/2025/01/22/2025-1-21/">2025-1-21</a></h3>
+        
+        <p>[ ] anki英语 [ x ] 每晚复盘 [ ] 考研阅读一篇 [ ] 项目登入界面 [ ] 线代一套真题 [ ] 乔…</p>
+      </article>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2025-01-21T15:43:19.000Z">2025.01.21</time>
+          <span>3 分钟</span>
+          
+        </div>
+        <h3><a href="/2025/01/21/2025-1-20/">2025-1-20</a></h3>
+        
+        <p>昨天忘记打卡了，总结复盘是有做的 [ ] anki英语 [x] 每晚复盘 [ ] 继续学习前端，把剩下的前端基础学完 计…</p>
+      </article>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2025-01-19T15:32:55.000Z">2025.01.19</time>
+          <span>1 分钟</span>
+          
+        </div>
+        <h3><a href="/2025/01/19/2025-1-19/">2025-1-19</a></h3>
+        
+        <p>review 今天实现的主页：什么才是真正的主页？</p>
+      </article>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2025-01-14T14:46:51.000Z">2025.01.14</time>
+          <span>1 分钟</span>
+          
+        </div>
+        <h3><a href="/2025/01/14/2025-1-14/">2025-1-14</a></h3>
+        
+        <p>需要补交一下线代第七周的作业，第十周补交 这也太痛苦了，英语和数学的联合打击 ，要死了的感觉 先突破数学和英语才是真的…</p>
+      </article>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2025-01-09T13:55:31.000Z">2025.01.09</time>
+          <span>16 分钟</span>
+          <span><a href="/categories/summary/">summary</a></span>
+        </div>
+        <h3><a href="/2025/01/09/2024%E5%9B%9E%E9%A1%BE%E4%B8%8E2025%E7%9A%84%E6%9C%BA%E9%81%87%E4%B8%8E%E6%8C%91%E6%88%98/">2024<span class="word">回顾</span>与2025的<span class="word">机遇</span>与<span class="word">挑战</span></a></h3>
+        
+        <p>思来想去，还是要好好回忆一下这一对我来说有这非凡意义的一年，如果没有好好记录，以后忘记了，这大概会是我很大的损失。</p>
+      </article>
+    
+    <nav class="pagination" aria-label="分页">
+      <a class="extend prev" rel="prev" href="/page/6/">←</a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/6/">6</a><span class="page-number current">7</span><a class="page-number" href="/page/8/">8</a><a class="page-number" href="/page/9/">9</a><a class="extend next" rel="next" href="/page/8/">→</a>
+    </nav>
+  </section>
+
+  <aside class="topics" aria-labelledby="picks">
+    <header class="section-title">
+      <h2 id="picks">专题选读</h2>
+      <svg width="27" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M14 6Q8 2 2 4v15q6-2 12 2 6-4 12-2V4q-6-2-12 2v15M18 13V3l4-1v10l-2-1z"/></svg>
+    </header>
+    
+      <details class="topic">
+        <summary>
+          <i aria-hidden="true">01</i>
+          <strong>课题组手记</strong>
+          <small>3 篇</small>
+        </summary>
+        <ol>
+          
+            <li><a href="/2026/02/22/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E5%AD%A6%E6%A0%A1%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C(1)/">大二被预制进学校课题组打工是什么体验(1)</a></li>
+          
+            <li><a href="/2026/02/22/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E5%AD%A6%E6%A0%A1%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C%EF%BC%882%EF%BC%89/">大二被预制进学校课题组打工是什么体验（2）</a></li>
+          
+            <li><a href="/2026/04/13/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C%EF%BC%883%EF%BC%89/">大二被预制进课题组打工是什么体验（3）</a></li>
+          
+        </ol>
+      </details>
+    
+      <details class="topic">
+        <summary>
+          <i aria-hidden="true">02</i>
+          <strong>大学纪事</strong>
+          <small>5 篇</small>
+        </summary>
+        <ol>
+          
+            <li><a href="/2024/11/13/%E5%A4%A7%E4%B8%80%E7%A7%8B%E5%AD%A3%E5%9B%9E%E9%A1%BE/">大一秋季回顾</a></li>
+          
+            <li><a href="/2025/09/07/%E5%A4%A7%E4%B8%80%E5%9B%9E%E5%BF%86%E5%BD%95/">大一下回忆录</a></li>
+          
+            <li><a href="/2025/11/16/2025%E5%B9%B411%E6%9C%8816%E6%97%A5%E2%80%94%E2%80%94%E9%93%A9%E7%BE%BD%E5%8D%97%E4%BA%AC%EF%BC%8C%E4%BA%94%E5%AD%A6%E6%9C%9F%E7%8E%8B%E6%9C%9D/">2025年11月16日——铩羽南京，五学期王朝</a></li>
+          
+            <li><a href="/2025/11/24/2025%E5%B9%B411%E6%9C%8824%E6%97%A5%E2%80%94%E2%80%94ICPC%E4%B8%8A%E6%B5%B7%E7%AB%99%E5%BF%97%E6%84%BF%E8%80%85/">2025年11月24日——ICPC上海站志愿者</a></li>
+          
+            <li><a href="/2025/08/15/%E5%BD%92%E4%B9%A1%E4%B8%80%E5%91%A8%E5%B0%8F%E8%AE%B0/">归乡一周小记</a></li>
+          
+        </ol>
+      </details>
+    
+      <details class="topic">
+        <summary>
+          <i aria-hidden="true">03</i>
+          <strong>工具与折腾</strong>
+          <small>4 篇</small>
+        </summary>
+        <ol>
+          
+            <li><a href="/2026/03/13/ActivityWatch%E8%87%AA%E5%8A%A8%E5%8C%96%E6%97%B6%E9%97%B4%E8%AE%B0%E5%BD%95%E4%BD%93%E7%B3%BB/">ActivityWatch自动化时间记录体系</a></li>
+          
+            <li><a href="/2026/03/04/oj_dashboard%E2%80%94%E2%80%94%E8%81%9A%E5%90%88Codeforces%E3%80%81atcoder%E3%80%81leetcode%E6%8F%90%E4%BA%A4%E8%AE%B0%E5%BD%95%E5%BD%A2%E6%88%90%E7%83%AD%E5%8A%9B%E5%9B%BE%E7%9A%84%E5%B7%A5%E5%85%B7/">oj_dashboard——聚合Codeforces、atcoder、leetcode提交记录形成热力图的工具</a></li>
+          
+            <li><a href="/2025/03/10/obsidian+hexo%E7%AC%94%E8%AE%B0%E6%B5%81/">obsidian+hexo笔记流</a></li>
+          
+            <li><a href="/2026/02/05/%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84Mac%E7%94%B5%E8%84%91%E9%85%8D%E7%BD%AE%EF%BC%8C%E8%BD%AF%E4%BB%B6%E6%8E%A8%E8%8D%90%EF%BC%8C%E6%97%A0%E7%97%9Bwin%E8%BD%ACmac/">从零开始的Mac电脑配置，软件推荐，无痛win转mac</a></li>
+          
+        </ol>
+      </details>
+    
+      <details class="topic">
+        <summary>
+          <i aria-hidden="true">04</i>
+          <strong>读书札记</strong>
+          <small>4 篇</small>
+        </summary>
+        <ol>
+          
+            <li><a href="/2024/10/24/%E7%99%BD%E5%A4%9C%E8%A1%8C/">白夜行</a></li>
+          
+            <li><a href="/2024/11/13/%E8%A7%A3%E5%BF%A7%E6%9D%82%E8%B4%A7%E5%BA%97/">解忧杂货店</a></li>
+          
+            <li><a href="/2025/02/21/%E4%B9%94%E5%B8%83%E6%96%AF%E4%BC%A0/">乔布斯传</a></li>
+          
+            <li><a href="/2025/03/18/%E4%BA%BA%E6%9C%88%E7%A5%9E%E8%AF%9D/">人月神话</a></li>
+          
+        </ol>
+      </details>
+    
+    <button class="shuffle" type="button" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2c5 0 8 14 13 14h3m-3-3 3 3-3 3M3 19h2c5 0 8-14 13-14h3m-3-3 3 3-3 3"/></svg>
+      随手翻一篇
+    </button>
+  </aside>
+</div>
 
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© 2026 keynary</span>
+      <i>stay hungry, stay foolish</i>
       <nav class="footer-links" aria-label="页脚链接">
         
           <a href="/atom.xml">RSS</a>
@@ -312,13 +325,24 @@
   </footer>
 
   <button class="back-top" type="button" aria-label="回到顶部" title="回到顶部" hidden>
-    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"></path>
     </svg>
   </button>
 
-  <script src="/js/ambient.js?v=20261212-pages"></script>
-  <script defer src="/js/main.js?v=20261212-pages"></script>
+  <dialog class="search" aria-label="站内搜索" data-index="/search.json?v=20261213-magazine">
+  <div class="search-bar">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
+    <input type="search" aria-label="搜索标题或正文" placeholder="搜索标题或正文" autocomplete="off" maxlength="160" autofocus>
+    <button type="button" class="close" aria-label="关闭搜索">关闭</button>
+  </div>
+  <p class="search-status" role="status"></p>
+  <ol class="results" aria-label="搜索结果"></ol>
+  <footer><span>↑ ↓ 选择　↵ 阅读　Esc 关闭</span><a href="/archives/">浏览归档 ↗</a></footer>
+</dialog>
+
+  <script defer src="/js/search.js?v=20261213-magazine"></script>
+  <script defer src="/js/main.js?v=20261213-magazine"></script>
   
 </body>
 </html>

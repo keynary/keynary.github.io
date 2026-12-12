@@ -14,16 +14,21 @@
         : (media.matches ? 'dark' : 'light');
       var root = document.documentElement;
       root.setAttribute('data-theme', theme);
-      if (!stored && media.addEventListener) {
+      try {
+        var size = localStorage.getItem('ink-size');
+        if (size === 'small' || size === 'large') root.dataset.size = size;
+      } catch (e) {}
+      if (media.addEventListener) {
         media.addEventListener('change', function (event) {
+          try { if (localStorage.getItem('ink-theme')) return; } catch (e) {}
           root.setAttribute('data-theme', event.matches ? 'dark' : 'light');
           var meta = document.getElementById('meta-theme-color');
-          if (meta) meta.content = event.matches ? '#141519' : '#f6f5f2';
+          if (meta) meta.content = event.matches ? '#1c1b19' : '#faf8f1';
         });
       }
       document.addEventListener('DOMContentLoaded', function () {
         var meta = document.getElementById('meta-theme-color');
-        if (meta && root.getAttribute('data-theme') === 'dark') meta.content = '#141519';
+        if (meta && root.getAttribute('data-theme') === 'dark') meta.content = '#1c1b19';
       });
     })();
   </script>
@@ -31,7 +36,7 @@
   <meta name="description" content="stay hungry, stay foolish">
   <meta name="author" content="keynary">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f5f2" id="meta-theme-color">
+  <meta name="theme-color" content="#faf8f1" id="meta-theme-color">
   <link rel="canonical" href="https://keynary.github.io/">
   <meta property="og:site_name" content="keynary">
   <meta property="og:title" content="keynary">
@@ -40,31 +45,23 @@
   <meta property="og:url" content="https://keynary.github.io/">
   <meta property="og:locale" content="zh_CN">
   
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://keynary.github.io/art/open-book.webp">
+    <meta name="twitter:card" content="summary_large_image">
   
   
-  <link rel="icon" href="/images/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/art/plane.svg">
   
     <link rel="alternate" type="application/atom+xml" title="keynary" href="/atom.xml">
   
   
-  <link rel="stylesheet" href="/css/style.css?v=20261212-pages">
+  <link rel="stylesheet" href="/css/style.css?v=20261213-magazine">
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body class="site-shell">
   <a class="skip-link" href="#main">跳到正文</a>
 
-  <div class="ambient-background" aria-hidden="true">
-    <span class="ambient-glow ambient-glow--pointer"></span>
-    <span class="ambient-glow ambient-glow--blue"></span>
-    <span class="ambient-glow ambient-glow--warm"></span>
-  </div>
-
   <header class="site-header">
     <div class="container header-inner">
-      <a class="site-title" href="/">keynary</a>
+      <a class="site-title" href="/">keynary<img src="/art/plane.svg" width="34" height="23" alt=""></a>
       <div class="header-tools">
         <nav class="site-nav" aria-label="主导航">
           
@@ -75,233 +72,252 @@
             <a href="/about/">关于</a>
           
         </nav>
-        <button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <button class="search-toggle" type="button" aria-label="搜索文章" title="搜索文章 (⌘ K / Ctrl K)" aria-haspopup="dialog" hidden>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
+          <kbd>⌘ K</kbd>
+        </button>
+        <button hidden class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <circle cx="12" cy="12" r="4.4"></circle>
             <path d="M12 2.8v2.2M12 19v2.2M2.8 12h2.2M19 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"></path>
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"></path>
           </svg>
         </button>
       </div>
     </div>
+    
   </header>
 
   <main class="container" id="main">
     
-  <section class="home-hero">
-    <h1 class="visually-hidden">keynary</h1>
-    <p class="hero-line">stay hungry, stay foolish</p>
+
+  <article class="cover">
+    <div class="cover-text">
+      <div class="cover-label">
+        <svg width="13" height="18" viewBox="0 0 13 18" fill="currentColor" aria-hidden="true"><path d="M0 0h13v18l-6.5-4L0 18z"/></svg>
+        卷首随笔
+        <time datetime="2025-09-06T16:00:00.000Z">2025.09.07</time>
+      </div>
+      <h1><a href="/2025/09/07/%E5%A4%A7%E4%B8%80%E5%9B%9E%E5%BF%86%E5%BD%95/">大一下回忆录</a></h1>
+      <p>从后往前看，过去以为的失败似乎并不尽然。</p>
+      <div class="cover-action">
+        <span class="read-on">阅读全文 <svg width="25" height="16" viewBox="0 0 25 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M0 8h24m-7-7 7 7-7 7"/></svg></span>
+        <span>约 7 分钟</span>
+      </div>
+    </div>
+    <img class="cover-art" src="/art/open-book.webp" alt="书页间的校园和写字的少年，稿纸在朱红的太阳下飞成一架纸飞机" width="1536" height="1024" fetchpriority="high">
+  </article>
+
+
+<div class="contents">
+  <section class="post-list" aria-labelledby="latest">
+    <header class="section-title">
+      <h2 id="latest">最近文章</h2>
+      <a class="topic-jump" href="#picks">专题选读 ↓</a>
+      <a class="archive-link" href="/archives/">全部 87 篇 <span aria-hidden="true">↗</span></a>
+    </header>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2026-05-18T10:36:36.000Z">2026.05.18</time>
+          <span>14 分钟</span>
+          
+        </div>
+        <h3><a href="/2026/05/18/CS231n%20Softmax%20%E5%88%86%E7%B1%BB%E5%99%A8%E4%B8%8E%E4%BA%A4%E5%8F%89%E7%86%B5%E6%A2%AF%E5%BA%A6%EF%BC%881%EF%BC%89/">CS231n Softmax <span class="word">分类器</span>与<span class="word">交叉熵</span><span class="word">梯度</span>（1）</a></h3>
+        
+        <p>从一张变量形状表出发，推一遍交叉熵的梯度，再用 NumPy 写出向量化版本。</p>
+      </article>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2026-04-13T14:32:37.000Z">2026.04.13</time>
+          <span>4 分钟</span>
+          
+        </div>
+        <h3><a href="/2026/04/13/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C%EF%BC%883%EF%BC%89/">大二被预制进<span class="word">课题组</span><span class="word">打工</span>是<span class="word">什么</span><span class="word">体验</span>（3）</a></h3>
+        
+        <p>退出课题组以后，再回头看大二这段做科研的日子。</p>
+      </article>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2026-03-25T15:50:25.000Z">2026.03.25</time>
+          <span>6 分钟</span>
+          
+        </div>
+        <h3><a href="/2026/03/25/CF2074EFG/">CF2074EFG</a></h3>
+        
+        <p>CF2074 的 E、F、G 三道题解，从生成随机数的几行代码写起。</p>
+      </article>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2026-03-16T12:32:41.000Z">2026.03.16</time>
+          <span>13 分钟</span>
+          
+        </div>
+        <h3><a href="/2026/03/16/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%EF%BC%9AMultimodalHD/"><span class="word">论文</span><span class="word">阅读</span>：MultimodalHD</a></h3>
+        
+        <p>当不同设备采集到不同的传感器数据，超维计算能怎样处理这些时间序列？</p>
+      </article>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2026-03-13T11:27:42.000Z">2026.03.13</time>
+          <span>1 分钟</span>
+          
+        </div>
+        <h3><a href="/2026/03/13/ActivityWatch%E8%87%AA%E5%8A%A8%E5%8C%96%E6%97%B6%E9%97%B4%E8%AE%B0%E5%BD%95%E4%BD%93%E7%B3%BB/">ActivityWatch<span class="word">自动</span>化<span class="word">时间</span><span class="word">记录</span><span class="word">体系</span></a></h3>
+        
+        <p>每切换一次任务就得手动计时，很难坚持。试着让电脑自己记下一天的轨迹。</p>
+      </article>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2026-03-13T05:21:25.000Z">2026.03.13</time>
+          <span>16 分钟</span>
+          
+        </div>
+        <h3><a href="/2026/03/13/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0%EF%BC%9AFedMultimodal%EF%BC%9AA%20Benchmark%20For%20Multimodal%20Federated%20Learning/"><span class="word">论文</span><span class="word">阅读</span>与<span class="word">复现</span>：FedMultimodal:A Benchmark For Multimodal Federated Learning</a></h3>
+        
+        <p>拆开一个多模态联邦学习基准，看数据怎样划分、特征如何融合，以及噪声带来的影响。</p>
+      </article>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2026-03-04T14:44:38.000Z">2026.03.04</time>
+          <span>1 分钟</span>
+          
+        </div>
+        <h3><a href="/2026/03/04/oj_dashboard%E2%80%94%E2%80%94%E8%81%9A%E5%90%88Codeforces%E3%80%81atcoder%E3%80%81leetcode%E6%8F%90%E4%BA%A4%E8%AE%B0%E5%BD%95%E5%BD%A2%E6%88%90%E7%83%AD%E5%8A%9B%E5%9B%BE%E7%9A%84%E5%B7%A5%E5%85%B7/">oj_dashboard——<span class="word">聚合</span>Codeforces、atcoder、leetcode<span class="word">提交</span><span class="word">记录</span><span class="word">形成</span><span class="word">热力</span>图的<span class="word">工具</span></a></h3>
+        
+        <p>在不同的 OJ 上刷题，也想留下一张完整的提交热力图。</p>
+      </article>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2026-02-22T10:19:56.000Z">2026.02.22</time>
+          <span>4 分钟</span>
+          
+        </div>
+        <h3><a href="/2026/02/22/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E5%AD%A6%E6%A0%A1%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C%EF%BC%882%EF%BC%89/">大二被预制进<span class="word">学校</span><span class="word">课题组</span><span class="word">打工</span>是<span class="word">什么</span><span class="word">体验</span>（2）</a></h3>
+        
+        <p>从一门课的作业到寒假的科研任务，记录初学计算机视觉的过程。</p>
+      </article>
+    
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="2026-02-22T05:21:55.000Z">2026.02.22</time>
+          <span>4 分钟</span>
+          
+        </div>
+        <h3><a href="/2026/02/22/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E5%AD%A6%E6%A0%A1%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C(1)/">大二被预制进<span class="word">学校</span><span class="word">课题组</span><span class="word">打工</span>是<span class="word">什么</span><span class="word">体验</span>(1)</a></h3>
+        
+        <p>打完 ICPC 回来，摆在面前的选择有科研、实习和绩点。</p>
+      </article>
+    
+    <nav class="pagination" aria-label="分页">
+      <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><span class="space">&hellip;</span><a class="page-number" href="/page/9/">9</a><a class="extend next" rel="next" href="/page/2/">→</a>
+    </nav>
   </section>
 
-
-<section class="post-list" aria-label="文章列表">
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2025-09-06T16:00:00.000Z">2025-09-07</time>
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <a class="item-category" href="/categories/%E9%9A%8F%E7%AC%94/">随笔</a>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>2.9k 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2025/09/07/%E5%A4%A7%E4%B8%80%E5%9B%9E%E5%BF%86%E5%BD%95/">大一下回忆录</a>
-      </h2>
-      
-      
-        <p>郁孤台下清江水，中间多少行人泪。 非常迟到的大一下总结复盘，我这里的大一下复盘涵盖的范围与一般的人所定义的有所不同，主要是源自于我校奇怪的学期制，其次是我希望这样定义，不然我的大一下很难看了，所以大概是 3-9 月的回顾与记录。 大一下简直是地狱开局，冬季学期的考试给了我当头一棒，大物 1 的...</p>
-      
-    </article>
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2026-05-18T10:36:36.000Z">2026-05-18</time>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>6.1k 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2026/05/18/CS231n%20Softmax%20%E5%88%86%E7%B1%BB%E5%99%A8%E4%B8%8E%E4%BA%A4%E5%8F%89%E7%86%B5%E6%A2%AF%E5%BA%A6%EF%BC%881%EF%BC%89/">CS231n Softmax 分类器与交叉熵梯度（1）</a>
-      </h2>
-      
-      
-        <p>Softmax 分类器与交叉熵梯度 这篇笔记整理 CS231n assignment1 中 Softmax loss 的前向计算、交叉熵含义、梯度推导和 NumPy 实现。相关课程索引见 CS231n。 变量形状 符号 形状 含义 X N \times D 一个 minibatch 的输入数据...</p>
-      
-    </article>
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2026-04-13T14:32:37.000Z">2026-04-13</time>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>1.8k 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2026/04/13/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C%EF%BC%883%EF%BC%89/">大二被预制进课题组打工是什么体验（3）</a>
-      </h2>
-      
-      
-        <p>前文提要：大二被预制进学校课题组打工是什么体验（2） 事实上到这一篇文章就已经不会再描述自己在预制的课题组打工是什么体验了，因为我已经退出之前的课题组了。 其实在大二真正投身做科研，在 211 及以下绝对算是非常小众的，所以很多人都会很好奇在大二就进组做科研的人都是怎么一个经历。 这无外乎：为...</p>
-      
-    </article>
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2026-03-25T15:50:25.000Z">2026-03-25</time>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>3.1k 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2026/03/25/CF2074EFG/">CF2074EFG</a>
-      </h2>
-      
-      
-        <p>大概率只有自己能看懂的题解，只是简单记录一下 CF2074E#随机化 #随机数生成生成随机数的代码： mt19937 rng(clock() + time(0)); #include &amp;lt;bits/stdc++.h&amp;gt; #define int long long using names...</p>
-      
-    </article>
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2026-03-16T12:32:41.000Z">2026-03-16</time>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>5.3k 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2026/03/16/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%EF%BC%9AMultimodalHD/">论文阅读：MultimodalHD</a>
-      </h2>
-      
-      
-        <p>研究问题模态异构性问题：不同客户端会从不同类型的传感器中采集数据，例如加速度计、陀螺仪等。现有最先进的多模态联邦学习方法通常采用模态专属模块（一般是RNN）来处理每一种模态。在边缘设备上运行资源开销较大。 模态干扰问题：在模态异构的多模态联邦学习中，不同客户端基于不同模态组合进行训练，容易形成...</p>
-      
-    </article>
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2026-03-13T11:27:42.000Z">2026-03-13</time>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>488 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2026/03/13/ActivityWatch%E8%87%AA%E5%8A%A8%E5%8C%96%E6%97%B6%E9%97%B4%E8%AE%B0%E5%BD%95%E4%BD%93%E7%B3%BB/">ActivityWatch自动化时间记录体系</a>
-      </h2>
-      
-      
-        <p>我曾经使用手动开始和结束任务的软件记录自己一天做了什么，然后发现自己根本没法做到完整地去记录一天，手动记录对一个频繁切换任务的人来说是一件负担较大的事情，正确的做法应该是让“他人”客观准确地记录自己的一天，自己在一天的最后拿到精确的数据去回顾自己的一天做了什么，所以至少对我来说最好的记录工具是...</p>
-      
-    </article>
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2026-03-13T05:21:25.000Z">2026-03-13</time>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>6.6k 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2026/03/13/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0%EF%BC%9AFedMultimodal%EF%BC%9AA%20Benchmark%20For%20Multimodal%20Federated%20Learning/">论文阅读与复现：FedMultimodal:A Benchmark For Multimodal Federated Learning</a>
-      </h2>
-      
-      
-        <p>提出了一个面向多模态联邦学习的 benchmark（Fedmultimodal），用于系统评测不同数据集、融合方法、联邦优化器以及真实噪声条件下的模型表现 整体流程 选定多模态数据集 按自然划分或 Dirichlet 划分分配到不同 client 用预训练特征提取器提取各模态特征 各模态进入对...</p>
-      
-    </article>
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2026-03-04T14:44:38.000Z">2026-03-04</time>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>577 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2026/03/04/oj_dashboard%E2%80%94%E2%80%94%E8%81%9A%E5%90%88Codeforces%E3%80%81atcoder%E3%80%81leetcode%E6%8F%90%E4%BA%A4%E8%AE%B0%E5%BD%95%E5%BD%A2%E6%88%90%E7%83%AD%E5%8A%9B%E5%9B%BE%E7%9A%84%E5%B7%A5%E5%85%B7/">oj_dashboard——聚合Codeforces、atcoder、leetcode提交记录形成热力图的工具</a>
-      </h2>
-      
-      
-        <p>我大部分题都是在Codeforces上刷的，但有的时候也在atcoder上刷，有时候就会出现在atcoder上刷完题力竭后，没精力再继续在Codeforces上刷，导致刷墙中断，一个美美的热力图就缺了个洞，这就会让我非常的难受，所以我一直在想有没有一个什么工具可以统计我多个平台，统计我的提交记...</p>
-      
-    </article>
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2026-02-22T10:19:56.000Z">2026-02-22</time>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>1.7k 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2026/02/22/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E5%AD%A6%E6%A0%A1%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C%EF%BC%882%EF%BC%89/">大二被预制进学校课题组打工是什么体验（2）</a>
-      </h2>
-      
-      
-        <p>书接上回，虽然我做的一般，但也确确实实做出了一点成果，这门课还是拿到了 4.0，寒假还是深入之前的任务，老实说，在有了 AI 的加持下，入门 CV 已经是一件非常简单的事情了 CV 的东西有个特点，你做的东西的效果，你眼睛可以直接看到，模型跑完后，拿到预测结果的时候成功感很足 我打算写的也不是...</p>
-      
-    </article>
-  
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="2026-02-22T05:21:55.000Z">2026-02-22</time>
-        
-        
-        
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>1.8k 字</span>
-        
-      </div>
-      <h2>
-        <a href="/2026/02/22/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E5%AD%A6%E6%A0%A1%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C(1)/">大二被预制进学校课题组打工是什么体验(1)</a>
-      </h2>
-      
-      
-        <p>结束上半年的 ICPC 赛事打铁回来的我，突然意识到一个问题：打 acm 本身花费的时间不等于做这么一件事情的支出，还要包括上由此而丢失的机会成本。 这包括，能不能在大二上打下科研基础，找到自己喜欢的科研方向| 深入学习 java，准备寒假实习 | 极限卷绩点，攀 rank 就这样，稀里糊涂没...</p>
-      
-    </article>
-  
-</section>
-
-<nav class="pagination" aria-label="分页">
-  <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="page-number" href="/page/3/">3</a><span class="space">&hellip;</span><a class="page-number" href="/page/9/">9</a><a class="extend next" rel="next" href="/page/2/">→</a>
-</nav>
+  <aside class="topics" aria-labelledby="picks">
+    <header class="section-title">
+      <h2 id="picks">专题选读</h2>
+      <svg width="27" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M14 6Q8 2 2 4v15q6-2 12 2 6-4 12-2V4q-6-2-12 2v15M18 13V3l4-1v10l-2-1z"/></svg>
+    </header>
+    
+      <details class="topic">
+        <summary>
+          <i aria-hidden="true">01</i>
+          <strong>课题组手记</strong>
+          <small>3 篇</small>
+        </summary>
+        <ol>
+          
+            <li><a href="/2026/02/22/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E5%AD%A6%E6%A0%A1%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C(1)/">大二被预制进学校课题组打工是什么体验(1)</a></li>
+          
+            <li><a href="/2026/02/22/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E5%AD%A6%E6%A0%A1%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C%EF%BC%882%EF%BC%89/">大二被预制进学校课题组打工是什么体验（2）</a></li>
+          
+            <li><a href="/2026/04/13/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C%EF%BC%883%EF%BC%89/">大二被预制进课题组打工是什么体验（3）</a></li>
+          
+        </ol>
+      </details>
+    
+      <details class="topic">
+        <summary>
+          <i aria-hidden="true">02</i>
+          <strong>大学纪事</strong>
+          <small>5 篇</small>
+        </summary>
+        <ol>
+          
+            <li><a href="/2024/11/13/%E5%A4%A7%E4%B8%80%E7%A7%8B%E5%AD%A3%E5%9B%9E%E9%A1%BE/">大一秋季回顾</a></li>
+          
+            <li><a href="/2025/09/07/%E5%A4%A7%E4%B8%80%E5%9B%9E%E5%BF%86%E5%BD%95/">大一下回忆录</a></li>
+          
+            <li><a href="/2025/11/16/2025%E5%B9%B411%E6%9C%8816%E6%97%A5%E2%80%94%E2%80%94%E9%93%A9%E7%BE%BD%E5%8D%97%E4%BA%AC%EF%BC%8C%E4%BA%94%E5%AD%A6%E6%9C%9F%E7%8E%8B%E6%9C%9D/">2025年11月16日——铩羽南京，五学期王朝</a></li>
+          
+            <li><a href="/2025/11/24/2025%E5%B9%B411%E6%9C%8824%E6%97%A5%E2%80%94%E2%80%94ICPC%E4%B8%8A%E6%B5%B7%E7%AB%99%E5%BF%97%E6%84%BF%E8%80%85/">2025年11月24日——ICPC上海站志愿者</a></li>
+          
+            <li><a href="/2025/08/15/%E5%BD%92%E4%B9%A1%E4%B8%80%E5%91%A8%E5%B0%8F%E8%AE%B0/">归乡一周小记</a></li>
+          
+        </ol>
+      </details>
+    
+      <details class="topic">
+        <summary>
+          <i aria-hidden="true">03</i>
+          <strong>工具与折腾</strong>
+          <small>4 篇</small>
+        </summary>
+        <ol>
+          
+            <li><a href="/2026/03/13/ActivityWatch%E8%87%AA%E5%8A%A8%E5%8C%96%E6%97%B6%E9%97%B4%E8%AE%B0%E5%BD%95%E4%BD%93%E7%B3%BB/">ActivityWatch自动化时间记录体系</a></li>
+          
+            <li><a href="/2026/03/04/oj_dashboard%E2%80%94%E2%80%94%E8%81%9A%E5%90%88Codeforces%E3%80%81atcoder%E3%80%81leetcode%E6%8F%90%E4%BA%A4%E8%AE%B0%E5%BD%95%E5%BD%A2%E6%88%90%E7%83%AD%E5%8A%9B%E5%9B%BE%E7%9A%84%E5%B7%A5%E5%85%B7/">oj_dashboard——聚合Codeforces、atcoder、leetcode提交记录形成热力图的工具</a></li>
+          
+            <li><a href="/2025/03/10/obsidian+hexo%E7%AC%94%E8%AE%B0%E6%B5%81/">obsidian+hexo笔记流</a></li>
+          
+            <li><a href="/2026/02/05/%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84Mac%E7%94%B5%E8%84%91%E9%85%8D%E7%BD%AE%EF%BC%8C%E8%BD%AF%E4%BB%B6%E6%8E%A8%E8%8D%90%EF%BC%8C%E6%97%A0%E7%97%9Bwin%E8%BD%ACmac/">从零开始的Mac电脑配置，软件推荐，无痛win转mac</a></li>
+          
+        </ol>
+      </details>
+    
+      <details class="topic">
+        <summary>
+          <i aria-hidden="true">04</i>
+          <strong>读书札记</strong>
+          <small>4 篇</small>
+        </summary>
+        <ol>
+          
+            <li><a href="/2024/10/24/%E7%99%BD%E5%A4%9C%E8%A1%8C/">白夜行</a></li>
+          
+            <li><a href="/2024/11/13/%E8%A7%A3%E5%BF%A7%E6%9D%82%E8%B4%A7%E5%BA%97/">解忧杂货店</a></li>
+          
+            <li><a href="/2025/02/21/%E4%B9%94%E5%B8%83%E6%96%AF%E4%BC%A0/">乔布斯传</a></li>
+          
+            <li><a href="/2025/03/18/%E4%BA%BA%E6%9C%88%E7%A5%9E%E8%AF%9D/">人月神话</a></li>
+          
+        </ol>
+      </details>
+    
+    <button class="shuffle" type="button" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2c5 0 8 14 13 14h3m-3-3 3 3-3 3M3 19h2c5 0 8-14 13-14h3m-3-3 3 3-3 3"/></svg>
+      随手翻一篇
+    </button>
+  </aside>
+</div>
 
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© 2026 keynary</span>
+      <i>stay hungry, stay foolish</i>
       <nav class="footer-links" aria-label="页脚链接">
         
           <a href="/atom.xml">RSS</a>
@@ -314,13 +330,24 @@
   </footer>
 
   <button class="back-top" type="button" aria-label="回到顶部" title="回到顶部" hidden>
-    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"></path>
     </svg>
   </button>
 
-  <script src="/js/ambient.js?v=20261212-pages"></script>
-  <script defer src="/js/main.js?v=20261212-pages"></script>
+  <dialog class="search" aria-label="站内搜索" data-index="/search.json?v=20261213-magazine">
+  <div class="search-bar">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
+    <input type="search" aria-label="搜索标题或正文" placeholder="搜索标题或正文" autocomplete="off" maxlength="160" autofocus>
+    <button type="button" class="close" aria-label="关闭搜索">关闭</button>
+  </div>
+  <p class="search-status" role="status"></p>
+  <ol class="results" aria-label="搜索结果"></ol>
+  <footer><span>↑ ↓ 选择　↵ 阅读　Esc 关闭</span><a href="/archives/">浏览归档 ↗</a></footer>
+</dialog>
+
+  <script defer src="/js/search.js?v=20261213-magazine"></script>
+  <script defer src="/js/main.js?v=20261213-magazine"></script>
   
 </body>
 </html>

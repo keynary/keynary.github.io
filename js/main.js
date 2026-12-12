@@ -5,6 +5,7 @@
   /* ---------- theme toggle (cross-fade) ---------- */
   const toggle = document.querySelector('.theme-toggle');
   if (toggle) {
+    toggle.hidden = false;
     let fadeTimer = 0;
     const syncToggleState = () => {
       const isDark = root.getAttribute('data-theme') === 'dark';
@@ -19,7 +20,7 @@
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('ink-theme', next); } catch (e) {}
       const meta = document.getElementById('meta-theme-color');
-      if (meta) meta.content = next === 'dark' ? '#141519' : '#f6f5f2';
+      if (meta) meta.content = next === 'dark' ? '#1c1b19' : '#faf8f1';
       syncToggleState();
     };
     syncToggleState();
@@ -67,7 +68,7 @@
       button.setAttribute('aria-label', '复制代码');
       button.textContent = '复制';
       button.addEventListener('click', () => {
-        const text = (code || pre).innerText.replace(/\n$/, '');
+        const text = (code || pre).textContent.slice(0, code ? undefined : -button.textContent.length).replace(/\n$/, '');
         const done = () => {
           button.textContent = '已复制';
           button.classList.add('is-copied');
@@ -76,9 +77,12 @@
             button.classList.remove('is-copied');
           }, 1600);
         };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done).catch(() => {});
-        }
+        const failed = () => {
+          button.textContent = '复制失败';
+          setTimeout(() => { button.textContent = '复制'; }, 1600);
+        };
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(done, failed);
+        else failed();
       });
       pre.appendChild(button);
     });
@@ -122,7 +126,7 @@
   /* ---------- table of contents ---------- */
   const tocCard = document.querySelector('.post-toc .toc-card');
   if (tocCard) {
-    const wide = window.matchMedia('(min-width: 1200px)');
+    const wide = window.matchMedia('(min-width: 1100px)');
     const syncToc = () => { tocCard.open = wide.matches; };
     syncToc();
     if (wide.addEventListener) wide.addEventListener('change', syncToc);
@@ -137,7 +141,7 @@
       });
       if (links.size) {
         let activeLink = null;
-        const headings = [...content.querySelectorAll('h2[id], h3[id], h4[id]')]
+        const headings = [...content.querySelectorAll('h1[id], h2[id], h3[id], h4[id]')]
           .filter((h) => links.has(h.id));
         const setActive = (id) => {
           const link = links.get(id);
@@ -185,12 +189,72 @@
     }
   }
 
+  const size = document.querySelector('.type-scale');
+  if (size && content) {
+    size.hidden = false;
+    const buttons = size.querySelectorAll('button');
+    const sync = () => buttons.forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.size === (root.dataset.size || 'medium')));
+    });
+    buttons.forEach(button => button.addEventListener('click', () => {
+      root.dataset.size = button.dataset.size;
+      try { localStorage.setItem('ink-size', root.dataset.size); } catch (e) {}
+      sync();
+    }));
+    sync();
+  }
+
+  const progress = document.querySelector('.reading-progress');
+  if (progress && content) {
+    const update = () => {
+      const end = content.getBoundingClientRect().bottom + scrollY - innerHeight;
+      progress.style.transform = 'scaleX(' + (end > 0 ? Math.min(1, Math.max(0, scrollY / end)) : 1) + ')';
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    if ('ResizeObserver' in window) new ResizeObserver(update).observe(content);
+    update();
+  }
+
+  // Leave linked images and their original destinations alone.
+  if (content && window.HTMLDialogElement) {
+    const viewer = document.createElement('dialog');
+    viewer.className = 'image-viewer';
+    viewer.setAttribute('aria-label', '图片预览');
+    const preview = document.createElement('img');
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = '×';
+    close.setAttribute('aria-label', '关闭预览');
+    viewer.append(preview, close);
+    viewer.addEventListener('click', () => viewer.close());
+    content.querySelectorAll('img').forEach(img => {
+      if (img.closest('a,button')) return;
+      const open = () => {
+        preview.src = img.currentSrc || img.src;
+        preview.alt = img.alt;
+        if (!viewer.isConnected) document.body.append(viewer);
+        viewer.showModal();
+      };
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', '放大图片 ' + img.alt);
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          open();
+        }
+      });
+    });
+  }
+
   /* ---------- back to top ---------- */
   const backTop = document.querySelector('.back-top');
   if (backTop) {
     const sync = () => {
       const show = window.scrollY > 640;
-      backTop.hidden = false;
+      backTop.hidden = !show;
       backTop.classList.toggle('is-visible', show);
     };
     window.addEventListener('scroll', sync, { passive: true });
