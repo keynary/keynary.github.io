@@ -28,16 +28,16 @@
     })();
   </script>
   <title>2022 iCPC 沈阳 · keynary</title>
-  <meta name="description" content="C Clamped Sequence暴力这里非常的小丑，首先应该注意到，数据范围是 5e3，是可以支持 $O (n^2)$ 的时间复杂度的，所以其实可以直接暴力枚举 这里可以学习一下题解的部分写法： 去重复技巧： F Tavern Chess模拟 #概率 #dfs这里同样是发现很多问题，赛时的时候没有写出来，很快...">
+  <meta name="description" content="C Clamped Sequence暴力这里非常的小丑，首先应该注意到，数据范围是 5e3，是可以支持 $O (n^2)$ 的时间复杂度的，所以其实可以直接暴力枚举 这里可以学习一下题解的部分写法： 去重复技巧：// 先排序 sort(a.begin(), a.end()); // 使用 erase + uniq...">
   <meta name="author" content="keynary">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f5f2" id="meta-theme-color">
-  <link rel="canonical" href="https://stoic-yang.github.io/2025/10/09/2022%20iCPC%20%E6%B2%88%E9%98%B3/">
+  <link rel="canonical" href="https://keynary.github.io/2025/10/09/2022%20iCPC%20%E6%B2%88%E9%98%B3/">
   <meta property="og:site_name" content="keynary">
   <meta property="og:title" content="2022 iCPC 沈阳">
-  <meta property="og:description" content="C Clamped Sequence暴力这里非常的小丑，首先应该注意到，数据范围是 5e3，是可以支持 $O (n^2)$ 的时间复杂度的，所以其实可以直接暴力枚举 这里可以学习一下题解的部分写法： 去重复技巧： F Tavern Chess模拟 #概率 #dfs这里同样是发现很多问题，赛时的时候没有写出来，很快...">
+  <meta property="og:description" content="C Clamped Sequence暴力这里非常的小丑，首先应该注意到，数据范围是 5e3，是可以支持 $O (n^2)$ 的时间复杂度的，所以其实可以直接暴力枚举 这里可以学习一下题解的部分写法： 去重复技巧：// 先排序 sort(a.begin(), a.end()); // 使用 erase + uniq...">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://stoic-yang.github.io/2025/10/09/2022%20iCPC%20%E6%B2%88%E9%98%B3/">
+  <meta property="og:url" content="https://keynary.github.io/2025/10/09/2022%20iCPC%20%E6%B2%88%E9%98%B3/">
   <meta property="og:locale" content="zh_CN">
   
     <meta name="twitter:card" content="summary">
@@ -53,11 +53,9 @@
     <link rel="alternate" type="application/atom+xml" title="keynary" href="/atom.xml">
   
   
-    <link rel="stylesheet" href="/vendor/katex/katex.min.css?v=20260716-archive-fix">
+    <link rel="stylesheet" href="/vendor/katex/katex.min.css?v=20261212-pages">
   
-  
-<link rel="stylesheet" href="/css/style.css?v=20260716-archive-fix">
-
+  <link rel="stylesheet" href="/css/style.css?v=20261212-pages">
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body class="site-shell">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -101,9 +99,9 @@
     <div class="post-meta">
       <time datetime="2025-10-09T05:06:09.000Z">2025-10-09</time>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>约 896 字</span>
+      <span>约 4.0k 字</span>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>2 分钟</span>
+      <span>10 分钟</span>
       
     </div>
     <h1>2022 iCPC 沈阳</h1>
@@ -121,11 +119,69 @@
   <div class="post-content">
     <h3 id="C-Clamped-Sequence"><a href="#C-Clamped-Sequence" class="headerlink" title="C Clamped Sequence"></a>C Clamped Sequence</h3><h2 id="暴力"><a href="#暴力" class="headerlink" title="暴力"></a>暴力</h2><p>这里非常的小丑，首先应该注意到，数据范围是 5e3，是可以支持 $O (n^2)$ 的时间复杂度的，所以其实可以直接暴力枚举</p>
 <p>这里可以学习一下题解的部分写法：</p>
-<h3 id="去重复技巧："><a href="#去重复技巧：" class="headerlink" title="去重复技巧："></a>去重复技巧：</h3>
+<h3 id="去重复技巧："><a href="#去重复技巧：" class="headerlink" title="去重复技巧："></a>去重复技巧：</h3><pre><code class="hljs cpp"><span class="hljs-comment">// 先排序</span>
+<span class="hljs-built_in">sort</span>(a.<span class="hljs-built_in">begin</span>(), a.<span class="hljs-built_in">end</span>());
+<span class="hljs-comment">// 使用 erase + unique配合，注意最后好药加上一个a.end()，参数</span>
+a.<span class="hljs-built_in">erase</span>(<span class="hljs-built_in">unique</span>(a.<span class="hljs-built_in">begin</span>(), a.<span class="hljs-built_in">end</span>()), a.<span class="hljs-built_in">end</span>());
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> int long long</span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">()</span> </span>&#123;
+    <span class="hljs-type">int</span> n, d;
+    cin &gt;&gt; n &gt;&gt; d;
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">a</span><span class="hljs-params">(n)</span></span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; ++i) &#123;
+        cin &gt;&gt; a[i];
+    &#125;
+
+    <span class="hljs-keyword">auto</span> calc = [&amp;](<span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r) &#123;
+        vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-built_in">b</span>(n);
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; ++i) &#123;
+            <span class="hljs-keyword">if</span> (a[i] &lt; l) b[i] = l;
+            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (a[i] &gt; r) b[i] = r;
+            <span class="hljs-keyword">else</span> b[i] = a[i];
+        &#125;
+        <span class="hljs-type">int</span> diff = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n - <span class="hljs-number">1</span>; ++i) &#123;
+            diff += <span class="hljs-built_in">abs</span>(b[i] - b[i + <span class="hljs-number">1</span>]);
+        &#125;
+        <span class="hljs-keyword">return</span> diff;
+    &#125;;
+
+    vector&lt;<span class="hljs-type">int</span>&gt; elements = a;
+    <span class="hljs-built_in">sort</span>(elements.<span class="hljs-built_in">begin</span>(), elements.<span class="hljs-built_in">end</span>());
+    elements.<span class="hljs-built_in">erase</span>(<span class="hljs-built_in">unique</span>(elements.<span class="hljs-built_in">begin</span>(), elements.<span class="hljs-built_in">end</span>()), elements.<span class="hljs-built_in">end</span>());
+
+    <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> val : elements) &#123;
+        ans = <span class="hljs-built_in">max</span>(ans, <span class="hljs-built_in">calc</span>(val, val + d));
+        ans = <span class="hljs-built_in">max</span>(ans, <span class="hljs-built_in">calc</span>(val - d, val));
+    &#125;
+
+    cout &lt;&lt; ans &lt;&lt; endl;
+&#125;
+
+<span class="hljs-function"><span class="hljs-type">signed</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>&#123;
+    ios::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-literal">false</span>);
+    cin.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">nullptr</span>);
+    cout.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">nullptr</span>);
+
+    <span class="hljs-type">int</span> T = <span class="hljs-number">1</span>;
+    <span class="hljs-comment">// cin &gt;&gt; T;</span>
+    <span class="hljs-keyword">while</span> (T--) &#123;
+        <span class="hljs-built_in">solve</span>();
+    &#125;
+
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+&#125;</code></pre>
 
 <h3 id="F-Tavern-Chess"><a href="#F-Tavern-Chess" class="headerlink" title="F Tavern Chess"></a>F Tavern Chess</h3><h2 id="模拟-概率-dfs"><a href="#模拟-概率-dfs" class="headerlink" title="模拟 #概率 #dfs"></a>模拟 #概率 #dfs</h2><p>这里同样是发现很多问题，赛时的时候没有写出来，很快就想到了用 dfs 暴力模拟，但是写 dfs 的过程非常的不顺利，对如何写 dfs 函数不熟悉，这里也有很多可以学习题解的点</p>
 <h3 id="审题问题"><a href="#审题问题" class="headerlink" title="审题问题"></a>审题问题</h3><p>有些长难句，就 TM 巨难读 <code>When a team takes the attack, the leftmost minion taking the minimum number of attacks from the team attacks one of the alive minions from the other team uniformly at random, and then the other team takes the attack.</code> 这巨话翻译错了，导致我模拟反复改，最后也没有改对，平时还是要少依赖翻译</p>
-<h3 id="solve-函数内嵌-dfs-函数的非-C-23-写法"><a href="#solve-函数内嵌-dfs-函数的非-C-23-写法" class="headerlink" title="solve 函数内嵌 dfs 函数的非 C++23 写法"></a>solve 函数内嵌 dfs 函数的非 C++23 写法</h3>
+<h3 id="solve-函数内嵌-dfs-函数的非-C-23-写法"><a href="#solve-函数内嵌-dfs-函数的非-C-23-写法" class="headerlink" title="solve 函数内嵌 dfs 函数的非 C++23 写法"></a>solve 函数内嵌 dfs 函数的非 C++23 写法</h3><pre><code class="hljs cpp"><span class="hljs-keyword">auto</span> dfs = [&amp;](<span class="hljs-keyword">auto</span> self, arg1, ...) &#123;
+    <span class="hljs-built_in">dfs</span>(dfs, arg1, ..);
+&#125;
+<span class="hljs-comment">// 同样的调用dfs的时候要传入自身</span></code></pre>
 
 <h3 id="概率计算"><a href="#概率计算" class="headerlink" title="概率计算"></a>概率计算</h3><p><code>uniformly at random</code>，计算这个概率是不能通过计算总数量来得到，还必须要通过每一层的概率相加得到，可能是我的概率学的不好，不太理解两着有什么区别，有机会我要再找几道概率的题目写一写，看到底怎么回事。</p>
 <p>另一个启发的点就是，在计算这类概率的时候，直接全部开 double 就完事了，最后要是还乘以一个 $1.0$ 反而麻烦</p>
@@ -133,7 +189,120 @@
 <p>dfs 的参数应该带有两类信息，一个是可以帮助确定递归边界的信息（i，n，在本题目中为队伍 1 和队伍 2 的死亡数量），还有一个是递归过程中需要传递到终点的参数。</p>
 <p>写 dfs 时，先考虑递归的边界，先把边界条件写好，再写递归主逻辑</p>
 <p><strong>在 dfs 中，每次调用递归后一定要进行复原!!!</strong>，这个题目，我就是忘记把一个比较外层的攻击次数复原，导致了很多次的模拟错误。</p>
+<pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> int long long</span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-keyword">using</span> PII = pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;;
 
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">()</span> </span>&#123;
+    <span class="hljs-type">int</span> n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">a</span><span class="hljs-params">(n)</span>, <span class="hljs-title">v1</span><span class="hljs-params">(n)</span>, <span class="hljs-title">b</span><span class="hljs-params">(m)</span>, <span class="hljs-title">v2</span><span class="hljs-params">(m)</span></span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) cin &gt;&gt; a[i], v1[i] = a[i];
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++) cin &gt;&gt; b[i], v2[i] = b[i];
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">atk1</span><span class="hljs-params">(n)</span>, <span class="hljs-title">atk2</span><span class="hljs-params">(m)</span></span>;
+    <span class="hljs-type">double</span> res1= <span class="hljs-number">0</span>, res2 = <span class="hljs-number">0</span>, res3 = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">auto</span> dfs = [&amp;](<span class="hljs-keyword">auto</span> self, <span class="hljs-type">int</span> k, <span class="hljs-type">int</span> s1, <span class="hljs-type">int</span> s2, <span class="hljs-type">double</span> v) &#123;
+        <span class="hljs-keyword">if</span> (s1 == n || s2 == m) &#123;
+            <span class="hljs-keyword">if</span> (s1 == n &amp;&amp; s2 == m) res3 += v;
+            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (s1 == n) res2 += v;
+            <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (s2 == m) res1 += v;
+            <span class="hljs-keyword">return</span>;
+        &#125;
+
+        <span class="hljs-keyword">if</span> (k % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>) &#123;
+            <span class="hljs-type">int</span> p = <span class="hljs-number">-1</span>;
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) &#123;
+                <span class="hljs-keyword">if</span> (a[i] &gt; <span class="hljs-number">0</span> &amp;&amp; (p == <span class="hljs-number">-1</span> || atk1[i] &lt; atk1[p])) &#123;
+                    p = i;
+                &#125;
+            &#125;
+            atk1[p]++;
+            <span class="hljs-type">double</span> cnt = <span class="hljs-number">0</span>;
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++) &#123;
+                <span class="hljs-keyword">if</span> (b[i] &gt; <span class="hljs-number">0</span>) &#123;
+                    cnt++;
+                &#125;
+            &#125;
+
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++) &#123;
+                <span class="hljs-keyword">if</span> (b[i] &gt; <span class="hljs-number">0</span>) &#123;
+                    a[p] -= v2[i], b[i] -= v1[p];
+                    <span class="hljs-keyword">if</span> (a[p] &lt;= <span class="hljs-number">0</span> &amp;&amp; b[i] &lt;= <span class="hljs-number">0</span>) &#123;
+                        <span class="hljs-built_in">self</span>(self, k ^ <span class="hljs-number">1</span>, s1 + <span class="hljs-number">1</span>, s2 + <span class="hljs-number">1</span>, v / cnt);
+                    &#125;
+                    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (a[p] &lt;= <span class="hljs-number">0</span>) &#123;
+                        <span class="hljs-built_in">self</span>(self, k ^ <span class="hljs-number">1</span>, s1 + <span class="hljs-number">1</span>, s2, v / cnt);
+                    &#125;
+                    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (b[i] &lt;= <span class="hljs-number">0</span>) &#123;
+                        <span class="hljs-built_in">self</span>(self, k ^ <span class="hljs-number">1</span>, s1, s2 + <span class="hljs-number">1</span>, v / cnt);
+                    &#125;
+                    <span class="hljs-keyword">else</span> &#123;
+                        <span class="hljs-built_in">self</span>(self, k ^ <span class="hljs-number">1</span>, s1, s2, v / cnt);
+                    &#125;
+                    a[p] += v2[i], b[i] += v1[p];
+                &#125;
+            &#125;
+            atk1[p]--;
+        &#125;
+        <span class="hljs-keyword">else</span> &#123;
+            <span class="hljs-type">int</span> p = <span class="hljs-number">-1</span>;
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; m; i++) &#123;
+                <span class="hljs-keyword">if</span> (b[i] &gt; <span class="hljs-number">0</span> &amp;&amp; (p == <span class="hljs-number">-1</span> || atk2[i] &lt; atk2[p])) &#123;
+                    p = i;
+                &#125;
+            &#125;
+            atk2[p]++;
+            <span class="hljs-type">double</span> cnt = <span class="hljs-number">0</span>;
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) &#123;
+                <span class="hljs-keyword">if</span> (a[i] &gt; <span class="hljs-number">0</span>) &#123;
+                    cnt++;
+                &#125;
+            &#125;
+
+            <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) &#123;
+                <span class="hljs-keyword">if</span> (a[i] &gt; <span class="hljs-number">0</span>) &#123;
+                    b[p] -= v1[i], a[i] -= v2[p];
+                    <span class="hljs-keyword">if</span> (a[i] &lt;= <span class="hljs-number">0</span> &amp;&amp; b[p] &lt;= <span class="hljs-number">0</span>) &#123;
+                        <span class="hljs-built_in">self</span>(self, k ^ <span class="hljs-number">1</span>, s1 + <span class="hljs-number">1</span>, s2 + <span class="hljs-number">1</span>, v / cnt);
+                    &#125;
+                    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (a[i] &lt;= <span class="hljs-number">0</span>) &#123;
+                        <span class="hljs-built_in">self</span>(self, k ^ <span class="hljs-number">1</span>, s1 + <span class="hljs-number">1</span>, s2, v / cnt);
+                    &#125;
+                    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (b[p] &lt;= <span class="hljs-number">0</span>) &#123;
+                        <span class="hljs-built_in">self</span>(self, k ^ <span class="hljs-number">1</span>, s1, s2 + <span class="hljs-number">1</span>, v / cnt);
+                    &#125;
+                    <span class="hljs-keyword">else</span> &#123;
+                        <span class="hljs-built_in">self</span>(self, k ^ <span class="hljs-number">1</span>, s1, s2, v / cnt);
+                    &#125;
+                    b[p] += v1[i], a[i] += v2[p];
+                &#125;
+            &#125;
+            atk2[p]--;
+        &#125;
+    &#125;;
+
+    <span class="hljs-keyword">if</span> (n &lt; m) <span class="hljs-built_in">dfs</span>(dfs, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>);
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (n &gt; m) <span class="hljs-built_in">dfs</span>(dfs, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>);
+    <span class="hljs-keyword">else</span> <span class="hljs-built_in">dfs</span>(dfs, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>), <span class="hljs-built_in">dfs</span>(dfs, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>);
+
+    cout &lt;&lt; fixed &lt;&lt; <span class="hljs-built_in">setprecision</span>(<span class="hljs-number">10</span>);
+    <span class="hljs-type">double</span> s = res1 + res2 + res3;
+    cout &lt;&lt; res1 / s &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span> &lt;&lt; res2 / s &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span> &lt;&lt; res3 / s &lt;&lt; <span class="hljs-string">&quot;\n&quot;</span>;
+&#125;
+
+<span class="hljs-function"><span class="hljs-type">signed</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>&#123;
+    ios::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-literal">false</span>);
+    cin.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">nullptr</span>);
+    cout.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">nullptr</span>);
+
+    <span class="hljs-type">int</span> T = <span class="hljs-number">1</span>;
+    <span class="hljs-comment">// cin &gt;&gt; T;</span>
+    <span class="hljs-keyword">while</span> (T--) &#123;
+        <span class="hljs-built_in">solve</span>();
+    &#125;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+&#125;</code></pre>
 
   </div>
 
@@ -165,7 +334,7 @@
           <a href="/atom.xml">RSS</a>
         
         
-          <a href="https://github.com/stoic-yang" rel="me noopener" target="_blank">GitHub</a>
+          <a href="https://github.com/keynary" rel="me noopener" target="_blank">GitHub</a>
         
       </nav>
     </div>
@@ -177,13 +346,11 @@
     </svg>
   </button>
 
+  <script src="/js/ambient.js?v=20261212-pages"></script>
+  <script defer src="/js/main.js?v=20261212-pages"></script>
   
-<script src="/js/ambient.js?v=20260716-archive-fix"></script>
-
-  <script defer src="/js/main.js?v=20260716-archive-fix"></script>
-  
-    <script defer src="/vendor/katex/katex.min.js?v=20260716-archive-fix"></script>
-    <script defer src="/js/math.js?v=20260716-archive-fix"></script>
+    <script defer src="/vendor/katex/katex.min.js?v=20261212-pages"></script>
+    <script defer src="/js/math.js?v=20261212-pages"></script>
   
 </body>
 </html>

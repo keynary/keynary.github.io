@@ -32,15 +32,15 @@
   <meta name="author" content="keynary">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f5f2" id="meta-theme-color">
-  <link rel="canonical" href="https://stoic-yang.github.io/2024/12/22/JavaWebDAY3/">
+  <link rel="canonical" href="https://keynary.github.io/2024/12/22/JavaWebDAY3/">
   <meta property="og:site_name" content="keynary">
   <meta property="og:title" content="JavaWebDAY3">
   <meta property="og:description" content="MavenMaven就是一款管理和构建java项目的工具。maven项目的目录结构中，main目录下存放的是项目的源代码，test目录下存放的是项目的测试代码。而无论是在main还是在test下，都有两个目录，一个是java，用来存放源代码文件；另一个是resources，用来存放配置文件。 Maven的作用 ：...">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://stoic-yang.github.io/2024/12/22/JavaWebDAY3/">
+  <meta property="og:url" content="https://keynary.github.io/2024/12/22/JavaWebDAY3/">
   <meta property="og:locale" content="zh_CN">
   
-    <meta property="og:image" content="https://stoic-yang.github.io/2024/12/22/JavaWebDAY3/14017924225-01.png">
+    <meta property="og:image" content="https://keynary.github.io/2024/12/22/JavaWebDAY3/14017924225-01.png">
     <meta name="twitter:card" content="summary_large_image">
   
   
@@ -54,9 +54,7 @@
     <link rel="alternate" type="application/atom+xml" title="keynary" href="/atom.xml">
   
   
-  
-<link rel="stylesheet" href="/css/style.css?v=20260716-archive-fix">
-
+  <link rel="stylesheet" href="/css/style.css?v=20261212-pages">
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body class="site-shell">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -100,9 +98,9 @@
     <div class="post-meta">
       <time datetime="2024-12-22T09:13:20.000Z">2024-12-22</time>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>约 3.1k 字</span>
+      <span>约 6.7k 字</span>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>8 分钟</span>
+      <span>17 分钟</span>
       
     </div>
     <h1>JavaWebDAY3</h1>
@@ -125,7 +123,25 @@
 <li>标准的项目构建流程</li>
 </ol>
 <p>写61b的时候用过，当时不知道啥原理，现在明白了 maven就是拿来管理jar包和规范项目结构的 ![[Pasted image 20241222164101.png]]</p>
-<h3 id="pom文件"><a href="#pom文件" class="headerlink" title="pom文件"></a>pom文件</h3>
+<h3 id="pom文件"><a href="#pom文件" class="headerlink" title="pom文件"></a>pom文件</h3><pre><code class="hljs xml"><span class="hljs-meta">&lt;?xml version=<span class="hljs-string">&quot;1.0&quot;</span> encoding=<span class="hljs-string">&quot;UTF-8&quot;</span>?&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">project</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://maven.apache.org/POM/4.0.0&quot;</span></span>
+<span class="hljs-tag">         <span class="hljs-attr">xmlns:xsi</span>=<span class="hljs-string">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span>
+<span class="hljs-tag">         <span class="hljs-attr">xsi:schemaLocation</span>=<span class="hljs-string">&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- POM模型版本 --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">modelVersion</span>&gt;</span>4.0.0<span class="hljs-tag">&lt;/<span class="hljs-name">modelVersion</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- 当前项目坐标 --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>com.itheima<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>maven-project01<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>1.0-SNAPSHOT<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- 项目的JDK版本及编码 --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">properties</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">maven.compiler.source</span>&gt;</span>17<span class="hljs-tag">&lt;/<span class="hljs-name">maven.compiler.source</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">maven.compiler.target</span>&gt;</span>17<span class="hljs-tag">&lt;/<span class="hljs-name">maven.compiler.target</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">project.build.sourceEncoding</span>&gt;</span>UTF-8<span class="hljs-tag">&lt;/<span class="hljs-name">project.build.sourceEncoding</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">properties</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">project</span>&gt;</span></code></pre>
 
 <ul>
 <li><p><code>&lt;project&gt;</code> ：pom文件的根标签，表示当前maven项目</p>
@@ -149,10 +165,29 @@
 <li>方式一：<code>File</code> -&gt; <code>Project Structure</code> -&gt; <code>Modules</code> -&gt; <code>Import Module</code> -&gt; <code>选择maven项目的pom.xml</code>。 ![[Pasted image 20241222164751.png]]</li>
 <li>方式二：<code>Maven面板</code> -&gt; <code>+（Add Maven Projects）</code> -&gt; <code>选择maven项目的pom.xml</code>。 ![[Pasted image 20241222164813.png]]</li>
 </ul>
-<h3 id="依赖配置"><a href="#依赖配置" class="headerlink" title="依赖配置"></a>依赖配置</h3>
+<h3 id="依赖配置"><a href="#依赖配置" class="headerlink" title="依赖配置"></a>依赖配置</h3><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependencies</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- 依赖 : spring-context --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.springframework<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>spring-context<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>6.1.4<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">dependencies</span>&gt;</span></code></pre>
 
 <h3 id="依赖传递"><a href="#依赖传递" class="headerlink" title="依赖传递"></a>依赖传递</h3><p>所谓maven的依赖传递，指的就是如果在maven项目中，A 依赖了B，B依赖了C，C依赖了D，那么在A项目中，也会有C、D依赖，因为依赖会传递。</p>
-<h3 id="排除依赖"><a href="#排除依赖" class="headerlink" title="排除依赖"></a>排除依赖</h3>
+<h3 id="排除依赖"><a href="#排除依赖" class="headerlink" title="排除依赖"></a>排除依赖</h3><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>org.springframework<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>spring-context<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>6.1.4<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!--排除依赖, 主动断开依赖的资源--&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">exclusions</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">exclusion</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>io.micrometer<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>micrometer-observation<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">exclusion</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">exclusions</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span></code></pre>
 
 <h3 id="生命周期"><a href="#生命周期" class="headerlink" title="生命周期"></a>生命周期</h3><p>Maven的生命周期就是为了对所有的构建过程进行抽象和统一。描述了一次项目构建，经历哪些阶段。 Maven对项目构建的生命周期划分为3套（相互独立）：</p>
 <p><img src="/2024/12/22/JavaWebDAY3/14017924225-01.png" loading="lazy"></p>
@@ -168,7 +203,7 @@
 <p>类似的道理，我们也可以在命令执行： - mvn compile - mvn test - mvn package - mvn install</p>
 <h3 id="单元测试"><a href="#单元测试" class="headerlink" title="单元测试"></a>单元测试</h3><p>**测试：是一种用来促进鉴定软件的正确性、完整性、安全性和质量的过程。 阶段划分：单元测试、集成测试、系统测试、验收测试。</p>
 <p><img src="/2024/12/22/JavaWebDAY3/14017924225-06.jpg" loading="lazy"></p>
-<p>1). 单元测试 - 介绍：对软件的基本组成单位进行测试，最小测试单位。 - 目的：检验软件基本组成单位的正确性。 - 测试人员：开发人员 2). 集成测试 - 介绍：将已分别通过测试的单元，按设计要求组合成系统或子系统，再进行的测试。 - 目的：检查单元之间的协作是否正确。 - 测试人员：开发人员 3). 系统测试 - 介绍：对已经集成好的软件系统进行彻底的测试。 - 目的：验证软件系统的正确性、性能是否满足指定的要求。 - 测试人员：测试人员 4). 验收测试 - 介绍：交付测试，是针对用户需求、业务流程进行的正式的测试。 - 目的：验证软件系统是否满足验收标准。 - 测试人员：客户/需求方 测试方法：白盒测试、黑盒测试 及 灰盒测试。</p>
+<p>1). 单元测试 - 介绍：对软件的基本组成单位进行测试，最小测试单位。 - 目的：检验软件基本组成单位的正确性。 - 测试人员：开发人员 2). 集成测试 - 介绍：将已分别通过测试的单元，按设计要求组合成系统或子系统，再进行的测试。 - 目的：检查单元之间的协作是否正确。 - 测试人员：开发人员 3). 系统测试 - 介绍：对已经集成好的软件系统进行彻底的测试。 - 目的：验证软件系统的正确性、性能是否满足指定的要求。 - 测试人员：测试人员 4). 验收测试 - 介绍：交付测试，是针对用户需求、业务流程进行的正式的测试。 - 目的：验证软件系统是否满足验收标准。 - 测试人员：客户&#x2F;需求方 测试方法：白盒测试、黑盒测试 及 灰盒测试。</p>
 <p><img src="/2024/12/22/JavaWebDAY3/14017924225-07.jpg" loading="lazy"></p>
 <p>1). 白盒测试 清楚软件内部结构、代码逻辑。 用于验证代码、逻辑正确性。 2). 黑盒测试 不清楚软件内部结构、代码逻辑。 用于验证软件的功能、兼容性、验收测试等方面。 3). 灰盒测试 结合了白盒测试和黑盒测试的特点，既关注软件的内部结构又考虑外部表现（功能）。</p>
 <p><img src="/2024/12/22/JavaWebDAY3/14017924225-08.jpg" loading="lazy"></p>
@@ -210,7 +245,29 @@
 </tr>
 </tbody></table>
 <p>示例演示：</p>
+<pre><code class="hljs java"><span class="hljs-keyword">package</span> com.itheima;
 
+<span class="hljs-keyword">import</span> org.junit.jupiter.api.*;
+<span class="hljs-keyword">import</span> org.junit.jupiter.params.ParameterizedTest;
+<span class="hljs-keyword">import</span> org.junit.jupiter.params.provider.ValueSource;
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">UserServiceTest</span> &#123;
+
+    <span class="hljs-meta">@Test</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">testGetAge2</span><span class="hljs-params">()</span>&#123;
+        <span class="hljs-type">Integer</span> <span class="hljs-variable">age</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">UserService</span>().getAge(<span class="hljs-string">&quot;110002200505091218&quot;</span>);
+        Assertions.assertNotEquals(<span class="hljs-number">18</span>, age, <span class="hljs-string">&quot;两个值相等&quot;</span>);
+<span class="hljs-comment">//        String s1 = new String(&quot;Hello&quot;);</span>
+<span class="hljs-comment">//        String s2 = &quot;Hello&quot;;</span>
+<span class="hljs-comment">//        Assertions.assertSame(s1, s2, &quot;不是同一个对象引用&quot;);</span>
+    &#125;
+
+    <span class="hljs-meta">@Test</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">testGetGender2</span><span class="hljs-params">()</span>&#123;
+        <span class="hljs-type">String</span> <span class="hljs-variable">gender</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">UserService</span>().getGender(<span class="hljs-string">&quot;612429198904201611&quot;</span>);
+        Assertions.assertEquals(<span class="hljs-string">&quot;男&quot;</span>, gender);
+    &#125;
+&#125;</code></pre>
 
 <h3 id="常见注解"><a href="#常见注解" class="headerlink" title="常见注解"></a>常见注解</h3><p>在JUnit中还提供了一些注解，还增强其功能，常见的注解有以下几个：</p>
 <table>
@@ -268,10 +325,73 @@
 </tr>
 </tbody></table>
 <p>演示 <code>@BeforeEach</code>，<code>@AfterEach</code>，<code>@BeforeAll</code>，<code>@AfterAll</code> 注解：</p>
+<pre><code class="hljs java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">UserServiceTest</span> &#123;
 
+    <span class="hljs-meta">@BeforeEach</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">testBefore</span><span class="hljs-params">()</span>&#123;
+        System.out.println(<span class="hljs-string">&quot;before...&quot;</span>);
+    &#125;
+
+    <span class="hljs-meta">@AfterEach</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">testAfter</span><span class="hljs-params">()</span>&#123;
+        System.out.println(<span class="hljs-string">&quot;after...&quot;</span>);
+    &#125;
+
+    <span class="hljs-meta">@BeforeAll</span> <span class="hljs-comment">//该方法必须被static修饰</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">testBeforeAll</span><span class="hljs-params">()</span>&#123;
+        System.out.println(<span class="hljs-string">&quot;before all ...&quot;</span>);
+    &#125;
+
+    <span class="hljs-meta">@AfterAll</span> <span class="hljs-comment">//该方法必须被static修饰</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">testAfterAll</span><span class="hljs-params">()</span>&#123;
+        System.out.println(<span class="hljs-string">&quot;after all...&quot;</span>);
+    &#125;
+
+    <span class="hljs-meta">@Test</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">testGetAge</span><span class="hljs-params">()</span>&#123;
+        <span class="hljs-type">Integer</span> <span class="hljs-variable">age</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">UserService</span>().getAge(<span class="hljs-string">&quot;110002200505091218&quot;</span>);
+        System.out.println(age);
+    &#125;
+
+    <span class="hljs-meta">@Test</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">testGetGender</span><span class="hljs-params">()</span>&#123;
+        <span class="hljs-type">String</span> <span class="hljs-variable">gender</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">UserService</span>().getGender(<span class="hljs-string">&quot;612429198904201611&quot;</span>);
+        System.out.println(gender);
+    &#125;
+ &#125;</code></pre>
 
 <p>演示 <code>@ParameterizedTest</code> ，<code>@ValueSource</code> ，<code>@DisplayName</code> 注解：</p>
+<pre><code class="hljs java"><span class="hljs-keyword">package</span> com.itheima;
 
+<span class="hljs-keyword">import</span> org.junit.jupiter.api.*;
+<span class="hljs-keyword">import</span> org.junit.jupiter.params.ParameterizedTest;
+<span class="hljs-keyword">import</span> org.junit.jupiter.params.provider.ValueSource;
+
+<span class="hljs-meta">@DisplayName(&quot;测试-学生业务操作&quot;)</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">UserServiceTest</span> &#123;
+
+    <span class="hljs-meta">@DisplayName(&quot;测试-获取年龄&quot;)</span>
+    <span class="hljs-meta">@Test</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">testGetAge</span><span class="hljs-params">()</span>&#123;
+        <span class="hljs-type">Integer</span> <span class="hljs-variable">age</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">UserService</span>().getAge(<span class="hljs-string">&quot;110002200505091218&quot;</span>);
+        System.out.println(age);
+    &#125;
+
+    <span class="hljs-meta">@DisplayName(&quot;测试-获取性别&quot;)</span>
+    <span class="hljs-meta">@Test</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">testGetGender</span><span class="hljs-params">()</span>&#123;
+        <span class="hljs-type">String</span> <span class="hljs-variable">gender</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">UserService</span>().getGender(<span class="hljs-string">&quot;612429198904201611&quot;</span>);
+        System.out.println(gender);
+    &#125;
+
+    <span class="hljs-meta">@DisplayName(&quot;测试-获取性别3&quot;)</span>
+    <span class="hljs-meta">@ParameterizedTest</span>
+    <span class="hljs-meta">@ValueSource(strings = &#123;&quot;612429198904201611&quot;,&quot;612429198904201631&quot;,&quot;612429198904201626&quot;&#125;)</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">testGetGender3</span><span class="hljs-params">(String idcard)</span>&#123;
+        <span class="hljs-type">String</span> <span class="hljs-variable">gender</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">UserService</span>().getGender(idcard);
+         System.out.println(gender);
+    &#125;
+&#125;</code></pre>
 
 <p>输出结果如下：</p>
 <p><img src="/2024/12/22/JavaWebDAY3/14017924225-09.jpg" loading="lazy"></p>
@@ -346,7 +466,7 @@
           <a href="/atom.xml">RSS</a>
         
         
-          <a href="https://github.com/stoic-yang" rel="me noopener" target="_blank">GitHub</a>
+          <a href="https://github.com/keynary" rel="me noopener" target="_blank">GitHub</a>
         
       </nav>
     </div>
@@ -358,10 +478,8 @@
     </svg>
   </button>
 
-  
-<script src="/js/ambient.js?v=20260716-archive-fix"></script>
-
-  <script defer src="/js/main.js?v=20260716-archive-fix"></script>
+  <script src="/js/ambient.js?v=20261212-pages"></script>
+  <script defer src="/js/main.js?v=20261212-pages"></script>
   
 </body>
 </html>

@@ -32,15 +32,15 @@
   <meta name="author" content="keynary">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f5f2" id="meta-theme-color">
-  <link rel="canonical" href="https://stoic-yang.github.io/2024/12/24/JavaWebDAY4/">
+  <link rel="canonical" href="https://keynary.github.io/2024/12/24/JavaWebDAY4/">
   <meta property="og:site_name" content="keynary">
   <meta property="og:title" content="JavaWebDAY4">
   <meta property="og:description" content="HTTPHTTP：Hyper Text Transfer Protocol(超文本传输协议)，规定了浏览器与服务器之间数据传输的规则。 - GET方式的请求协议： - 请求行(以上图中红色部分) ：HTTP请求中的第一行数据。由：请求方式、资源路径、协议/版本组成（之间使用空格分隔） - 请求方式：GET - 资...">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://stoic-yang.github.io/2024/12/24/JavaWebDAY4/">
+  <meta property="og:url" content="https://keynary.github.io/2024/12/24/JavaWebDAY4/">
   <meta property="og:locale" content="zh_CN">
   
-    <meta property="og:image" content="https://stoic-yang.github.io/2024/12/24/JavaWebDAY4/14314843419-01.jpg">
+    <meta property="og:image" content="https://keynary.github.io/2024/12/24/JavaWebDAY4/14314843419-01.jpg">
     <meta name="twitter:card" content="summary_large_image">
   
   
@@ -54,9 +54,7 @@
     <link rel="alternate" type="application/atom+xml" title="keynary" href="/atom.xml">
   
   
-  
-<link rel="stylesheet" href="/css/style.css?v=20260716-archive-fix">
-
+  <link rel="stylesheet" href="/css/style.css?v=20261212-pages">
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body class="site-shell">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -100,9 +98,9 @@
     <div class="post-meta">
       <time datetime="2024-12-24T01:58:33.000Z">2024-12-24</time>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>约 4.5k 字</span>
+      <span>约 10.7k 字</span>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>11 分钟</span>
+      <span>27 分钟</span>
       
     </div>
     <h1>JavaWebDAY4</h1>
@@ -118,7 +116,7 @@
   
 
   <div class="post-content">
-    <h3 id="HTTP"><a href="#HTTP" class="headerlink" title="HTTP"></a>HTTP</h3><p><strong>HTTP</strong>：Hyper Text Transfer Protocol(超文本传输协议)，规定了浏览器与服务器之间数据传输的规则。 - <strong>GET方式的请求协议：</strong> - <strong>请求行</strong>(以上图中红色部分) ：HTTP请求中的第一行数据。由：<code>请求方式</code>、<code>资源路径</code>、<code>协议/版本</code>组成（之间使用空格分隔） - 请求方式：GET - 资源路径：/brand/findAll?name=OPPO&amp;status=1 - 请求路径：/brand/findAll - 请求参数：name=OPPO&amp;status=1 - 请求参数是以key=value形式出现 - 多个请求参数之间使用<code>&amp;</code>连接 - 请求路径和请求参数之间使用<code>?</code>连接 - 协议/版本：HTTP/1.1 - 常见的HTTP请求头有:</p>
+    <h3 id="HTTP"><a href="#HTTP" class="headerlink" title="HTTP"></a>HTTP</h3><p><strong>HTTP</strong>：Hyper Text Transfer Protocol(超文本传输协议)，规定了浏览器与服务器之间数据传输的规则。 - <strong>GET方式的请求协议：</strong> - <strong>请求行</strong>(以上图中红色部分) ：HTTP请求中的第一行数据。由：<code>请求方式</code>、<code>资源路径</code>、<code>协议/版本</code>组成（之间使用空格分隔） - 请求方式：GET - 资源路径：&#x2F;brand&#x2F;findAll?name&#x3D;OPPO&amp;status&#x3D;1 - 请求路径：&#x2F;brand&#x2F;findAll - 请求参数：name&#x3D;OPPO&amp;status&#x3D;1 - 请求参数是以key&#x3D;value形式出现 - 多个请求参数之间使用<code>&amp;</code>连接 - 请求路径和请求参数之间使用<code>?</code>连接 - 协议&#x2F;版本：HTTP&#x2F;1.1 - 常见的HTTP请求头有:</p>
 <table>
 <thead>
 <tr>
@@ -136,11 +134,11 @@
 </tr>
 <tr>
 <td>User-Agent</td>
-<td>浏览器版本。 例如：Chrome浏览器的标识类似Mozilla/5.0 …Chrome/79 ，IE浏览器的标识类似Mozilla/5.0 (Windows NT …)like Gecko</td>
+<td>浏览器版本。 例如：Chrome浏览器的标识类似Mozilla&#x2F;5.0 …Chrome&#x2F;79 ，IE浏览器的标识类似Mozilla&#x2F;5.0 (Windows NT …)like Gecko</td>
 </tr>
 <tr>
 <td>Accept</td>
-<td>表示浏览器能接收的资源类型，如text/，image/或者/表示所有；</td>
+<td>表示浏览器能接收的资源类型，如text&#x2F;，image&#x2F;或者&#x2F;表示所有；</td>
 </tr>
 <tr>
 <td>Accept-Language</td>
@@ -165,9 +163,58 @@
 <ul>
 <li>服务端根据客户端请求头中的数据获取到客户端的浏览器类型，就可以根据不同的浏览器设置不同的代码来达到一致的效果（这就是我们常说的浏览器兼容问题）</li>
 </ul>
-<h3 id="SpringbootWeb实例分析"><a href="#SpringbootWeb实例分析" class="headerlink" title="SpringbootWeb实例分析"></a>SpringbootWeb实例分析</h3><h3 id="源代码"><a href="#源代码" class="headerlink" title="源代码"></a>源代码</h3>
+<h3 id="SpringbootWeb实例分析"><a href="#SpringbootWeb实例分析" class="headerlink" title="SpringbootWeb实例分析"></a>SpringbootWeb实例分析</h3><h3 id="源代码"><a href="#源代码" class="headerlink" title="源代码"></a>源代码</h3><pre><code class="hljs java"><span class="hljs-keyword">package</span> com.itheima.controller;
+<span class="hljs-keyword">import</span> cn.hutool.core.io.IoUtil;
+<span class="hljs-keyword">import</span> cn.hutool.json.JSONConfig;
+<span class="hljs-keyword">import</span> cn.hutool.json.JSONUtil;
+<span class="hljs-keyword">import</span> com.itheima.pojo.User;
+<span class="hljs-keyword">import</span> org.springframework.web.bind.annotation.RequestMapping;
+<span class="hljs-keyword">import</span> org.springframework.web.bind.annotation.RestController;
+<span class="hljs-keyword">import</span> java.io.InputStream;
+<span class="hljs-keyword">import</span> java.nio.charset.StandardCharsets;
+<span class="hljs-keyword">import</span> java.time.LocalDateTime;
+<span class="hljs-keyword">import</span> java.time.format.DateTimeFormatter;
+<span class="hljs-keyword">import</span> java.util.ArrayList;
+<span class="hljs-keyword">import</span> java.util.List;
+<span class="hljs-keyword">import</span> java.util.stream.Collectors;
 
-<h3 id="加载和读取文件"><a href="#加载和读取文件" class="headerlink" title="加载和读取文件"></a>加载和读取文件</h3>
+<span class="hljs-meta">@RestController</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">UserController</span> &#123;
+
+    <span class="hljs-meta">@RequestMapping(&quot;/list&quot;)</span>
+    <span class="hljs-keyword">public</span> String <span class="hljs-title function_">list</span><span class="hljs-params">()</span>&#123;
+        <span class="hljs-comment">//1.加载并读取文件</span>
+        <span class="hljs-type">InputStream</span> <span class="hljs-variable">in</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>.getClass().getClassLoader().getResourceAsStream(<span class="hljs-string">&quot;user.txt&quot;</span>);
+        ArrayList&lt;String&gt; lines = IoUtil.readLines(in, StandardCharsets.UTF_8, <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;());
+
+        <span class="hljs-comment">//2.解析数据，封装成对象 --&gt; 集合</span>
+        List&lt;User&gt; userList = lines.stream().map(line -&gt; &#123;
+            String[] parts = line.split(<span class="hljs-string">&quot;,&quot;</span>);
+            <span class="hljs-type">Integer</span> <span class="hljs-variable">id</span> <span class="hljs-operator">=</span> Integer.parseInt(parts[<span class="hljs-number">0</span>]);
+            <span class="hljs-type">String</span> <span class="hljs-variable">username</span> <span class="hljs-operator">=</span> parts[<span class="hljs-number">1</span>];
+            <span class="hljs-type">String</span> <span class="hljs-variable">password</span> <span class="hljs-operator">=</span> parts[<span class="hljs-number">2</span>];
+            <span class="hljs-type">String</span> <span class="hljs-variable">name</span> <span class="hljs-operator">=</span> parts[<span class="hljs-number">3</span>];
+            <span class="hljs-type">Integer</span> <span class="hljs-variable">age</span> <span class="hljs-operator">=</span> Integer.parseInt(parts[<span class="hljs-number">4</span>]);
+            <span class="hljs-type">LocalDateTime</span> <span class="hljs-variable">updateTime</span> <span class="hljs-operator">=</span> LocalDateTime.parse(parts[<span class="hljs-number">5</span>], DateTimeFormatter.ofPattern(<span class="hljs-string">&quot;yyyy-MM-dd HH:mm:ss&quot;</span>));
+
+            <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">User</span>(id, username, password, name, age, updateTime);
+        &#125;).collect(Collectors.toList());
+
+        <span class="hljs-comment">//3.响应数据</span>
+        <span class="hljs-keyword">return</span> JSONUtil.toJsonStr(userList, JSONConfig.create().setDateFormat(<span class="hljs-string">&quot;yyyy-MM-dd HH:mm:ss&quot;</span>));
+    &#125;
+&#125;</code></pre>
+
+<h3 id="加载和读取文件"><a href="#加载和读取文件" class="headerlink" title="加载和读取文件"></a>加载和读取文件</h3><pre><code class="hljs java"><span class="hljs-type">InputStream</span> <span class="hljs-variable">in</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>.getClass().getClassLoader().getResourceAsStream(<span class="hljs-string">&quot;user.txt&quot;</span>);
+        ArrayList&lt;String&gt; lines = IoUtil.readLines(in, StandardCharsets.UTF_8, <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;());
+<span class="hljs-comment">// 步骤1：获取当前类的 Class 对象</span>
+<span class="hljs-built_in">this</span>.getClass()
+<span class="hljs-comment">// 步骤2：获取类加载器 ClassLoader</span>
+.getClassLoader()
+<span class="hljs-comment">// 步骤3：使用类加载器加载资源文件，返回 InputStream</span>
+.getResourceAsStream(<span class="hljs-string">&quot;user.txt&quot;</span>)
+<span class="hljs-comment">// 步骤4：使用 Hutool 工具类 IoUtil 读取内容</span>
+ArrayList&lt;String&gt; lines = IoUtil.readLines(in, StandardCharsets.UTF_8, <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;());</code></pre>
 
 <ul>
 <li>ClassLoader 的资源加载机制会从以下位置查找资源：</li>
@@ -185,7 +232,7 @@
 </li>
 <li><p>文件路径是相对于 classpath 的根路径</p>
 </li>
-<li><p>如果文件在子目录中，需要加上目录路径，如：<code>"data/user.txt"</code></p>
+<li><p>如果文件在子目录中，需要加上目录路径，如：<code>&quot;data/user.txt&quot;</code></p>
 </li>
 <li><p><code>IoUtil.readLines()</code> 方法用于按行读取文件内容</p>
 </li>
@@ -199,14 +246,101 @@
 </li>
 </ul>
 <h3 id="steam流"><a href="#steam流" class="headerlink" title="steam流"></a>steam流</h3><p><strong>Stream 操作的特点</strong> - <code>stream()</code>: 创建一个流，允许对数据进行链式操作 - <code>map()</code>: 转换操作，将一种类型转换为另一种类型 - 输入：String（一行文本） - 输出：User对象 - <code>collect()</code>: 收集操作，将流中的元素收集到一个新的集合中 <strong>为什么使用Stream API</strong> - 代码更简洁、更易读 - 支持并行处理（可以通过 <code>parallelStream()</code> 实现） - 声明式编程，关注”做什么”而不是”怎么做” - 减少了显式的循环控制</p>
-
+<pre><code class="hljs java">lines.stream()  <span class="hljs-comment">// 1. 从ArrayList&lt;String&gt;创建流</span>
+     .map(line -&gt; &#123;  <span class="hljs-comment">// 2. 对每一行数据进行转换</span>
+         <span class="hljs-comment">// 转换逻辑</span>
+     &#125;)
+     .collect(Collectors.toList())  <span class="hljs-comment">// 3. 收集结果到List</span></code></pre>
 
 <p>详细执行步骤：</p>
+<pre><code class="hljs java"><span class="hljs-comment">// 假设 lines 包含以下数据：</span>
+<span class="hljs-comment">// &quot;1,zhangsan,123456,张三,18,2024-01-01 12:00:00&quot;</span>
+<span class="hljs-comment">// &quot;2,lisi,654321,李四,20,2024-01-02 13:00:00&quot;</span>
+lines.stream().map(line -&gt; &#123;
+    <span class="hljs-comment">// 对每一行(line)执行：</span>
 
+    <span class="hljs-comment">// 1. 分割字符串</span>
+    String[] parts = line.split(<span class="hljs-string">&quot;,&quot;</span>);
+    <span class="hljs-comment">// parts[0] = &quot;1&quot;</span>
+    <span class="hljs-comment">// parts[1] = &quot;zhangsan&quot;</span>
+    <span class="hljs-comment">// 以此类推...</span>
 
-<h3 id="Stream流的基本使用-（我之前真的没有用过，-）"><a href="#Stream流的基本使用-（我之前真的没有用过，-）" class="headerlink" title="Stream流的基本使用 （我之前真的没有用过， ）"></a>Stream流的基本使用 （我之前真的没有用过， ）</h3><h3 id="创建stream流"><a href="#创建stream流" class="headerlink" title="创建stream流"></a>创建stream流</h3>
+    <span class="hljs-comment">// 2. 转换数据类型</span>
+    <span class="hljs-type">Integer</span> <span class="hljs-variable">id</span> <span class="hljs-operator">=</span> Integer.parseInt(parts[<span class="hljs-number">0</span>]);  <span class="hljs-comment">// &quot;1&quot; -&gt; 1</span>
+    <span class="hljs-type">String</span> <span class="hljs-variable">username</span> <span class="hljs-operator">=</span> parts[<span class="hljs-number">1</span>];               <span class="hljs-comment">// &quot;zhangsan&quot;</span>
+    <span class="hljs-type">String</span> <span class="hljs-variable">password</span> <span class="hljs-operator">=</span> parts[<span class="hljs-number">2</span>];               <span class="hljs-comment">// &quot;123456&quot;</span>
+    <span class="hljs-type">String</span> <span class="hljs-variable">name</span> <span class="hljs-operator">=</span> parts[<span class="hljs-number">3</span>];                   <span class="hljs-comment">// &quot;张三&quot;</span>
+    <span class="hljs-type">Integer</span> <span class="hljs-variable">age</span> <span class="hljs-operator">=</span> Integer.parseInt(parts[<span class="hljs-number">4</span>]); <span class="hljs-comment">// &quot;18&quot; -&gt; 18</span>
 
-<h3 id="stream的基本操作"><a href="#stream的基本操作" class="headerlink" title="stream的基本操作"></a>stream的基本操作</h3>
+    <span class="hljs-comment">// 3. 解析日期时间</span>
+    <span class="hljs-type">LocalDateTime</span> <span class="hljs-variable">updateTime</span> <span class="hljs-operator">=</span> LocalDateTime.parse(
+        parts[<span class="hljs-number">5</span>],  <span class="hljs-comment">// &quot;2024-01-01 12:00:00&quot;</span>
+        DateTimeFormatter.ofPattern(<span class="hljs-string">&quot;yyyy-MM-dd HH:mm:ss&quot;</span>)
+    );
+
+    <span class="hljs-comment">// 4. 创建并返回新的User对象</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">User</span>(id, username, password, name, age, updateTime);
+&#125;)</code></pre>
+
+<h3 id="Stream流的基本使用-（我之前真的没有用过，-）"><a href="#Stream流的基本使用-（我之前真的没有用过，-）" class="headerlink" title="Stream流的基本使用 （我之前真的没有用过， ）"></a>Stream流的基本使用 （我之前真的没有用过， ）</h3><h3 id="创建stream流"><a href="#创建stream流" class="headerlink" title="创建stream流"></a>创建stream流</h3><pre><code class="hljs java"><span class="hljs-comment">// 1. 从集合创建</span>
+List&lt;String&gt; list = Arrays.asList(<span class="hljs-string">&quot;Java&quot;</span>, <span class="hljs-string">&quot;Python&quot;</span>, <span class="hljs-string">&quot;C++&quot;</span>);
+Stream&lt;String&gt; stream1 = list.stream();
+
+<span class="hljs-comment">// 2. 从数组创建</span>
+String[] array = &#123;<span class="hljs-string">&quot;Java&quot;</span>, <span class="hljs-string">&quot;Python&quot;</span>, <span class="hljs-string">&quot;C++&quot;</span>&#125;;
+Stream&lt;String&gt; stream2 = Arrays.stream(array);
+
+<span class="hljs-comment">// 3. 直接创建</span>
+Stream&lt;String&gt; stream3 = Stream.of(<span class="hljs-string">&quot;Java&quot;</span>, <span class="hljs-string">&quot;Python&quot;</span>, <span class="hljs-string">&quot;C++&quot;</span>);
+
+<span class="hljs-comment">// 4. 创建无限流</span>
+Stream&lt;Integer&gt; infiniteStream = Stream.iterate(<span class="hljs-number">1</span>, n -&gt; n + <span class="hljs-number">1</span>); <span class="hljs-comment">// 1,2,3,4...</span></code></pre>
+
+<h3 id="stream的基本操作"><a href="#stream的基本操作" class="headerlink" title="stream的基本操作"></a>stream的基本操作</h3><pre><code class="hljs java"><span class="hljs-comment">//filter 过滤</span>
+        List&lt;Integer&gt; numbers = Arrays.asList(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>, <span class="hljs-number">7</span>, <span class="hljs-number">8</span>, <span class="hljs-number">9</span>, <span class="hljs-number">10</span>);
+
+        <span class="hljs-comment">// 获取偶数</span>
+        List&lt;Integer&gt; evenNumbers = numbers.stream()
+            .filter(n -&gt; n % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>)    <span class="hljs-comment">// 过滤条件</span>
+            .collect(Collectors.toList()); <span class="hljs-comment">// [2, 4, 6, 8, 10]</span>
+
+        <span class="hljs-comment">// 获取长度大于3的单词</span>
+        List&lt;String&gt; words = Arrays.asList(<span class="hljs-string">&quot;Java&quot;</span>, <span class="hljs-string">&quot;Python&quot;</span>, <span class="hljs-string">&quot;C++&quot;</span>, <span class="hljs-string">&quot;JavaScript&quot;</span>);
+        List&lt;String&gt; longWords = words.stream()
+            .filter(word -&gt; word.length() &gt; <span class="hljs-number">3</span>)
+            .collect(Collectors.toList()); <span class="hljs-comment">// [Java, Python, JavaScript]</span>
+
+        <span class="hljs-comment">//map 转换</span>
+        <span class="hljs-comment">// 将数字转换为平方</span>
+        List&lt;Integer&gt; numbers2 = Arrays.asList(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>);
+        List&lt;Integer&gt; squares = numbers2.stream()
+            .map(n -&gt; n * n)
+            .collect(Collectors.toList()); <span class="hljs-comment">// [1, 4, 9, 16, 25]</span>
+
+        <span class="hljs-comment">// 将字符串转换为大写</span>
+        List&lt;String&gt; words2 = Arrays.asList(<span class="hljs-string">&quot;java&quot;</span>, <span class="hljs-string">&quot;python&quot;</span>, <span class="hljs-string">&quot;c++&quot;</span>);
+        List&lt;String&gt; upperWords = words2.stream()
+            .map(String::toUpperCase)
+            .collect(Collectors.toList()); <span class="hljs-comment">// [JAVA, PYTHON, C++]</span>
+
+        <span class="hljs-comment">//sort 排序</span>
+        <span class="hljs-comment">// 数字排序</span>
+        List&lt;Integer&gt; numbers3 = Arrays.asList(<span class="hljs-number">3</span>, <span class="hljs-number">1</span>, <span class="hljs-number">4</span>, <span class="hljs-number">1</span>, <span class="hljs-number">5</span>, <span class="hljs-number">9</span>);
+        List&lt;Integer&gt; sorted = numbers3.stream()
+            .sorted()
+            .collect(Collectors.toList()); <span class="hljs-comment">// [1, 1, 3, 4, 5, 9]</span>
+
+        <span class="hljs-comment">// 自定义排序</span>
+        List&lt;String&gt; words3 = Arrays.asList(<span class="hljs-string">&quot;Java&quot;</span>, <span class="hljs-string">&quot;Python&quot;</span>, <span class="hljs-string">&quot;C++&quot;</span>);
+        List&lt;String&gt; sortedByLength = words3.stream()
+            .sorted((a, b) -&gt; a.length() - b.length()) <span class="hljs-comment">//箭头前是传入的参数，后面是传入的函数</span>
+            .collect(Collectors.toList()); <span class="hljs-comment">// [C++, Java, Python]</span>
+
+        <span class="hljs-comment">//distinct 去重</span>
+        List&lt;Integer&gt; numbers4 = Arrays.asList(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>);
+        List&lt;Integer&gt; distinct = numbers4.stream()
+            .distinct()
+            .collect(Collectors.toList()); <span class="hljs-comment">// [1, 2, 3, 4]</span></code></pre>
 
 <blockquote>
 <p>[!note] 插入感想 好神奇的一种用法，跟我以前见过代码风格不一样，这个体现在用-&gt;, 以及这个’.’还要换行，真的是闻所未闻</p>
@@ -214,7 +348,7 @@
 <h3 id="ResponseBody注解："><a href="#ResponseBody注解：" class="headerlink" title="@ResponseBody注解："></a>@ResponseBody注解：</h3><ul>
 <li>类型：方法注解、类注解</li>
 <li>位置：书写在Controller方法上或类上</li>
-<li>作用：将方法返回值直接响应给浏览器，如果返回值类型是实体对象/集合，将会转换为JSON格式后在响应给浏览器</li>
+<li>作用：将方法返回值直接响应给浏览器，如果返回值类型是实体对象&#x2F;集合，将会转换为JSON格式后在响应给浏览器</li>
 </ul>
 <p>但是在我们所书写的Controller中，只在类上添加了@RestController注解、方法添加了@RequestMapping注解，并没有使用@ResponseBody注解，怎么给浏览器响应呢？</p>
 <p>这是因为，我们在类上加了@RestController注解，而这个注解是由两个注解组合起来的，分别是：@Controller 、@ResponseBody。 那也就意味着，我们在类上已经添加了@ResponseBody注解了，而一旦在类上加了@ResponseBody注解，就相当于该类所有的方法中都已经添加了@ResponseBody注解。</p>
@@ -231,7 +365,7 @@
 </ul>
 <h3 id="内聚和耦合"><a href="#内聚和耦合" class="headerlink" title="内聚和耦合"></a>内聚和耦合</h3><ul>
 <li>**内聚：**软件中各个功能模块内部的功能联系。</li>
-<li>**耦合：**衡量软件中各个层/模块之间的依赖、关联的程度。</li>
+<li>**耦合：**衡量软件中各个层&#x2F;模块之间的依赖、关联的程度。</li>
 </ul>
 <p><strong>软件设计原则：高内聚低耦合。</strong></p>
 <blockquote>
@@ -254,10 +388,32 @@
 </li>
 </ul>
 <h3 id="声明"><a href="#声明" class="headerlink" title="声明"></a>声明</h3><p>在实现类加上 <code>@Component</code> 注解，就代表把当前类产生的对象交给IOC容器管理。</p>
-
+<pre><code class="hljs java"><span class="hljs-meta">@Component</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">UserDaoImpl</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">UserDao</span> &#123;
+    <span class="hljs-meta">@Override</span>
+    <span class="hljs-keyword">public</span> List&lt;String&gt; <span class="hljs-title function_">findAll</span><span class="hljs-params">()</span> &#123;
+        <span class="hljs-type">InputStream</span> <span class="hljs-variable">in</span> <span class="hljs-operator">=</span> <span class="hljs-built_in">this</span>.getClass().getClassLoader().getResourceAsStream(<span class="hljs-string">&quot;user.txt&quot;</span>);
+        ArrayList&lt;String&gt; lines = IoUtil.readLines(in, StandardCharsets.UTF_8, <span class="hljs-keyword">new</span> <span class="hljs-title class_">ArrayList</span>&lt;&gt;());
+        <span class="hljs-keyword">return</span> lines;
+    &#125;
+&#125;</code></pre>
 
 <p><strong>Controller 及 Service注入运行时所依赖的对象</strong></p>
+<pre><code class="hljs java"><span class="hljs-meta">@RestController</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">UserController</span> &#123;
 
+    <span class="hljs-meta">@Autowired</span>
+    <span class="hljs-keyword">private</span> UserService userService;
+
+    <span class="hljs-meta">@RequestMapping(&quot;/list&quot;)</span>
+    <span class="hljs-keyword">public</span> List&lt;User&gt; <span class="hljs-title function_">list</span><span class="hljs-params">()</span>&#123;
+        <span class="hljs-comment">//1.调用Service</span>
+        List&lt;User&gt; userList = userService.findAll();
+        <span class="hljs-comment">//2.响应数据</span>
+        <span class="hljs-keyword">return</span> userList;
+    &#125;
+
+&#125;</code></pre>
 
 <h3 id="Bean声明"><a href="#Bean声明" class="headerlink" title="Bean声明"></a>Bean声明</h3><table>
 <thead>
@@ -308,13 +464,45 @@
 <p><img src="/2024/12/24/JavaWebDAY4/14314843419-01.jpg" loading="lazy"></p>
 <p>保持上面这个结构就不会有组件扫描失败的问题了</p>
 <h3 id="Autowired的用法"><a href="#Autowired的用法" class="headerlink" title="@Autowired的用法"></a>@Autowired的用法</h3><p>属性注入（简洁、常用）</p>
+<pre><code class="hljs java"><span class="hljs-meta">@RestController</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">UserController</span> &#123;
 
+    <span class="hljs-comment">//方式一: 属性注入</span>
+    <span class="hljs-meta">@Autowired</span>
+    <span class="hljs-keyword">private</span> UserService userService;
+
+  &#125;</code></pre>
 
 <p>构造函数注入（常用）</p>
+<pre><code class="hljs java"><span class="hljs-meta">@RestController</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">UserController</span> &#123;
 
+    <span class="hljs-comment">//方式二: 构造器注入</span>
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> UserService userService;
+
+    <span class="hljs-meta">@Autowired</span> <span class="hljs-comment">//如果当前类中只存在一个构造函数, @Autowired可以省略</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-title function_">UserController</span><span class="hljs-params">(UserService userService)</span> &#123;
+        <span class="hljs-built_in">this</span>.userService = userService;
+    &#125;
+
+ &#125;</code></pre>
 
 <p>setter注入（不常用）</p>
+<pre><code class="hljs java"><span class="hljs-comment">/**</span>
+<span class="hljs-comment"> * 用户信息Controller</span>
+<span class="hljs-comment"> */</span>
+<span class="hljs-meta">@RestController</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">UserController</span> &#123;
 
+    <span class="hljs-comment">//方式三: setter注入</span>
+    <span class="hljs-keyword">private</span> UserService userService;
+
+    <span class="hljs-meta">@Autowired</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">setUserService</span><span class="hljs-params">(UserService userService)</span> &#123;
+        <span class="hljs-built_in">this</span>.userService = userService;
+    &#125;
+
+&#125;</code></pre>
 
 <h3 id="多个bean对象的处理"><a href="#多个bean对象的处理" class="headerlink" title="多个bean对象的处理"></a>多个bean对象的处理</h3><ul>
 <li>@Primary</li>
@@ -322,13 +510,25 @@
 <li>@Resource</li>
 </ul>
 <p><strong>方案一：使用@Primary注解</strong>（优先选取） 当存在多个相同类型的Bean注入时，加上@Primary注解，来确定默认的实现。</p>
-
+<pre><code class="hljs java"><span class="hljs-meta">@Primary</span>
+<span class="hljs-meta">@Service</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">UserServiceImpl</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">UserService</span> &#123;
+&#125;</code></pre>
 
 <p><strong>方案二：使用@Qualifier注解</strong>（指定名字） 指定当前要注入的bean对象。 在@Qualifier的value属性中，指定注入的bean的名称。 @Qualifier注解不能单独使用，必须配合@Autowired使用。</p>
+<pre><code class="hljs java"><span class="hljs-meta">@RestController</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">UserController</span> &#123;
 
+    <span class="hljs-meta">@Qualifier(&quot;userServiceImpl&quot;)</span>
+    <span class="hljs-meta">@Autowired</span>
+    <span class="hljs-keyword">private</span> UserService userService;</code></pre>
 
 <p><strong>方案三：使用@Resource注解</strong>（指定名字） 是按照bean的名称进行注入。通过name属性指定要注入的bean的名称。</p>
+<pre><code class="hljs java"><span class="hljs-meta">@RestController</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">UserController</span> &#123;
 
+    <span class="hljs-meta">@Resource(name = &quot;userServiceImpl&quot;)</span>
+    <span class="hljs-keyword">private</span> UserService userService;</code></pre>
 
 <p>面试题：@Autowird 与 @Resource的区别 - @Autowired 是spring框架提供的注解，而@Resource是JDK提供的注解 - @Autowired 默认是按照<em><strong>类型注入</strong></em>，而@Resource是按照<em><strong>名称注入</strong></em></p>
 <h3 id="常见的状态码"><a href="#常见的状态码" class="headerlink" title="常见的状态码"></a>常见的状态码</h3><table>
@@ -436,7 +636,7 @@
           <a href="/atom.xml">RSS</a>
         
         
-          <a href="https://github.com/stoic-yang" rel="me noopener" target="_blank">GitHub</a>
+          <a href="https://github.com/keynary" rel="me noopener" target="_blank">GitHub</a>
         
       </nav>
     </div>
@@ -448,10 +648,8 @@
     </svg>
   </button>
 
-  
-<script src="/js/ambient.js?v=20260716-archive-fix"></script>
-
-  <script defer src="/js/main.js?v=20260716-archive-fix"></script>
+  <script src="/js/ambient.js?v=20261212-pages"></script>
+  <script defer src="/js/main.js?v=20261212-pages"></script>
   
 </body>
 </html>

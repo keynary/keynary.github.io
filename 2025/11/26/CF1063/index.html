@@ -28,16 +28,16 @@
     })();
   </script>
   <title>CF1063 · keynary</title>
-  <meta name="description" content="Bhttps://codeforces.com/contest/2163/problem/B #思维题 #分类讨论 #观察 #构造 首先是题面一定要读仔细，漏读条件就会导致大量时间的浪费，在这道题就是后面才看到 $x_{i}=0$ 的时候，$s_{i}$ 可以是任何值 其次要注意观察数据范围，题面先是提醒最多五次...">
+  <meta name="description" content="Bhttps://codeforces.com/contest/2163/problem/B #思维题 #分类讨论 #观察 #构造 首先是题面一定要读仔细，漏读条件就会导致大量时间的浪费，在这道题就是后面才看到 $x_{i}&amp;#x3D;0$ 的时候，$s_{i}$ 可以是任何值 其次要注意观察数据范围，题面先是提...">
   <meta name="author" content="keynary">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f5f2" id="meta-theme-color">
-  <link rel="canonical" href="https://stoic-yang.github.io/2025/11/26/CF1063/">
+  <link rel="canonical" href="https://keynary.github.io/2025/11/26/CF1063/">
   <meta property="og:site_name" content="keynary">
   <meta property="og:title" content="CF1063">
-  <meta property="og:description" content="Bhttps://codeforces.com/contest/2163/problem/B #思维题 #分类讨论 #观察 #构造 首先是题面一定要读仔细，漏读条件就会导致大量时间的浪费，在这道题就是后面才看到 $x_{i}=0$ 的时候，$s_{i}$ 可以是任何值 其次要注意观察数据范围，题面先是提醒最多五次...">
+  <meta property="og:description" content="Bhttps://codeforces.com/contest/2163/problem/B #思维题 #分类讨论 #观察 #构造 首先是题面一定要读仔细，漏读条件就会导致大量时间的浪费，在这道题就是后面才看到 $x_{i}&amp;#x3D;0$ 的时候，$s_{i}$ 可以是任何值 其次要注意观察数据范围，题面先是提...">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://stoic-yang.github.io/2025/11/26/CF1063/">
+  <meta property="og:url" content="https://keynary.github.io/2025/11/26/CF1063/">
   <meta property="og:locale" content="zh_CN">
   
     <meta name="twitter:card" content="summary">
@@ -53,11 +53,9 @@
     <link rel="alternate" type="application/atom+xml" title="keynary" href="/atom.xml">
   
   
-    <link rel="stylesheet" href="/vendor/katex/katex.min.css?v=20260716-archive-fix">
+    <link rel="stylesheet" href="/vendor/katex/katex.min.css?v=20261212-pages">
   
-  
-<link rel="stylesheet" href="/css/style.css?v=20260716-archive-fix">
-
+  <link rel="stylesheet" href="/css/style.css?v=20261212-pages">
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body class="site-shell">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -101,9 +99,9 @@
     <div class="post-meta">
       <time datetime="2025-11-26T07:23:57.000Z">2025-11-26</time>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>约 656 字</span>
+      <span>约 2.9k 字</span>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>2 分钟</span>
+      <span>7 分钟</span>
       
     </div>
     <h1>CF1063</h1>
@@ -120,13 +118,58 @@
 
   <div class="post-content">
     <h3 id="B"><a href="#B" class="headerlink" title="B"></a>B</h3><p><a target="_blank" rel="noopener" href="https://codeforces.com/contest/2163/problem/B">https://codeforces.com/contest/2163/problem/B</a> #思维题 #分类讨论 #观察 #构造</p>
-<p>首先是题面一定要读仔细，漏读条件就会导致大量时间的浪费，在这道题就是后面才看到 $x_{i}=0$ 的时候，$s_{i}$ 可以是任何值</p>
+<p>首先是题面一定要读仔细，漏读条件就会导致大量时间的浪费，在这道题就是后面才看到 $x_{i}&#x3D;0$ 的时候，$s_{i}$ 可以是任何值</p>
 <p>其次要注意观察数据范围，题面先是提醒最多五次操作，又强调你不必要用最少次数去做，其实意思已经非常明显了，那题面就是明着告诉你，你现在要构造一个 5 次的操作，让所有的情况下，这个操作都可以符合条件</p>
 <p>要这样其实就是要把 s 几乎全为 1，因为根据规则不难看出，边界不可能为 1，1 和 n 所在的下标也不可能为 1，这些地方如果为 1，就直接输出-1</p>
 <p>那么考虑怎么样才能让一次操作尽可能地多地让 0 变为 1，也就是选择最小值和最大值，所以我们注意到 1 和 n 两个特殊的值</p>
 <p>![[Pasted image 20251126141716.png]]</p>
 <p>这样画就有了，可以做到所有节点以外都为 1</p>
+<pre><code class="hljs text">#include &lt;bits/stdc++.h&gt;
+#define mod 100000009
+#define int long long
+using namespace std;
+using PII = pair&lt;int, int&gt;;
 
+void solve() &#123;
+    int n; cin &gt;&gt; n;
+    vector&lt;int&gt; p(n);
+    for (auto&amp; it : p) cin &gt;&gt; it;
+    string x; cin &gt;&gt; x;
+
+    for (int i = 0; i &lt; n; i++) &#123;
+        if (x[i] == &#x27;1&#x27; &amp;&amp; (i == 0 || i == n - 1 || p[i] == 1 || p[i] == n)) &#123;
+            cout &lt;&lt; -1 &lt;&lt; &quot;\n&quot;;
+            return;
+        &#125;
+    &#125;
+
+    int a = find(p.begin(), p.end(), 1) - p.begin() + 1;
+    int b = find(p.begin(), p.end(), n) - p.begin() + 1;
+
+    if (a &gt; b) &#123;
+        swap(a, b);
+    &#125;
+
+    cout &lt;&lt; 5 &lt;&lt; &quot;\n&quot;;
+    cout &lt;&lt; 1 &lt;&lt; &quot; &quot; &lt;&lt; a &lt;&lt; &quot;\n&quot;;
+    cout &lt;&lt; 1 &lt;&lt; &quot; &quot; &lt;&lt; b &lt;&lt; &quot;\n&quot;;
+    cout &lt;&lt; a &lt;&lt; &quot; &quot; &lt;&lt; b &lt;&lt; &quot;\n&quot;;
+    cout &lt;&lt; a &lt;&lt; &quot; &quot; &lt;&lt; n &lt;&lt; &quot;\n&quot;;
+    cout &lt;&lt; b &lt;&lt; &quot; &quot; &lt;&lt; n &lt;&lt; &quot;\n&quot;;
+&#125;
+
+signed main() &#123;
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout.tie(nullptr);
+
+    int T = 1;
+    cin &gt;&gt; T;
+    while (T--) &#123;
+        solve();
+    &#125;
+    return 0;
+&#125;</code></pre>
 
 <h3 id="C"><a href="#C" class="headerlink" title="C"></a>C</h3><p><a target="_blank" rel="noopener" href="https://codeforces.com/contest/2163/problem/C">https://codeforces.com/contest/2163/problem/C</a> #前缀和 #后缀和 #合并区间 #去重</p>
 <p>这道题主要卡我的点在于如何去重</p>
@@ -135,11 +178,77 @@
 <p>我们先假定以某一个 l 点出发，只要找到满足题意的最小的 R，再遍历一遍所有的 l 点，把满足条件的数量相加就是答案了</p>
 <p>那么怎么找出满足题意的最小 R 呢？</p>
 <p>这里需要用后缀最小值来实现</p>
+<pre><code class="hljs text">vector&lt;int&gt; f(2 * n, 2 * n);
+for (int i = 0; i &lt; n; i++) &#123;
+    int L = min(pmin[i], smin[i]);
+    int R = max(pmax[i], smax[i]);
+    f[L] = min(f[L], R);
+&#125;
+for (int i = 2 * n - 2; i &gt;= 0; i--) &#123;
+    f[i] = min(f[i], f[i + 1]); // 后缀最小值
+&#125;</code></pre>
 
 
 
+<pre><code class="hljs text">#include &lt;bits/stdc++.h&gt;
+#define rep(i, n) for (int i = 0; i &lt; (n); ++i)
+#define int long long
+using namespace std;
+using ll = long long;
+using PII = pair&lt;int, int&gt;;
+using PLL = pair&lt;long long, long long&gt;;
 
+void solve() &#123;
+    int n; cin &gt;&gt; n;
+    vector a(2, vector&lt;int&gt;(n));
+    for (int i = 0; i &lt; 2; i++) &#123;
+        for (int j = 0; j &lt; n; j++) &#123;
+            cin &gt;&gt; a[i][j];
+            a[i][j]--;
+        &#125;
+    &#125;
 
+    auto pmin = a[0], pmax = a[0], smin = a[1], smax = a[1];
+    for (int i = 1; i &lt; n; i++) &#123;
+        pmin[i] = min(pmin[i - 1], pmin[i]);
+        pmax[i] = max(pmax[i - 1], pmax[i]);
+    &#125;
+    for (int i = n - 2; i &gt;= 0; i--) &#123;
+        smin[i] = min(smin[i], smin[i + 1]);
+        smax[i] = max(smax[i], smax[i + 1]);
+    &#125;;
+
+    vector&lt;int&gt; f(2 * n, 2 * n);
+    for (int i = 0; i &lt; n; i++) &#123;
+        int L = min(pmin[i], smin[i]);
+        int R = max(pmax[i], smax[i]);
+        f[L] = min(f[L], R);
+    &#125;
+
+    for (int i = 2 * n - 2; i &gt;= 0; i--) &#123;
+        f[i] = min(f[i], f[i + 1]);
+    &#125;
+
+    int ans = 0;
+    for (int i = 0; i &lt; 2 * n; i++) &#123;
+        ans += 2 * n - f[i];
+    &#125;
+
+    cout &lt;&lt; ans &lt;&lt; endl;
+&#125;
+
+signed main() &#123;
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout.tie(nullptr);
+
+    int T = 1;
+    cin &gt;&gt; T;
+    while (T--) &#123;
+        solve();
+    &#125;
+    return 0;
+&#125;</code></pre>
 
   </div>
 
@@ -171,7 +280,7 @@
           <a href="/atom.xml">RSS</a>
         
         
-          <a href="https://github.com/stoic-yang" rel="me noopener" target="_blank">GitHub</a>
+          <a href="https://github.com/keynary" rel="me noopener" target="_blank">GitHub</a>
         
       </nav>
     </div>
@@ -183,13 +292,11 @@
     </svg>
   </button>
 
+  <script src="/js/ambient.js?v=20261212-pages"></script>
+  <script defer src="/js/main.js?v=20261212-pages"></script>
   
-<script src="/js/ambient.js?v=20260716-archive-fix"></script>
-
-  <script defer src="/js/main.js?v=20260716-archive-fix"></script>
-  
-    <script defer src="/vendor/katex/katex.min.js?v=20260716-archive-fix"></script>
-    <script defer src="/js/math.js?v=20260716-archive-fix"></script>
+    <script defer src="/vendor/katex/katex.min.js?v=20261212-pages"></script>
+    <script defer src="/js/math.js?v=20261212-pages"></script>
   
 </body>
 </html>

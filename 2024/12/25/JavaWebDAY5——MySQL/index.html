@@ -28,16 +28,16 @@
     })();
   </script>
   <title>JavaWebDAY5——MySQL · keynary</title>
-  <meta name="description" content="基本语法注释 创建表 有限制版 约束 描述 关键字 非空约束 限制该字段值不能为null not null 唯一约束 保证字段的所有数据都是唯一、不重复的 unique 主键约束 主键是一行数据的唯一标识，要求非空且唯一 primary key 默认约束 保存数据时，如果未指定该字段值，则采用默认值 defaul...">
+  <meta name="description" content="基本语法注释-- 注释（两个-加上空格） 创建表create table 表名( 字段1 字段1类型 [约束] [comment 字段1注释 ], 字段2 字段2类型 [约束] [comment 字段2注释 ], ...... 字段n 字段n类型 [约束] [comment 字段n注释 ] ) [ comment...">
   <meta name="author" content="keynary">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f5f2" id="meta-theme-color">
-  <link rel="canonical" href="https://stoic-yang.github.io/2024/12/25/JavaWebDAY5%E2%80%94%E2%80%94MySQL/">
+  <link rel="canonical" href="https://keynary.github.io/2024/12/25/JavaWebDAY5%E2%80%94%E2%80%94MySQL/">
   <meta property="og:site_name" content="keynary">
   <meta property="og:title" content="JavaWebDAY5——MySQL">
-  <meta property="og:description" content="基本语法注释 创建表 有限制版 约束 描述 关键字 非空约束 限制该字段值不能为null not null 唯一约束 保证字段的所有数据都是唯一、不重复的 unique 主键约束 主键是一行数据的唯一标识，要求非空且唯一 primary key 默认约束 保存数据时，如果未指定该字段值，则采用默认值 defaul...">
+  <meta property="og:description" content="基本语法注释-- 注释（两个-加上空格） 创建表create table 表名( 字段1 字段1类型 [约束] [comment 字段1注释 ], 字段2 字段2类型 [约束] [comment 字段2注释 ], ...... 字段n 字段n类型 [约束] [comment 字段n注释 ] ) [ comment...">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://stoic-yang.github.io/2024/12/25/JavaWebDAY5%E2%80%94%E2%80%94MySQL/">
+  <meta property="og:url" content="https://keynary.github.io/2024/12/25/JavaWebDAY5%E2%80%94%E2%80%94MySQL/">
   <meta property="og:locale" content="zh_CN">
   
     <meta name="twitter:card" content="summary">
@@ -53,9 +53,7 @@
     <link rel="alternate" type="application/atom+xml" title="keynary" href="/atom.xml">
   
   
-  
-<link rel="stylesheet" href="/css/style.css?v=20260716-archive-fix">
-
+  <link rel="stylesheet" href="/css/style.css?v=20261212-pages">
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body class="site-shell">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -99,9 +97,9 @@
     <div class="post-meta">
       <time datetime="2024-12-25T01:24:17.000Z">2024-12-25</time>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>约 1.3k 字</span>
+      <span>约 2.8k 字</span>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>3 分钟</span>
+      <span>7 分钟</span>
       
     </div>
     <h1>JavaWebDAY5——MySQL</h1>
@@ -117,12 +115,23 @@
   
 
   <div class="post-content">
-    <h3 id="基本语法"><a href="#基本语法" class="headerlink" title="基本语法"></a>基本语法</h3><h3 id="注释"><a href="#注释" class="headerlink" title="注释"></a>注释</h3>
+    <h3 id="基本语法"><a href="#基本语法" class="headerlink" title="基本语法"></a>基本语法</h3><h3 id="注释"><a href="#注释" class="headerlink" title="注释"></a>注释</h3><pre><code class="hljs sql"><span class="hljs-comment">-- 注释（两个-加上空格）</span></code></pre>
 
-<h3 id="创建表"><a href="#创建表" class="headerlink" title="创建表"></a>创建表</h3>
+<h3 id="创建表"><a href="#创建表" class="headerlink" title="创建表"></a>创建表</h3><pre><code class="hljs sql"><span class="hljs-keyword">create</span> <span class="hljs-keyword">table</span>  表名(
+        字段<span class="hljs-number">1</span>  字段<span class="hljs-number">1</span>类型 [约束]  [comment  字段<span class="hljs-number">1</span>注释 ],
+        字段<span class="hljs-number">2</span>  字段<span class="hljs-number">2</span>类型 [约束]  [comment  字段<span class="hljs-number">2</span>注释 ],
+        ......
+        字段n  字段n类型 [约束]  [comment  字段n注释 ]
+) [ comment  表注释 ] ;</code></pre>
 
 <p>有限制版</p>
-
+<pre><code class="hljs sql"><span class="hljs-keyword">create</span> <span class="hljs-keyword">table</span> tb_user (
+    id <span class="hljs-type">int</span> <span class="hljs-keyword">primary</span> key comment <span class="hljs-string">&#x27;ID,唯一标识&#x27;</span>,
+    username <span class="hljs-type">varchar</span>(<span class="hljs-number">20</span>) <span class="hljs-keyword">not</span> <span class="hljs-keyword">null</span> <span class="hljs-keyword">unique</span> comment <span class="hljs-string">&#x27;用户名&#x27;</span>,
+    name <span class="hljs-type">varchar</span>(<span class="hljs-number">10</span>) <span class="hljs-keyword">not</span> <span class="hljs-keyword">null</span> comment <span class="hljs-string">&#x27;姓名&#x27;</span>,
+    age <span class="hljs-type">int</span> comment <span class="hljs-string">&#x27;年龄&#x27;</span>,
+    gender <span class="hljs-type">char</span>(<span class="hljs-number">1</span>) <span class="hljs-keyword">default</span> <span class="hljs-string">&#x27;男&#x27;</span> comment <span class="hljs-string">&#x27;性别&#x27;</span>
+) comment <span class="hljs-string">&#x27;用户表&#x27;</span>;</code></pre>
 
 <table>
 <thead>
@@ -202,7 +211,7 @@
 <td>大整数值</td>
 </tr>
 <tr>
-<td>INT/INTEGER</td>
+<td>INT&#x2F;INTEGER</td>
 <td>4bytes</td>
 <td>(-2147483648，2147483647)</td>
 <td>(0，4294967295)</td>
@@ -252,9 +261,34 @@
 </tr>
 </tbody></table>
 <p>日期时间类型 ![[Pasted image 20241225082954.png]]</p>
-<h3 id="表查询-添加-修改删除"><a href="#表查询-添加-修改删除" class="headerlink" title="表查询-添加-修改删除"></a>表查询-添加-修改删除</h3>
+<h3 id="表查询-添加-修改删除"><a href="#表查询-添加-修改删除" class="headerlink" title="表查询-添加-修改删除"></a>表查询-添加-修改删除</h3><pre><code class="hljs sql"><span class="hljs-comment">-- 查询当前数据库的所有表</span>
+<span class="hljs-keyword">show</span> tables;
 
-<h3 id="DQL"><a href="#DQL" class="headerlink" title="DQL"></a>DQL</h3>
+<span class="hljs-comment">-- 查看指定的表结构</span>
+<span class="hljs-keyword">desc</span> 表名 ;   <span class="hljs-comment">-- 可以查看指定表的字段、字段的类型、是否可以为NULL、是否存在默认值等信息</span>
+
+<span class="hljs-comment">-- 查询指定表的建表语句</span>
+<span class="hljs-keyword">show</span> <span class="hljs-keyword">create</span> <span class="hljs-keyword">table</span> 表名 ;
+<span class="hljs-comment">-- 添加字段</span>
+<span class="hljs-keyword">alter</span> <span class="hljs-keyword">table</span> 表名 <span class="hljs-keyword">add</span>  字段名  类型(长度)  [comment 注释]  [约束];
+
+<span class="hljs-comment">-- 比如： 为tb_emp表添加字段qq，字段类型为 varchar(11)</span>
+<span class="hljs-keyword">alter</span> <span class="hljs-keyword">table</span> tb_emp <span class="hljs-keyword">add</span>  qq  <span class="hljs-type">varchar</span>(<span class="hljs-number">11</span>) comment <span class="hljs-string">&#x27;QQ号码&#x27;</span>;</code></pre>
+
+<h3 id="DQL"><a href="#DQL" class="headerlink" title="DQL"></a>DQL</h3><pre><code class="hljs sql"><span class="hljs-keyword">SELECT</span>
+        字段列表
+<span class="hljs-keyword">FROM</span>
+        表名列表
+<span class="hljs-keyword">WHERE</span>
+        条件列表
+<span class="hljs-keyword">GROUP</span>  <span class="hljs-keyword">BY</span>
+        分组字段列表
+<span class="hljs-keyword">HAVING</span>
+        分组后条件列表
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span>
+        排序字段列表
+LIMIT
+        分页参数</code></pre>
 
 <h3 id="聚合函数"><a href="#聚合函数" class="headerlink" title="聚合函数"></a>聚合函数</h3><p>常用聚合函数：</p>
 <table>
@@ -285,9 +319,22 @@
 <td>求和</td>
 </tr>
 </tbody></table>
+<pre><code class="hljs sql"><span class="hljs-comment">-- count(字段)</span>
+<span class="hljs-keyword">select</span> <span class="hljs-built_in">count</span>(id) <span class="hljs-keyword">from</span> emp;<span class="hljs-comment">-- 结果：30</span>
+<span class="hljs-keyword">select</span> <span class="hljs-built_in">count</span>(job) <span class="hljs-keyword">from</span> emp;<span class="hljs-comment">-- 结果：29 （聚合函数对NULL值不做计算）</span>
 
+<span class="hljs-comment">-- count(常量)</span>
+<span class="hljs-keyword">select</span> <span class="hljs-built_in">count</span>(<span class="hljs-number">0</span>) <span class="hljs-keyword">from</span> emp;
+<span class="hljs-keyword">select</span> <span class="hljs-built_in">count</span>(<span class="hljs-string">&#x27;A&#x27;</span>) <span class="hljs-keyword">from</span> emp;
 
-<h3 id="分组查询"><a href="#分组查询" class="headerlink" title="分组查询"></a>分组查询</h3>
+<span class="hljs-comment">-- count(*)  推荐此写法（MySQL底层进行了优化）</span>
+<span class="hljs-keyword">select</span> <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">from</span> emp;</code></pre>
+
+<h3 id="分组查询"><a href="#分组查询" class="headerlink" title="分组查询"></a>分组查询</h3><pre><code class="hljs sql"><span class="hljs-keyword">select</span> job, <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>)
+<span class="hljs-keyword">from</span> emp
+<span class="hljs-keyword">where</span> entry_date <span class="hljs-operator">&lt;=</span> <span class="hljs-string">&#x27;2015-01-01&#x27;</span>   <span class="hljs-comment">-- 分组前条件</span>
+<span class="hljs-keyword">group</span> <span class="hljs-keyword">by</span> job                      <span class="hljs-comment">-- 按照job字段分组</span>
+<span class="hljs-keyword">having</span> <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-operator">&gt;=</span> <span class="hljs-number">2</span>;             <span class="hljs-comment">-- 分组后条件</span></code></pre>
 
 <ul>
 <li><p>分组之后，查询的字段一般为聚合函数和分组字段，查询其他字段无任何意义</p>
@@ -302,7 +349,13 @@
 <li><p>判断条件不同：where不能对聚合函数进行判断，而having可以。</p>
 </li>
 </ul>
-<h3 id="排查查询"><a href="#排查查询" class="headerlink" title="排查查询"></a>排查查询</h3>
+<h3 id="排查查询"><a href="#排查查询" class="headerlink" title="排查查询"></a>排查查询</h3><pre><code class="hljs sql"><span class="hljs-keyword">select</span> id, username, password, name, gender, phone, salary, job, image, entry_date, create_time, update_time
+<span class="hljs-keyword">from</span> emp
+<span class="hljs-keyword">order</span> <span class="hljs-keyword">by</span> entry_date <span class="hljs-keyword">ASC</span>; <span class="hljs-comment">-- 按照entrydate字段下的数据进行升序排序</span>
+
+<span class="hljs-keyword">select</span> id, username, password, name, gender, phone, salary, job, image, entry_date, create_time, update_time
+<span class="hljs-keyword">from</span> emp
+<span class="hljs-keyword">order</span> <span class="hljs-keyword">by</span>  entry_date; <span class="hljs-comment">-- 默认就是ASC（升序）</span></code></pre>
 
 <ul>
 <li><p>排序方式：</p>
@@ -312,17 +365,23 @@
 <li><p>DESC：降序</p>
 </li>
 </ul>
+<pre><code class="hljs sql"><span class="hljs-keyword">select</span>  字段列表
+<span class="hljs-keyword">from</span>   表名
+[<span class="hljs-keyword">where</span>  条件列表]
+[<span class="hljs-keyword">group</span> <span class="hljs-keyword">by</span>  分组字段 ]
+<span class="hljs-keyword">order</span>  <span class="hljs-keyword">by</span>  字段<span class="hljs-number">1</span>  排序方式<span class="hljs-number">1</span> , 字段<span class="hljs-number">2</span>  排序方式<span class="hljs-number">2</span> … ;</code></pre>
 
-
-<h3 id="分页查询"><a href="#分页查询" class="headerlink" title="分页查询"></a>分页查询</h3>
+<h3 id="分页查询"><a href="#分页查询" class="headerlink" title="分页查询"></a>分页查询</h3><pre><code class="hljs sql"><span class="hljs-keyword">select</span>  字段列表  <span class="hljs-keyword">from</span>  表名  limit  起始索引, 查询记录数 ;</code></pre>
 
 <ul>
 <li>案例1：从起始索引0开始查询员工数据, 每页展示5条记录</li>
 </ul>
-
+<pre><code class="hljs sql"><span class="hljs-keyword">select</span> id, username, password, name, gender, phone, salary, job, image, entry_date, create_time, update_time
+<span class="hljs-keyword">from</span> emp
+limit <span class="hljs-number">0</span> , <span class="hljs-number">5</span>; <span class="hljs-comment">-- 从索引0开始，向后取5条记录</span></code></pre>
 
 <ol>
-<li><p>起始索引从0开始。 计算公式 ：起始索引 = （查询页码 - 1）* 每页显示记录数</p>
+<li><p>起始索引从0开始。 计算公式 ：起始索引 &#x3D; （查询页码 - 1）* 每页显示记录数</p>
 </li>
 <li><p>分页查询是数据库的方言，不同的数据库有不同的实现，MySQL中是LIMIT</p>
 </li>
@@ -360,7 +419,7 @@
           <a href="/atom.xml">RSS</a>
         
         
-          <a href="https://github.com/stoic-yang" rel="me noopener" target="_blank">GitHub</a>
+          <a href="https://github.com/keynary" rel="me noopener" target="_blank">GitHub</a>
         
       </nav>
     </div>
@@ -372,10 +431,8 @@
     </svg>
   </button>
 
-  
-<script src="/js/ambient.js?v=20260716-archive-fix"></script>
-
-  <script defer src="/js/main.js?v=20260716-archive-fix"></script>
+  <script src="/js/ambient.js?v=20261212-pages"></script>
+  <script defer src="/js/main.js?v=20261212-pages"></script>
   
 </body>
 </html>

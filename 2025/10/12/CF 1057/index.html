@@ -32,12 +32,12 @@
   <meta name="author" content="keynary">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f5f2" id="meta-theme-color">
-  <link rel="canonical" href="https://stoic-yang.github.io/2025/10/12/CF%201057/">
+  <link rel="canonical" href="https://keynary.github.io/2025/10/12/CF%201057/">
   <meta property="og:site_name" content="keynary">
   <meta property="og:title" content="CF 1057">
   <meta property="og:description" content="A#思维 我是 sb，潜意识以为只可以循环遍历一次，但是最后观察样例发现可以无限循环，那其实只需要统计有多少个不同的数就可以了，用 set 实现即可 B#思维 观察规律，把 xyz 并排拆成 2 进制看，注意到同一位上如果有两个数为 1，那么第三个数应该也为 1，所以把同一位的数相加，如果等于 2，那么就是不可能...">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://stoic-yang.github.io/2025/10/12/CF%201057/">
+  <meta property="og:url" content="https://keynary.github.io/2025/10/12/CF%201057/">
   <meta property="og:locale" content="zh_CN">
   
     <meta name="twitter:card" content="summary">
@@ -53,9 +53,7 @@
     <link rel="alternate" type="application/atom+xml" title="keynary" href="/atom.xml">
   
   
-  
-<link rel="stylesheet" href="/css/style.css?v=20260716-archive-fix">
-
+  <link rel="stylesheet" href="/css/style.css?v=20261212-pages">
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body class="site-shell">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -99,9 +97,9 @@
     <div class="post-meta">
       <time datetime="2025-10-12T12:19:20.000Z">2025-10-12</time>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>约 447 字</span>
+      <span>约 2.9k 字</span>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>1 分钟</span>
+      <span>7 分钟</span>
       
     </div>
     <h1>CF 1057</h1>
@@ -121,20 +119,186 @@
 <p>我是 sb，潜意识以为只可以循环遍历一次，但是最后观察样例发现可以无限循环，那其实只需要统计有多少个不同的数就可以了，用 set 实现即可</p>
 <h3 id="B"><a href="#B" class="headerlink" title="B"></a>B</h3><p>#思维</p>
 <p>观察规律，把 xyz 并排拆成 2 进制看，注意到同一位上如果有两个数为 1，那么第三个数应该也为 1，所以把同一位的数相加，如果等于 2，那么就是不可能的</p>
-<h3 id="解题小技巧"><a href="#解题小技巧" class="headerlink" title="解题小技巧"></a>解题小技巧</h3>
+<h3 id="解题小技巧"><a href="#解题小技巧" class="headerlink" title="解题小技巧"></a>解题小技巧</h3><pre><code class="hljs cpp"><span class="hljs-comment">// 1 取当前位</span>
+<span class="hljs-type">int</span> bit_X = x &amp; <span class="hljs-number">1</span>;
+<span class="hljs-comment">// 2 移位</span>
+x &gt;&gt;= <span class="hljs-number">1</span>;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">()</span> </span>&#123;
+    <span class="hljs-type">int</span> x, y, z;
+    cin &gt;&gt; x &gt;&gt; y &gt;&gt; z;
+
+    <span class="hljs-keyword">while</span> (x &gt; <span class="hljs-number">0</span> || y &gt; <span class="hljs-number">0</span> || z &gt; <span class="hljs-number">0</span>) &#123;
+        <span class="hljs-type">int</span> bit_x = x &amp; <span class="hljs-number">1</span>;
+        <span class="hljs-type">int</span> bit_y = y &amp; <span class="hljs-number">1</span>;
+        <span class="hljs-type">int</span> bit_z = z &amp; <span class="hljs-number">1</span>;
+
+        <span class="hljs-keyword">if</span> ((bit_x + bit_y + bit_z) == <span class="hljs-number">2</span>) &#123;
+            cout &lt;&lt; <span class="hljs-string">&quot;NO&quot;</span> &lt;&lt; endl;
+            <span class="hljs-keyword">return</span>;
+        &#125;
+
+        x &gt;&gt;= <span class="hljs-number">1</span>;
+        y &gt;&gt;= <span class="hljs-number">1</span>;
+        z &gt;&gt;= <span class="hljs-number">1</span>;
+    &#125;
+
+    cout &lt;&lt; <span class="hljs-string">&quot;YES&quot;</span> &lt;&lt; endl;
+&#125;</code></pre>
 
 <h3 id="C"><a href="#C" class="headerlink" title="C"></a>C</h3><p>#模拟 #几何</p>
 <p>很容易注意到偶数个一定要贪心用掉，其他的单个棍子保留，然后判断是否可以使用， 有一个坑点就是没有判断单个棍子的长度是否长于其他棍子的总长</p>
 <hr>
+<pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> int long long</span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">()</span> </span>&#123;
+    <span class="hljs-type">int</span> n;
+    cin &gt;&gt; n;
+    map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; mp;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; ++i) &#123;
+        <span class="hljs-type">int</span> x;
+        cin &gt;&gt; x;
+        mp[x]++;
+    &#125;
+
+    <span class="hljs-type">int</span> pp = <span class="hljs-number">0</span>;
+    <span class="hljs-type">int</span> mlen = <span class="hljs-number">0</span>;
+    vector&lt;<span class="hljs-type">int</span>&gt; singles;
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> <span class="hljs-type">const</span>&amp; [len, count] : mp) &#123;
+        <span class="hljs-keyword">if</span> (count &gt;= <span class="hljs-number">2</span>) &#123;
+            pp += len * (count / <span class="hljs-number">2</span> * <span class="hljs-number">2</span>);
+            mlen = <span class="hljs-built_in">max</span>(mlen, len);
+        &#125;
+        <span class="hljs-keyword">if</span> (count % <span class="hljs-number">2</span> == <span class="hljs-number">1</span>) &#123;
+            singles.<span class="hljs-built_in">push_back</span>(len);
+        &#125;
+    &#125;
+
+    <span class="hljs-built_in">sort</span>(singles.<span class="hljs-built_in">rbegin</span>(), singles.<span class="hljs-built_in">rend</span>());
+
+    <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;
+
+    <span class="hljs-keyword">if</span> (pp &gt; <span class="hljs-number">0</span> &amp;&amp; <span class="hljs-number">2</span> * mlen &lt; pp) &#123;
+        ans = pp;
+    &#125;
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> s : singles) &#123;
+        <span class="hljs-keyword">if</span> ((pp / <span class="hljs-built_in">max</span>(<span class="hljs-number">1LL</span>, mlen) / <span class="hljs-number">2</span> * <span class="hljs-number">2</span>) + <span class="hljs-number">1</span> &lt; <span class="hljs-number">3</span> &amp;&amp; pp==<span class="hljs-number">0</span>)&#123;
+            <span class="hljs-keyword">continue</span>;
+        &#125;
+
+        <span class="hljs-type">int</span> cp = pp + s;
+        <span class="hljs-type">int</span> cmx = <span class="hljs-built_in">max</span>(mlen, s);
+
+        <span class="hljs-keyword">if</span> (<span class="hljs-number">2</span> * cmx &lt; cp) &#123;
+            ans = <span class="hljs-built_in">max</span>(ans, cp);
+            <span class="hljs-keyword">break</span>;
+        &#125;
+    &#125;
+
+    <span class="hljs-keyword">if</span> (singles.<span class="hljs-built_in">size</span>() &gt;= <span class="hljs-number">2</span>) &#123;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">size_t</span> i = <span class="hljs-number">0</span>; i + <span class="hljs-number">1</span> &lt; singles.<span class="hljs-built_in">size</span>(); ++i) &#123;
+            <span class="hljs-type">int</span> s1 = singles[i];
+            <span class="hljs-type">int</span> s2 = singles[i<span class="hljs-number">+1</span>];
+
+            <span class="hljs-type">int</span> p = pp + s1 + s2;
+            <span class="hljs-type">int</span> cml = <span class="hljs-built_in">max</span>(mlen, s1);
+
+            <span class="hljs-keyword">if</span> (<span class="hljs-number">2</span> * cml &lt; p) &#123;
+                ans = <span class="hljs-built_in">max</span>(ans, p);
+                <span class="hljs-keyword">break</span>;
+            &#125;
+        &#125;
+    &#125;
+
+    cout &lt;&lt; ans &lt;&lt; endl;
+&#125;
+
+<span class="hljs-function"><span class="hljs-type">signed</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>&#123;
+    ios::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-literal">false</span>);
+    cin.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">nullptr</span>);
+    cout.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">nullptr</span>);
+
+    <span class="hljs-type">int</span> T = <span class="hljs-number">1</span>;
+    cin &gt;&gt; T;
+    <span class="hljs-keyword">while</span> (T--) &#123;
+        <span class="hljs-built_in">solve</span>();
+    &#125;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+&#125;</code></pre>
 
 <h2 id="D"><a href="#D" class="headerlink" title="D"></a>D</h2><p><a target="_blank" rel="noopener" href="https://codeforces.com/contest/2153/problem/D">https://codeforces.com/contest/2153/problem/D</a></p>
 <p>#DP #线性DP #分块</p>
 <p>启发性的循环写法：用一次遍历把相邻两个数进行交换</p>
-
+<pre><code class="hljs cpp"><span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++) &#123;
+        <span class="hljs-built_in">swap</span>(a[i], a[i<span class="hljs-number">-1</span>]);
+    &#125;
+<span class="hljs-comment">// 交换后就可以实现全部数进行左移一位</span></code></pre>
 
 <p>分块的思想：要使得差值最小，那么就要把数组分为 3 个数或者 2 个数一个小组，每个小组计算，再累加到答案上，那么题目就转化为了一个选或者不选的问题，于是就想到了使用 DP 计算，对于每一个下标 i，i 可能是和前面两个数一组，也可能是和前面一个数一组，线性 DP，可以通过O（n）的时间复杂度得到答案</p>
+<pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> rep(i, n) for(int i = 0; i &lt; n; i++)</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> int long long</span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-keyword">using</span> PII = pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;;
+<span class="hljs-keyword">using</span> ll = <span class="hljs-type">long</span> <span class="hljs-type">long</span>;
+<span class="hljs-keyword">constexpr</span> ll inf = <span class="hljs-number">0x3f3f3f3f3f3f3f3f</span>;
 
+<span class="hljs-function">ll <span class="hljs-title">cost</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y)</span> </span>&#123; <span class="hljs-keyword">return</span> <span class="hljs-built_in">abs</span>(x - y); &#125;
+
+<span class="hljs-function">ll <span class="hljs-title">cost</span><span class="hljs-params">(<span class="hljs-type">int</span> x, <span class="hljs-type">int</span> y, <span class="hljs-type">int</span> z)</span> </span>&#123;
+    <span class="hljs-keyword">if</span> (x &gt; y) &#123;
+        <span class="hljs-built_in">swap</span>(x, y);
+    &#125;
+    <span class="hljs-keyword">if</span> (y &gt; z) &#123;
+        <span class="hljs-built_in">swap</span>(y, z);
+    &#125;
+    <span class="hljs-keyword">if</span> (x &gt; y) &#123;
+        <span class="hljs-built_in">swap</span>(x, y);
+    &#125;
+    <span class="hljs-keyword">return</span> z - x;
+&#125;
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">()</span> </span>&#123;
+    <span class="hljs-type">int</span> n; cin &gt;&gt; n;
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">a</span><span class="hljs-params">(n<span class="hljs-number">+1</span>)</span></span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt;= n; i++) &#123;
+        cin &gt;&gt; a[i];
+    &#125;
+    <span class="hljs-type">int</span> ans = inf;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> cyc = <span class="hljs-number">0</span>; cyc &lt; <span class="hljs-number">4</span>; cyc++) &#123;
+        <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">dp</span><span class="hljs-params">(n<span class="hljs-number">+1</span>, inf)</span></span>;
+        dp[<span class="hljs-number">0</span>] = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++) &#123;
+            dp[i] = dp[i<span class="hljs-number">-2</span>] + <span class="hljs-built_in">cost</span>(a[i<span class="hljs-number">-1</span>], a[i]);
+            <span class="hljs-keyword">if</span> (i &gt;= <span class="hljs-number">3</span>) &#123;
+                dp[i] = <span class="hljs-built_in">min</span>(dp[i], dp[i<span class="hljs-number">-3</span>] + <span class="hljs-built_in">cost</span>(a[i<span class="hljs-number">-2</span>], a[i<span class="hljs-number">-1</span>], a[i]));
+            &#125;
+        &#125;
+        ans = <span class="hljs-built_in">min</span>(ans, dp[n]);
+
+        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++) &#123;
+            <span class="hljs-built_in">swap</span>(a[i], a[i<span class="hljs-number">-1</span>]);
+        &#125;
+    &#125;
+
+    cout &lt;&lt; ans &lt;&lt; endl;
+&#125;
+
+<span class="hljs-function"><span class="hljs-type">signed</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>&#123;
+    ios::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-literal">false</span>);
+    cin.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">nullptr</span>);
+    cout.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">nullptr</span>);
+
+    <span class="hljs-type">int</span> T = <span class="hljs-number">1</span>;
+    cin &gt;&gt; T;
+    <span class="hljs-keyword">while</span> (T--) &#123;
+        <span class="hljs-built_in">solve</span>();
+    &#125;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+&#125;</code></pre>
 
   </div>
 
@@ -166,7 +330,7 @@
           <a href="/atom.xml">RSS</a>
         
         
-          <a href="https://github.com/stoic-yang" rel="me noopener" target="_blank">GitHub</a>
+          <a href="https://github.com/keynary" rel="me noopener" target="_blank">GitHub</a>
         
       </nav>
     </div>
@@ -178,10 +342,8 @@
     </svg>
   </button>
 
-  
-<script src="/js/ambient.js?v=20260716-archive-fix"></script>
-
-  <script defer src="/js/main.js?v=20260716-archive-fix"></script>
+  <script src="/js/ambient.js?v=20261212-pages"></script>
+  <script defer src="/js/main.js?v=20261212-pages"></script>
   
 </body>
 </html>

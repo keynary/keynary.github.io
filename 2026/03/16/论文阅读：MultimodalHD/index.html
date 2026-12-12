@@ -32,15 +32,15 @@
   <meta name="author" content="keynary">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f5f2" id="meta-theme-color">
-  <link rel="canonical" href="https://stoic-yang.github.io/2026/03/16/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%EF%BC%9AMultimodalHD/">
+  <link rel="canonical" href="https://keynary.github.io/2026/03/16/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%EF%BC%9AMultimodalHD/">
   <meta property="og:site_name" content="keynary">
   <meta property="og:title" content="论文阅读：MultimodalHD">
   <meta property="og:description" content="研究问题模态异构性问题：不同客户端会从不同类型的传感器中采集数据，例如加速度计、陀螺仪等。现有最先进的多模态联邦学习方法通常采用模态专属模块（一般是RNN）来处理每一种模态。在边缘设备上运行资源开销较大。 模态干扰问题：在模态异构的多模态联邦学习中，不同客户端基于不同模态组合进行训练，容易形成分布不同、参数偏向不...">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://stoic-yang.github.io/2026/03/16/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%EF%BC%9AMultimodalHD/">
+  <meta property="og:url" content="https://keynary.github.io/2026/03/16/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%EF%BC%9AMultimodalHD/">
   <meta property="og:locale" content="zh_CN">
   
-    <meta property="og:image" content="https://stoic-yang.github.io/2026/03/16/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%EF%BC%9AMultimodalHD/2016974549703483675-01.png">
+    <meta property="og:image" content="https://keynary.github.io/2026/03/16/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%EF%BC%9AMultimodalHD/2016974549703483675-01.png">
     <meta name="twitter:card" content="summary_large_image">
   
   
@@ -54,11 +54,9 @@
     <link rel="alternate" type="application/atom+xml" title="keynary" href="/atom.xml">
   
   
-    <link rel="stylesheet" href="/vendor/katex/katex.min.css?v=20260716-archive-fix">
+    <link rel="stylesheet" href="/vendor/katex/katex.min.css?v=20261212-pages">
   
-  
-<link rel="stylesheet" href="/css/style.css?v=20260716-archive-fix">
-
+  <link rel="stylesheet" href="/css/style.css?v=20261212-pages">
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body class="site-shell">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -102,9 +100,9 @@
     <div class="post-meta">
       <time datetime="2026-03-16T12:32:41.000Z">2026-03-16</time>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>约 3.0k 字</span>
+      <span>约 5.3k 字</span>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>7 分钟</span>
+      <span>13 分钟</span>
       
     </div>
     <h1>论文阅读：MultimodalHD</h1>
@@ -144,19 +142,19 @@
 <li><p>用 permutation 编码时间顺序 为了加入时序信息，作者对第 t 个时刻的结果做了一个逻辑移位</p>
 <p>$$<br>ρ(t,Lt⊗IDj)<br>$$</p>
 </li>
-<li><p>把 $t =1$ 到 $t= T$ 时刻的结果结合起来，做一个 bipolarize 的操作，转化为 <code>&#123;-1, +1&#125;</code> 的形式</p>
-<p>$$<br>θ(xi(j))=BP(ρ(1,L1⊗IDj)⊗⋯⊗ρ(T,LT⊗IDj))<br>$$</p>
+<li><p>把 $t &#x3D;1$ 到 $t&#x3D; T$ 时刻的结果结合起来，做一个 bipolarize 的操作，转化为 <code>&#123;-1, +1&#125;</code> 的形式</p>
+<p>$$<br>θ(xi(j))&#x3D;BP(ρ(1,L1⊗IDj)⊗⋯⊗ρ(T,LT⊗IDj))<br>$$</p>
 <p>proximity-based aggregation<br>作者提出的 proximity-based aggregation 是一种基于客户端模型相似度的个性化聚合方法。设客户端上传的本地模型为 ${w_{1},\dots,w_{n}}$ ，首先计算任意两个客户端模型之间的余弦相似度：</p>
 </li>
 </ol>
-<p>$$<br>S_{ij}^{\cos}=\cos(w_{i},w_{j})<br>$$</p>
+<p>$$<br>S_{ij}^{\cos}&#x3D;\cos(w_{i},w_{j})<br>$$</p>
 <p>然后对客户端 $i$ 的相似度向量做 softmax，得到客户端 $j$ 在更新 $i$ 时的聚合权重：</p>
-<p>$$<br>\text{softmax}(S_i^{cos})<em>j = \frac{\exp(S</em>{ij}^{cos} / \tau)}{\sum_{k=1}^N \exp(S_{ik}^{cos} / \tau)}<br>$$</p>
+<p>$$<br>\text{softmax}(S_i^{cos})<em>j &#x3D; \frac{\exp(S</em>{ij}^{cos} &#x2F; \tau)}{\sum_{k&#x3D;1}^N \exp(S_{ik}^{cos} &#x2F; \tau)}<br>$$</p>
 <p>最后客户端 $i$ 的新模型由所有客户端模型加权得到：</p>
-<p>$$<br>w_i^{new} = \sum_{j=1}^N \text{softmax}(S_i^{cos})_j \cdot w_j<br>$$</p>
+<p>$$<br>w_i^{new} &#x3D; \sum_{j&#x3D;1}^N \text{softmax}(S_i^{cos})_j \cdot w_j<br>$$</p>
 <p>相似客户端贡献更大，不相似客户端贡献更小，从而减少模态不匹配带来的聚合冲突。</p>
-<h3 id="实验"><a href="#实验" class="headerlink" title="实验"></a>实验</h3><h3 id="实验数据集以及参数配置"><a href="#实验数据集以及参数配置" class="headerlink" title="实验数据集以及参数配置"></a>实验数据集以及参数配置</h3><p>实验部分主要是在三个多模态人体活动识别数据集上做的，分别是 HAR、MHEALTH 和 OPP。论文把任务设定成模态异构的 MFL，也就是不同客户端拥有不同的传感器组合。评价指标用的是 weighted F1，最后看的是所有客户端平均之后的 F1。实验设置里时间序列长度取 T=128T=128T=128，联邦训练一共 20 轮，每轮本地训练 2 个 epoch，batch size 是 64。对比的方法主要是两类已有的多模态联邦学习基线：Split-AE 和 FedMSplit。</p>
-<h3 id="实验结果"><a href="#实验结果" class="headerlink" title="实验结果"></a>实验结果</h3><p>在三个数据集上，MultimodalHD 相比现有 MFL baseline 能做到 better/comparable 的结果；其中在 HAR 和 MHEALTH 上，FedMSplit 最后还是略强一点，但作者强调 MultimodalHD 的性能已经比较接近最优，而且在 HAR 上收敛轮次还更快一些，在接近 SOTA 的水平上做到了更高的效率。</p>
+<h3 id="实验"><a href="#实验" class="headerlink" title="实验"></a>实验</h3><h3 id="实验数据集以及参数配置"><a href="#实验数据集以及参数配置" class="headerlink" title="实验数据集以及参数配置"></a>实验数据集以及参数配置</h3><p>实验部分主要是在三个多模态人体活动识别数据集上做的，分别是 HAR、MHEALTH 和 OPP。论文把任务设定成模态异构的 MFL，也就是不同客户端拥有不同的传感器组合。评价指标用的是 weighted F1，最后看的是所有客户端平均之后的 F1。实验设置里时间序列长度取 T&#x3D;128T&#x3D;128T&#x3D;128，联邦训练一共 20 轮，每轮本地训练 2 个 epoch，batch size 是 64。对比的方法主要是两类已有的多模态联邦学习基线：Split-AE 和 FedMSplit。</p>
+<h3 id="实验结果"><a href="#实验结果" class="headerlink" title="实验结果"></a>实验结果</h3><p>在三个数据集上，MultimodalHD 相比现有 MFL baseline 能做到 better&#x2F;comparable 的结果；其中在 HAR 和 MHEALTH 上，FedMSplit 最后还是略强一点，但作者强调 MultimodalHD 的性能已经比较接近最优，而且在 HAR 上收敛轮次还更快一些，在接近 SOTA 的水平上做到了更高的效率。</p>
 <h3 id="聚合策略对比分析"><a href="#聚合策略对比分析" class="headerlink" title="聚合策略对比分析"></a>聚合策略对比分析</h3><p>然后论文还单独做了一组聚合策略的对比实验。这里它固定本地模型训练流程，只替换联邦聚合方式，比较了 FedAvg、FedPer 和它自己的 proximity-based aggregation。结果是，在 HAR 和 MHEALTH 上，FedAvg 的结果最差，因为它对不同模态训练出来的模型做了一种比较粗暴的等权聚合。FedPer 因为允许最后的 MLP 层个性化，所以会稍微好一点；而论文自己的 proximity-based aggregation 在这两组数据上还能进一步提升。至于 OPP，三种聚合方式差别不大，论文把这个现象解释成 OPP 的模态异构性相对更弱。</p>
 <h3 id="实验效率"><a href="#实验效率" class="headerlink" title="实验效率"></a>实验效率</h3><p>效率实验其实是这篇最值得记的地方。论文专门在 Raspberry Pi 4B 上比较了不同方法每个 epoch 的训练时间，结果显示 MultimodalHD 比神经网络基线快 2x–8x。作者给出的解释是，HD 方法本身比较轻量，而且绕开了 RNN 这类顺序计算比较重的结构。虽然前面多了一个对多模态时间序列做 HD 编码的过程，但这个编码只需要在训练开始的时候做一次，后面随着训练进行，这部分成本会被摊薄；再加上静态编码器本身还比较容易并行，所以整体上时间优势比较明显。这个实验其实也是第一点创新最主要的支撑。</p>
 <h3 id="消融实验"><a href="#消融实验" class="headerlink" title="消融实验"></a>消融实验</h3><p>没有做完整的模块级消融实验。论文虽然对 aggregation 做了单独比较，但对于 HD encoder 和 attention fusion，都没有在同一个统一框架下做严格的替换实验。所以最后只能知道整套方法效果还不错，也能看出聚合策略有一定作用，但很难精确判断前两个创新点分别到底贡献了多少。</p>
@@ -164,21 +162,99 @@
 <h3 id="论文复现"><a href="#论文复现" class="headerlink" title="论文复现"></a>论文复现</h3><p>跑了一下 HAR 的结果，在 M4 的 mba 上 80s 就跑出结果了，联邦确实不太吃算力，但是因为没有风扇，电脑直接开始发烫了，所以就没有接着跑其他的数据集了</p>
 <p>复现最终结果的平均值是 0.816，跟论文的 0.821 相差不大</p>
 <h3 id="核心算法代码"><a href="#核心算法代码" class="headerlink" title="核心算法代码"></a>核心算法代码</h3><p>我比较感兴趣的首先就是这个 HD 编码在代码层面是怎么做的</p>
+<pre><code class="hljs text">def init_hvs(self):
+    # level hvs
+    num_flip = int(self.D * self.P)
+    self.level_hvs = [np.random.randint(2, size=self.D)]
+    for i in range(self.quantization_num-1):
+        new = copy.deepcopy(self.level_hvs[-1])
+        idx = np.random.choice(self.D,num_flip,replace=False)
+        new[idx] = 1-new[idx]
+        self.level_hvs.append(new)
+    self.level_hvs = np.stack(self.level_hvs)
 
+    # id hvs
+    self.id_hvs = []
+    if self.mode == &quot;HAR&quot;:
+        for i in range(9):
+            self.id_hvs.append(np.random.randint(2, size=self.D))
+    if self.mode == &quot;MHEALTH&quot;:
+        for i in range(21):
+            self.id_hvs.append(np.random.randint(2, size=self.D))
+    if self.mode == &quot;OPP&quot;:
+        for i in range(39):
+            self.id_hvs.append(np.random.randint(2, size=self.D))
+    self.id_hvs = np.stack(self.id_hvs)</code></pre>
 
 <p>quantize:</p>
-
+<pre><code class="hljs text">def quantize(self, one_sample):
+    T,M = one_sample.shape
+    quantization = self.level_hvs[
+        ((((one_sample - self.min) / self.range) * self.quantization_num) - 1).astype(&#x27;i&#x27;)
+    ]
+    return quantization</code></pre>
 
 <p>permute:</p>
-
+<pre><code class="hljs text">def permute(self,a):
+    for i in range(len(a)):
+        a[i] = np.roll(a[i],i,axis=1)
+    return a</code></pre>
 
 <p>这几个 HD 编码的核心步骤实现起来还是不难的</p>
 <p>然后是 proximity-based aggregation 相关的代码</p>
 <p>把每个 client 的模型参数拼成一个大向量，然后算 pairwise cosine，相似度做 softmax 得到权重：</p>
+<pre><code class="hljs text">def cal_proximity_matrix(self, clients_parameters):
+    # 记录参数顺序
+    param_order = list(clients_parameters[0].keys())
 
+    # 每个 client -&gt; 一个长向量
+    parameter_space_vector = []
+    for params in clients_parameters:
+        vec_parts = [torch.flatten(params[k]) for k in param_order]
+        parameter_space_vector.append(torch.cat(vec_parts, dim=0))
+    parameter_space_vector = torch.stack(parameter_space_vector)  # [N, D&#x27;]
+
+    # 余弦相似度矩阵
+    cos_sim_matrix = []
+    for i in range(self.num_client):
+        cos_sim_matrix.append(
+            torch.nn.functional.cosine_similarity(
+                parameter_space_vector[i], parameter_space_vector
+            )
+        )
+
+    # softmax(sim / temperature) -&gt; 权重矩阵
+    softmax_scores = []
+    for i in range(self.num_client):
+        softmax_scores.append(
+            torch.nn.functional.softmax(cos_sim_matrix[i] / self.temperature, dim=0)
+        )
+    return softmax_scores</code></pre>
 
 <p>aggregate_network_proximity：全参数 proximity 聚合</p>
+<pre><code class="hljs text">def aggregate_network_proximity(self):
+    # 收集每个 client 的可训练参数
+    clients_parameters = []
+    for c in self.clients:
+        params = &#123;&#125;
+        for name, p in c.model.named_parameters():
+            if p.requires_grad:
+                params[name] = p.data
+        clients_parameters.append(params)
 
+    # 计算 softmax 权重矩阵
+    softmax_score = self.cal_proximity_matrix(clients_parameters)
+    self.display_info(str(softmax_score))
+
+    for i in range(self.num_client):
+        for name, p in self.clients[i].model.named_parameters():
+            if p.requires_grad:
+                param_list = [cp[name] for cp in clients_parameters]
+                score_list = softmax_score[i].tolist()
+                param_update = sum(a * b for a, b in zip(param_list, score_list))
+                p.data = copy.deepcopy(param_update)
+
+    self.display_info(&#x27;Network aggregated (Proximity)&#x27;)</code></pre>
 
   </div>
 
@@ -210,7 +286,7 @@
           <a href="/atom.xml">RSS</a>
         
         
-          <a href="https://github.com/stoic-yang" rel="me noopener" target="_blank">GitHub</a>
+          <a href="https://github.com/keynary" rel="me noopener" target="_blank">GitHub</a>
         
       </nav>
     </div>
@@ -222,13 +298,11 @@
     </svg>
   </button>
 
+  <script src="/js/ambient.js?v=20261212-pages"></script>
+  <script defer src="/js/main.js?v=20261212-pages"></script>
   
-<script src="/js/ambient.js?v=20260716-archive-fix"></script>
-
-  <script defer src="/js/main.js?v=20260716-archive-fix"></script>
-  
-    <script defer src="/vendor/katex/katex.min.js?v=20260716-archive-fix"></script>
-    <script defer src="/js/math.js?v=20260716-archive-fix"></script>
+    <script defer src="/vendor/katex/katex.min.js?v=20261212-pages"></script>
+    <script defer src="/js/math.js?v=20261212-pages"></script>
   
 </body>
 </html>

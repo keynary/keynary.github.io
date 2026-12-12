@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-    <id>https://stoic-yang.github.io</id>
+    <id>https://keynary.github.io</id>
     <title>keynary</title>
-    <link href="https://stoic-yang.github.io" />
+    <link href="https://keynary.github.io" />
     <updated>2026-05-18T10:36:36.000Z</updated>
     <category term="总结" />
     <category term="反思" />
@@ -22,9 +22,9 @@
     <category term="java" />
     <category term="后端" />
     <entry>
-        <id>https://stoic-yang.github.io/2026/05/18/CS231n%20Softmax%20%E5%88%86%E7%B1%BB%E5%99%A8%E4%B8%8E%E4%BA%A4%E5%8F%89%E7%86%B5%E6%A2%AF%E5%BA%A6%EF%BC%881%EF%BC%89/</id>
+        <id>https://keynary.github.io/2026/05/18/CS231n%20Softmax%20%E5%88%86%E7%B1%BB%E5%99%A8%E4%B8%8E%E4%BA%A4%E5%8F%89%E7%86%B5%E6%A2%AF%E5%BA%A6%EF%BC%881%EF%BC%89/</id>
         <title>CS231n Softmax 分类器与交叉熵梯度（1）</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2026/05/18/CS231n%20Softmax%20%E5%88%86%E7%B1%BB%E5%99%A8%E4%B8%8E%E4%BA%A4%E5%8F%89%E7%86%B5%E6%A2%AF%E5%BA%A6%EF%BC%881%EF%BC%89/"/>
+        <link rel="alternate" href="https://keynary.github.io/2026/05/18/CS231n%20Softmax%20%E5%88%86%E7%B1%BB%E5%99%A8%E4%B8%8E%E4%BA%A4%E5%8F%89%E7%86%B5%E6%A2%AF%E5%BA%A6%EF%BC%881%EF%BC%89/"/>
         <content type="html">&lt;p&gt;Softmax 分类器与交叉熵梯度&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;[!abstract] 这篇笔记整理 CS231n assignment1 中 Softmax loss 的前向计算、交叉熵含义、梯度推导和 NumPy 实现。相关课程索引见 [[CS231n]]。&lt;/p&gt;
@@ -68,118 +68,157 @@
 &lt;td&gt;softmax 后的类别概率&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;&lt;/table&gt;
-&lt;p&gt;其中 $N$ 是样本数，$D$ 是特征维度，$C$ 是类别数。CIFAR-10 中 $C=10$。&lt;/p&gt;
+&lt;p&gt;其中 $N$ 是样本数，$D$ 是特征维度，$C$ 是类别数。CIFAR-10 中 $C&amp;#x3D;10$。&lt;/p&gt;
 &lt;h3 id=&#34;前向计算&#34;&gt;&lt;a href=&#34;#前向计算&#34; class=&#34;headerlink&#34; title=&#34;前向计算&#34;&gt;&lt;/a&gt;前向计算&lt;/h3&gt;&lt;p&gt;对单个样本 $x_i$，线性分类器先计算每个类别的分数：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;s_i = x_i W&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;s_i &amp;#x3D; x_i W&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;第 $j$ 个类别的分数是：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;s_{ij} = x_i W_{:,j}&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;s_{ij} &amp;#x3D; x_i W_{:,j}&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;Softmax 把分数转成概率：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;p_{ij} = \frac{\exp(s_{ij})}{\sum_{k=1}^{C}\exp(s_{ik})}&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;p_{ij} &amp;#x3D; \frac{\exp(s_{ij})}{\sum_{k&amp;#x3D;1}^{C}\exp(s_{ik})}&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;代码里会先做数值稳定处理：&lt;/p&gt;
 &lt;p&gt;$$&lt;br&gt;s_i \leftarrow s_i - \max_j s_{ij}&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;这是合法的，因为对任意常数 $a$：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;\frac{\exp(s_{ij} - a)}{\sum_{k=1}^{C}\exp(s_{ik} - a)} = \frac{\exp(s_{ij})}{\sum_{k=1}^{C}\exp(s_{ik})}&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;\frac{\exp(s_{ij} - a)}{\sum_{k&amp;#x3D;1}^{C}\exp(s_{ik} - a)} &amp;#x3D; \frac{\exp(s_{ij})}{\sum_{k&amp;#x3D;1}^{C}\exp(s_{ik})}&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;也就是说，整体平移 scores 不会改变 softmax 的概率。&lt;/p&gt;
 &lt;h3 id=&#34;Loss-的含义&#34;&gt;&lt;a href=&#34;#Loss-的含义&#34; class=&#34;headerlink&#34; title=&#34;Loss 的含义&#34;&gt;&lt;/a&gt;Loss 的含义&lt;/h3&gt;&lt;p&gt;第 $i$ 个样本的 Softmax 交叉熵 loss 是正确类别概率的负对数：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;L_i = -\log p_{i,y_i}&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;L_i &amp;#x3D; -\log p_{i,y_i}&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;展开可得：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;L_i = -\log \frac{\exp(s_{i,y_i})}{\sum_{k=1}^{C}\exp(s_{ik})}&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;L_i &amp;#x3D; -\log \frac{\exp(s_{i,y_i})}{\sum_{k&amp;#x3D;1}^{C}\exp(s_{ik})}&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;进一步化简：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;L_i = -s_{i,y_i} + \log \sum_{k=1}^{C}\exp(s_{ik})&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;L_i &amp;#x3D; -s_{i,y_i} + \log \sum_{k&amp;#x3D;1}^{C}\exp(s_{ik})&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;这个形式很适合推导梯度。&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;[!tip] 初始 loss 为什么接近 $-\log(0.1)$ 初始化时 $W$ 很小，各类别 score 接近，softmax 后每类概率大约是 $\frac{1}{10}$。因此 CIFAR-10 的初始单样本 loss 约为：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;-\log \frac{1}{10} = \log 10 \approx 2.3026&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;-\log \frac{1}{10} &amp;#x3D; \log 10 \approx 2.3026&lt;br&gt;$$&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h3 id=&#34;对-score-的梯度&#34;&gt;&lt;a href=&#34;#对-score-的梯度&#34; class=&#34;headerlink&#34; title=&#34;对 score 的梯度&#34;&gt;&lt;/a&gt;对 score 的梯度&lt;/h3&gt;&lt;p&gt;从化简后的单样本 loss 出发：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;L_i = -s_{i,y_i} + \log \sum_{k=1}^{C}\exp(s_{ik})&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;L_i &amp;#x3D; -s_{i,y_i} + \log \sum_{k&amp;#x3D;1}^{C}\exp(s_{ik})&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;对某个类别分数 $s_{ij}$ 求导：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;\frac{\partial L_i}{\partial s_{ij}} = \frac{\partial}{\partial s_{ij}} \left( -s_{i,y_i} + \log \sum_{k=1}^{C}\exp(s_{ik}) \right)&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;\frac{\partial L_i}{\partial s_{ij}} &amp;#x3D; \frac{\partial}{\partial s_{ij}} \left( -s_{i,y_i} + \log \sum_{k&amp;#x3D;1}^{C}\exp(s_{ik}) \right)&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;第一项给出：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;\frac{\partial (-s_{i,y_i})}{\partial s_{ij}} = \begin{cases} -1, &amp;amp; j = y_i \ 0, &amp;amp; j \ne y_i \end{cases}&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;\frac{\partial (-s_{i,y_i})}{\partial s_{ij}} &amp;#x3D; \begin{cases} -1, &amp;amp; j &amp;#x3D; y_i \ 0, &amp;amp; j \ne y_i \end{cases}&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;第二项给出：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;\frac{\partial}{\partial s_{ij}} \log \sum_{k=1}^{C}\exp(s_{ik}) = \frac{\exp(s_{ij})}{\sum_{k=1}^{C}\exp(s_{ik})} = p_{ij}&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;\frac{\partial}{\partial s_{ij}} \log \sum_{k&amp;#x3D;1}^{C}\exp(s_{ik}) &amp;#x3D; \frac{\exp(s_{ij})}{\sum_{k&amp;#x3D;1}^{C}\exp(s_{ik})} &amp;#x3D; p_{ij}&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;所以：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;\frac{\partial L_i}{\partial s_{ij}} = p_{ij} - \mathbf{1}(j = y_i)&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;\frac{\partial L_i}{\partial s_{ij}} &amp;#x3D; p_{ij} - \mathbf{1}(j &amp;#x3D; y_i)&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;等价地：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;\frac{\partial L_i}{\partial s_{ij}} = \begin{cases} p_{ij} - 1, &amp;amp; j = y_i \ p_{ij}, &amp;amp; j \ne y_i \end{cases}&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;\frac{\partial L_i}{\partial s_{ij}} &amp;#x3D; \begin{cases} p_{ij} - 1, &amp;amp; j &amp;#x3D; y_i \ p_{ij}, &amp;amp; j \ne y_i \end{cases}&lt;br&gt;$$&lt;/p&gt;
 &lt;h3 id=&#34;对权重-W-的梯度&#34;&gt;&lt;a href=&#34;#对权重-W-的梯度&#34; class=&#34;headerlink&#34; title=&#34;对权重 $W$ 的梯度&#34;&gt;&lt;/a&gt;对权重 $W$ 的梯度&lt;/h3&gt;&lt;p&gt;因为：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;s_{ij} = \sum_{d=1}^{D} x_{id} W_{dj}&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;s_{ij} &amp;#x3D; \sum_{d&amp;#x3D;1}^{D} x_{id} W_{dj}&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;所以：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;\frac{\partial s_{ij}}{\partial W_{dj}} = x_{id}&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;\frac{\partial s_{ij}}{\partial W_{dj}} &amp;#x3D; x_{id}&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;链式法则得到逐元素梯度：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;\frac{\partial L_i}{\partial W_{dj}} = x_{id}\left(p_{ij} - \mathbf{1}(j = y_i)\right)&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;\frac{\partial L_i}{\partial W_{dj}} &amp;#x3D; x_{id}\left(p_{ij} - \mathbf{1}(j &amp;#x3D; y_i)\right)&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;写成列向量形式：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;\nabla_{W_{:,j}} L_i = x_i^\top\left(p_{ij} - \mathbf{1}(j = y_i)\right)&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;\nabla_{W_{:,j}} L_i &amp;#x3D; x_i^\top\left(p_{ij} - \mathbf{1}(j &amp;#x3D; y_i)\right)&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;如果令 $Y$ 是 one-hot 标签矩阵：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;Y_{ij}=\mathbf{1}(j=y_i)&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;Y_{ij}&amp;#x3D;\mathbf{1}(j&amp;#x3D;y_i)&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;则整个 batch 的平均 loss 为：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;L = -\frac{1}{N}\sum_{i=1}^{N}\log P_{i,y_i} + \lambda \sum_{d=1}^{D}\sum_{j=1}^{C} W_{dj}^{2}&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;L &amp;#x3D; -\frac{1}{N}\sum_{i&amp;#x3D;1}^{N}\log P_{i,y_i} + \lambda \sum_{d&amp;#x3D;1}^{D}\sum_{j&amp;#x3D;1}^{C} W_{dj}^{2}&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;对应梯度是：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;\nabla_W L = \frac{1}{N}X^\top(P-Y) + 2\lambda W&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;\nabla_W L &amp;#x3D; \frac{1}{N}X^\top(P-Y) + 2\lambda W&lt;br&gt;$$&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;[!warning] 正则化系数 CS231n 这里的 loss 写成 $\lambda \sum W^2$，所以正则项梯度是 $2\lambda W$。如果 loss 写成 $\frac{1}{2}\lambda \sum W^2$，梯度才是 $\lambda W$。&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;h3 id=&#34;Naive-实现&#34;&gt;&lt;a href=&#34;#Naive-实现&#34; class=&#34;headerlink&#34; title=&#34;Naive 实现&#34;&gt;&lt;/a&gt;Naive 实现&lt;/h3&gt;&lt;p&gt;在 &lt;code&gt;softmax_loss_naive&lt;/code&gt; 的循环里，已经得到单个样本的概率向量 &lt;code&gt;p&lt;/code&gt; 后，可以直接构造：&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;dscores = p.copy()
+dscores[y[i]] -= 1
 
+dW += np.outer(X[i], dscores)&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;循环结束后做平均并加正则项：&lt;/p&gt;
-
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;loss = loss / num_train + reg * np.sum(W * W)
+dW = dW / num_train + 2 * reg * W&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;这里 &lt;code&gt;np.outer(X[i], dscores)&lt;/code&gt; 的形状是：&lt;/p&gt;
 &lt;p&gt;$$&lt;br&gt;D \times C&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;正好和 $W$ 的形状一致。&lt;/p&gt;
-&lt;h3 id=&#34;向量化实现&#34;&gt;&lt;a href=&#34;#向量化实现&#34; class=&#34;headerlink&#34; title=&#34;向量化实现&#34;&gt;&lt;/a&gt;向量化实现&lt;/h3&gt;
+&lt;h3 id=&#34;向量化实现&#34;&gt;&lt;a href=&#34;#向量化实现&#34; class=&#34;headerlink&#34; title=&#34;向量化实现&#34;&gt;&lt;/a&gt;向量化实现&lt;/h3&gt;&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;scores = X.dot(W)
+scores -= np.max(scores, axis=1, keepdims=True)
+
+probs = np.exp(scores)
+probs /= np.sum(probs, axis=1, keepdims=True)
+
+loss = -np.sum(np.log(probs[np.arange(num_train), y]))
+loss = loss / num_train + reg * np.sum(W * W)
+
+dscores = probs.copy()
+dscores[np.arange(num_train), y] -= 1
+
+dW = X.T.dot(dscores)
+dW = dW / num_train + 2 * reg * W&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;向量化代码对应公式：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;S = XW&lt;br&gt;$$&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;P = \operatorname{softmax}(S)&lt;br&gt;$$&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;\nabla_W L = \frac{1}{N}X^\top(P-Y) + 2\lambda W&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;S &amp;#x3D; XW&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;P &amp;#x3D; \operatorname{softmax}(S)&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;\nabla_W L &amp;#x3D; \frac{1}{N}X^\top(P-Y) + 2\lambda W&lt;br&gt;$$&lt;/p&gt;
 &lt;h3 id=&#34;LinearClassifier-中的-SGD&#34;&gt;&lt;a href=&#34;#LinearClassifier-中的-SGD&#34; class=&#34;headerlink&#34; title=&#34;LinearClassifier 中的 SGD&#34;&gt;&lt;/a&gt;&lt;code&gt;LinearClassifier&lt;/code&gt; 中的 SGD&lt;/h3&gt;&lt;p&gt;&lt;code&gt;LinearClassifier&lt;/code&gt; 是线性分类器的基类，负责通用训练流程；具体使用 SVM loss 还是 Softmax cross-entropy loss 由子类决定：&lt;/p&gt;
-
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;class Softmax(LinearClassifier):
+    def loss(self, X_batch, y_batch, reg):
+        return softmax_loss_vectorized(self.W, X_batch, y_batch, reg)&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;训练时每一步不是使用全部训练集，而是随机采样一个 minibatch：&lt;/p&gt;
-
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;batch_indices = np.random.choice(num_train, batch_size, replace=True)
+X_batch = X[batch_indices]
+y_batch = y[batch_indices]&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;其中有放回采样允许同一个样本在一个 batch 中出现多次。这样每一步得到的是整体梯度的随机近似，计算更快。&lt;/p&gt;
 &lt;p&gt;权重更新是标准梯度下降：&lt;/p&gt;
 &lt;p&gt;$$&lt;br&gt;W \leftarrow W - \eta \nabla_W L&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;代码对应：&lt;/p&gt;
-
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;loss, grad = self.loss(X_batch, y_batch, reg)
+self.W -= learning_rate * grad&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;这里 &lt;code&gt;grad&lt;/code&gt; 与 &lt;code&gt;self.W&lt;/code&gt; 形状相同。若 $W \in \mathbb{R}^{D \times C}$，则：&lt;/p&gt;
 &lt;p&gt;$$&lt;br&gt;grad \in \mathbb{R}^{D \times C}&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;矩阵写法等价于逐元素更新：&lt;/p&gt;
 &lt;p&gt;$$&lt;br&gt;W_{dj} \leftarrow W_{dj} - \eta \frac{\partial L}{\partial W_{dj}}&lt;br&gt;$$&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;[!warning] 更新公式的常见错误 &lt;code&gt;self.W = learning_rate * grad&lt;/code&gt; 会直接用梯度覆盖权重，训练会退化到接近随机猜测。正确写法必须保留旧权重：&lt;br&gt;&amp;gt; self.W -= learning_rate * grad &amp;gt; ``` ## 权重矩阵  的含义 在线性分类器中：  如果 ，，则 。  的每一列对应一个类别的线性模板：  第  类的分数为：  因此预测时取分数最高的类别： ```python scores = X.dot(self.W) y_pred = np.argmax(scores, axis=1)&lt;/p&gt;
+&lt;p&gt;[!warning] 更新公式的常见错误 &lt;code&gt;self.W = learning_rate * grad&lt;/code&gt; 会直接用梯度覆盖权重，训练会退化到接近随机猜测。正确写法必须保留旧权重：&lt;br&gt;&amp;gt; self.W -&amp;#x3D; learning_rate * grad &amp;gt; ``` ## 权重矩阵 &lt;!--MATH\_PH\_72--&gt; 的含义 在线性分类器中： &lt;!--MATH\_PH\_30--&gt; 如果 &lt;!--MATH\_PH\_73--&gt;，&lt;!--MATH\_PH\_74--&gt;，则 &lt;!--MATH\_PH\_75--&gt;。 &lt;!--MATH\_PH\_76--&gt; 的每一列对应一个类别的线性模板： &lt;!--MATH\_PH\_31--&gt; 第 &lt;!--MATH\_PH\_77--&gt; 类的分数为： &lt;!--MATH\_PH\_32--&gt; 因此预测时取分数最高的类别： ```python scores &amp;#x3D; X.dot(self.W) y_pred &amp;#x3D; np.argmax(scores, axis&amp;#x3D;1)&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;对于 CIFAR-10，若使用 bias trick，通常有：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;D = 32 \times 32 \times 3 + 1 = 3073,\quad C=10&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;D &amp;#x3D; 32 \times 32 \times 3 + 1 &amp;#x3D; 3073,\quad C&amp;#x3D;10&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;所以：&lt;/p&gt;
 &lt;p&gt;$$&lt;br&gt;W \in \mathbb{R}^{3073 \times 10}&lt;br&gt;$$&lt;/p&gt;
 &lt;h3 id=&#34;正则化如何进入-loss-与梯度&#34;&gt;&lt;a href=&#34;#正则化如何进入-loss-与梯度&#34; class=&#34;headerlink&#34; title=&#34;正则化如何进入 loss 与梯度&#34;&gt;&lt;/a&gt;正则化如何进入 loss 与梯度&lt;/h3&gt;&lt;p&gt;总 loss 包含数据损失和 L2 正则化项：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;L = L_{\text{data}} + \lambda \sum_{d=1}^{D}\sum_{j=1}^{C}W_{dj}^{2}&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;L &amp;#x3D; L_{\text{data}} + \lambda \sum_{d&amp;#x3D;1}^{D}\sum_{j&amp;#x3D;1}^{C}W_{dj}^{2}&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;其中 $L_{\text{data}}$ 是模型在训练样本上的分类损失。对 Softmax 来说：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;L_{\text{data}} = -\frac{1}{N}\sum_{i=1}^{N}\log \frac{\exp(s_{i,y_i})}{\sum_{j=1}^{C}\exp(s_{ij})}&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;L_{\text{data}} &amp;#x3D; -\frac{1}{N}\sum_{i&amp;#x3D;1}^{N}\log \frac{\exp(s_{i,y_i})}{\sum_{j&amp;#x3D;1}^{C}\exp(s_{ij})}&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;正则项的梯度为：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;\frac{\partial}{\partial W} \left( \lambda \sum_{d=1}^{D}\sum_{j=1}^{C}W_{dj}^{2} \right) = 2\lambda W&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;\frac{\partial}{\partial W} \left( \lambda \sum_{d&amp;#x3D;1}^{D}\sum_{j&amp;#x3D;1}^{C}W_{dj}^{2} \right) &amp;#x3D; 2\lambda W&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;所以代码中正则化同时体现在 loss 和梯度：&lt;/p&gt;
-
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;loss = data_loss + reg * np.sum(W * W)
+dW = data_grad + 2 * reg * W&lt;/code&gt;&lt;/pre&gt;
 
 &lt;h3 id=&#34;超参数搜索与验证集&#34;&gt;&lt;a href=&#34;#超参数搜索与验证集&#34; class=&#34;headerlink&#34; title=&#34;超参数搜索与验证集&#34;&gt;&lt;/a&gt;超参数搜索与验证集&lt;/h3&gt;&lt;p&gt;&lt;code&gt;learning_rate&lt;/code&gt; 控制每次沿负梯度方向走多大一步，&lt;code&gt;reg&lt;/code&gt; 控制权重惩罚强度。CS231n 中通常用验证集选择这两个超参数：&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;results = &amp;#123;&amp;#125;
+best_val = -1
+best_softmax = None
 
+for lr in learning_rates:
+    for reg in regularization_strengths:
+        classifier = Softmax()
+        classifier.train(X_train, y_train, learning_rate=lr, reg=reg,
+                         num_iters=1500, verbose=False)
+
+        train_accuracy = np.mean(y_train == classifier.predict(X_train))
+        val_accuracy = np.mean(y_val == classifier.predict(X_val))
+        results[(lr, reg)] = (train_accuracy, val_accuracy)
+
+        if val_accuracy &amp;gt; best_val:
+            best_val = val_accuracy
+            best_softmax = classifier&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;选择依据应是验证集准确率 &lt;code&gt;val_accuracy&lt;/code&gt;，不是训练集准确率。训练集准确率高但验证集准确率低，通常意味着过拟合或超参数不合适。&lt;/p&gt;
 &lt;h3 id=&#34;权重可视化&#34;&gt;&lt;a href=&#34;#权重可视化&#34; class=&#34;headerlink&#34; title=&#34;权重可视化&#34;&gt;&lt;/a&gt;权重可视化&lt;/h3&gt;&lt;p&gt;Softmax 分类器学到的每个类别权重 $w_c$ 可以 reshape 成 $32 \times 32 \times 3$ 的图像。它通常看起来像一个模糊的类别模板，而不是清晰图片。&lt;/p&gt;
 &lt;p&gt;这是因为分类分数是点积：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;s_c = x^\top w_c&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;s_c &amp;#x3D; x^\top w_c&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;若输入图像与某个类别的权重模板匹配，该类别分数就会更高。权重图可能带有类别常见背景或颜色，例如飞机与船可能出现蓝色区域，动物类别可能出现绿色或棕色区域。&lt;/p&gt;
 &lt;p&gt;这些模板模糊的原因是线性分类器每个类别只有一个模板，无法表达同一类别中姿态、位置、背景和外观的复杂变化。&lt;/p&gt;
 &lt;h3 id=&#34;易错点&#34;&gt;&lt;a href=&#34;#易错点&#34; class=&#34;headerlink&#34; title=&#34;易错点&#34;&gt;&lt;/a&gt;易错点&lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;&lt;code&gt;scores -= np.max(scores)&lt;/code&gt; 只是数值稳定处理，不改变 softmax 结果。&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;softmax.py&lt;/code&gt; 里 “normalized hinge loss” 的注释不准确，这里实际是 Softmax cross-entropy loss。&lt;/li&gt;
-&lt;li&gt;正确类别处需要执行 &lt;code&gt;dscores[y[i]] -= 1&lt;/code&gt;，因为 $\frac{\partial L_i}{\partial s_{ij}} = p_{ij} - \mathbf{1}(j=y_i)$。&lt;/li&gt;
+&lt;li&gt;正确类别处需要执行 &lt;code&gt;dscores[y[i]] -= 1&lt;/code&gt;，因为 $\frac{\partial L_i}{\partial s_{ij}} &amp;#x3D; p_{ij} - \mathbf{1}(j&amp;#x3D;y_i)$。&lt;/li&gt;
 &lt;li&gt;正则化 loss 使用 &lt;code&gt;reg * np.sum(W * W)&lt;/code&gt; 时，梯度必须加 &lt;code&gt;2 * reg * W&lt;/code&gt;。&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;LinearClassifier.train()&lt;/code&gt; 中要写 &lt;code&gt;self.W -= learning_rate * grad&lt;/code&gt;，不要把 &lt;code&gt;W&lt;/code&gt; 覆盖成 &lt;code&gt;learning_rate * grad&lt;/code&gt;。&lt;/li&gt;
 &lt;li&gt;notebook 修改外部 &lt;code&gt;.py&lt;/code&gt; 后若表现仍像旧代码，应重启 kernel 或用 &lt;code&gt;importlib.reload&lt;/code&gt; 确认实际加载的文件。&lt;/li&gt;
@@ -199,9 +238,9 @@
         <updated>2026-05-18T10:36:36.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2026/04/13/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C%EF%BC%883%EF%BC%89/</id>
+        <id>https://keynary.github.io/2026/04/13/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C%EF%BC%883%EF%BC%89/</id>
         <title>大二被预制进课题组打工是什么体验（3）</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2026/04/13/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C%EF%BC%883%EF%BC%89/"/>
+        <link rel="alternate" href="https://keynary.github.io/2026/04/13/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C%EF%BC%883%EF%BC%89/"/>
         <content type="html">&lt;p&gt;前文提要：&lt;a href=&#34;https://zhuanlan.zhihu.com/p/2008968826507793882&#34;&gt;大二被预制进学校课题组打工是什么体验（2）&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;事实上到这一篇文章就已经不会再描述自己在预制的课题组打工是什么体验了，因为我已经退出之前的课题组了。&lt;/p&gt;
 &lt;p&gt;其实在大二真正投身做科研，在 211 及以下绝对算是非常小众的，所以很多人都会很好奇在大二就进组做科研的人都是怎么一个经历。&lt;/p&gt;
@@ -209,7 +248,7 @@
 &lt;p&gt;我在大一甚至大二上的时候对这些东西都非常感兴趣，即便是当时完全没有想要做科研。所以简单分享一下我的经历和感受。&lt;/p&gt;
 &lt;p&gt;首先是为什么要做科研呢？一般可以归结为两种动机，一个是让自己能保研去更好的学校或者更好的组，还有一部分人是真的想做科研本身，去改变这个世界。&lt;/p&gt;
 &lt;p&gt;也会有很多人好奇怎么去找第一个课题组打工的，这个东西可以说很简单，也可以说很复杂，简单说，你要去找一个老师进组科研，你只需要找老师聊一次天或者发一封邮件，有面试过面试，没面试就是直接进了，就是这么简单。&lt;/p&gt;
-&lt;p&gt;我以前听说的也是这样的步骤，但是不行动，如果只是道听途说的话，对一些话的描述是不会有实感的，我觉得没有切身体验是无法体会这样一个过程到底是怎么样的，你如果想知道到底怎么做，最好的办法是马上给自己做一个简历/搜索老师/询问学长学姐相关建议/邮箱联系导师/线下堵老师，只有你真的行动了，你才会知道原来是这样的。&lt;/p&gt;
+&lt;p&gt;我以前听说的也是这样的步骤，但是不行动，如果只是道听途说的话，对一些话的描述是不会有实感的，我觉得没有切身体验是无法体会这样一个过程到底是怎么样的，你如果想知道到底怎么做，最好的办法是马上给自己做一个简历&amp;#x2F;搜索老师&amp;#x2F;询问学长学姐相关建议&amp;#x2F;邮箱联系导师&amp;#x2F;线下堵老师，只有你真的行动了，你才会知道原来是这样的。&lt;/p&gt;
 &lt;p&gt;如果你有志于科研，我的建议是尽早的进组，如果要进组的话，就不要等，一定要马上让自己行动起来。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;一切人生的进展都依赖于执行&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;每次犹豫，你都必须考虑这是否是你此生仅有的一次机会&lt;/strong&gt;&lt;/p&gt;
@@ -238,31 +277,177 @@
         <updated>2026-04-13T14:32:37.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2026/03/25/CF2074EFG/</id>
+        <id>https://keynary.github.io/2026/03/25/CF2074EFG/</id>
         <title>CF2074EFG</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2026/03/25/CF2074EFG/"/>
+        <link rel="alternate" href="https://keynary.github.io/2026/03/25/CF2074EFG/"/>
         <content type="html">&lt;p&gt;大概率只有自己能看懂的题解，只是简单记录一下&lt;/p&gt;
 &lt;h3 id=&#34;CF2074E&#34;&gt;&lt;a href=&#34;#CF2074E&#34; class=&#34;headerlink&#34; title=&#34;CF2074E&#34;&gt;&lt;/a&gt;CF2074E&lt;/h3&gt;&lt;p&gt;&lt;a href=&#34;https://zhuanlan.zhihu.com/write#%E9%9A%8F%E6%9C%BA%E5%8C%96&#34;&gt;#随机化&lt;/a&gt; &lt;a href=&#34;https://zhuanlan.zhihu.com/write#%E9%9A%8F%E6%9C%BA%E6%95%B0%E7%94%9F%E6%88%90&#34;&gt;#随机数生成&lt;/a&gt;&lt;br&gt;生成随机数的代码： mt19937 rng(clock() + time(0));&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;#include &amp;lt;bits/stdc++.h&amp;gt;
+#define int long long
+using namespace std;
+using PII = pair&amp;lt;int, int&amp;gt;;
 
+mt19937 rng(clock()+time(0));
+
+void solve() &amp;#123;
+    int n;
+    cin &amp;gt;&amp;gt; n;
+    if (n == -1)
+        exit(0);
+
+    auto query = [&amp;amp;](int x, int y, int z) -&amp;gt; int &amp;#123;
+        cout &amp;lt;&amp;lt; &amp;quot;? &amp;quot; &amp;lt;&amp;lt; x &amp;lt;&amp;lt; &amp;quot; &amp;quot; &amp;lt;&amp;lt; y &amp;lt;&amp;lt; &amp;quot; &amp;quot; &amp;lt;&amp;lt; z &amp;lt;&amp;lt; endl;
+        int res;
+        cin &amp;gt;&amp;gt; res;
+        if (res == -1)
+            exit(0);
+        return res;
+    &amp;#125;;
+
+    auto submit = [&amp;amp;](int x, int y, int z) &amp;#123; cout &amp;lt;&amp;lt; &amp;quot;! &amp;quot; &amp;lt;&amp;lt; x &amp;lt;&amp;lt; &amp;quot; &amp;quot; &amp;lt;&amp;lt; y &amp;lt;&amp;lt; &amp;quot; &amp;quot; &amp;lt;&amp;lt; z &amp;lt;&amp;lt; endl; &amp;#125;;
+
+    int x = 1, y = 2, z = 3;
+    while (true) &amp;#123;
+        int p = query(x, y, z);
+        if (p == 0) &amp;#123;
+            submit(x, y, z);
+            return;
+        &amp;#125;
+        int t = rng() % 3;
+        if (t == 0)
+            x = p;
+        else if (t == 1)
+            y = p;
+        else
+            z = p;
+    &amp;#125;
+&amp;#125;
+
+signed main() &amp;#123;
+    int T = 1;
+    cin &amp;gt;&amp;gt; T;
+    while (T--)
+        solve();
+&amp;#125;&lt;/code&gt;&lt;/pre&gt;
 
 &lt;h3 id=&#34;CF2074F&#34;&gt;&lt;a href=&#34;#CF2074F&#34; class=&#34;headerlink&#34; title=&#34;CF2074F&#34;&gt;&lt;/a&gt;CF2074F&lt;/h3&gt;&lt;p&gt;&lt;a href=&#34;https://zhuanlan.zhihu.com/write#%E7%BA%BF%E6%AE%B5%E6%A0%91&#34;&gt;#线段树&lt;/a&gt; &lt;a href=&#34;https://zhuanlan.zhihu.com/write#%E4%BA%8C%E5%88%86&#34;&gt;#二分&lt;/a&gt; &lt;a href=&#34;https://zhuanlan.zhihu.com/write#%E5%88%86%E5%9D%97&#34;&gt;#分块&lt;/a&gt; &lt;a href=&#34;https://zhuanlan.zhihu.com/write#%E6%9A%B4%E5%8A%9B&#34;&gt;#暴力&lt;/a&gt;&lt;br&gt;题意：给你一个 a\times b 的矩形，你需要用边长为 2^k 的正方形覆盖它，问最少用多少个正方形可以恰好覆盖&lt;br&gt;思路：把 a\times b 的矩阵拆分成两个维度来看，把 a 和 b 分别拆分成一堆 2^k 长度的段，然后枚举 x 和 y 上所有拆分出来的段，计算答案即可，这里切分需要用到线段树的思想&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;#include &amp;lt;bits/stdc++.h&amp;gt;
+#define int long long
+using namespace std;
+using PII = pair&amp;lt;int, int&amp;gt;;
 
+void solve() &amp;#123;
+    int l1, r1, l2, r2;
+    cin &amp;gt;&amp;gt; l1 &amp;gt;&amp;gt; r1 &amp;gt;&amp;gt; l2 &amp;gt;&amp;gt; r2;
+
+    vector&amp;lt;PII&amp;gt; it1, it2;
+    auto rec = [&amp;amp;](auto &amp;amp;&amp;amp;rec, int L, int R, int l, int r, vector&amp;lt;PII&amp;gt; &amp;amp;v) -&amp;gt; void &amp;#123;
+        if (r &amp;lt;= L || l &amp;gt;= R)
+            return;
+        if (l &amp;lt;= L &amp;amp;&amp;amp; R &amp;lt;= r) &amp;#123;
+            v.emplace_back(L, R);
+            return;
+        &amp;#125;
+        rec(rec, L, (L + R) / 2, l, r, v);
+        rec(rec, (L + R) / 2, R, l, r, v);
+    &amp;#125;;
+
+    rec(rec, 0, 1 &amp;lt;&amp;lt; 25, l1, r1, it1);
+    rec(rec, 0, 1 &amp;lt;&amp;lt; 25, l2, r2, it2);
+    int ans = 0;
+
+    for (auto [al, ar] : it1) &amp;#123;
+        for (auto [bl, br] : it2) &amp;#123;
+            int a = ar - al, b = br - bl;
+            if (a &amp;lt; b)
+                swap(a, b);
+            ans += a / b;
+        &amp;#125;
+    &amp;#125;
+
+    cout &amp;lt;&amp;lt; ans &amp;lt;&amp;lt; endl;
+&amp;#125;
+
+signed main() &amp;#123;
+    ios::sync_with_stdio(0);
+    cin.tie(0), cout.tie(0);
+    int T = 1;
+    cin &amp;gt;&amp;gt; T;
+    while (T--)
+        solve();
+&amp;#125;&lt;/code&gt;&lt;/pre&gt;
 
 &lt;h3 id=&#34;CF2074G&#34;&gt;&lt;a href=&#34;#CF2074G&#34; class=&#34;headerlink&#34; title=&#34;CF2074G&#34;&gt;&lt;/a&gt;CF2074G&lt;/h3&gt;&lt;p&gt;&lt;a href=&#34;https://zhuanlan.zhihu.com/write#%E5%A4%9A%E8%BE%B9%E5%BD%A2DP&#34;&gt;#多边形DP&lt;/a&gt; &lt;a href=&#34;https://zhuanlan.zhihu.com/write#%E5%8C%BA%E9%97%B4DP&#34;&gt;#区间DP&lt;/a&gt; &lt;a href=&#34;https://zhuanlan.zhihu.com/write#%E5%A4%84%E7%90%86%E7%8E%AF%E5%BD%A2&#34;&gt;#处理环形&lt;/a&gt;&lt;br&gt;题意：给你一个多边形，你可以选择三个顶点，并且得到三个顶点乘积的值，目标是最大化得到的值，但是你不能选择三个顶点形成的三角形与先前的三角形重叠&lt;/p&gt;
 &lt;p&gt;思路：考虑区间 DP，在 [0,n-1] 区间内做 DP，我们需要枚举每一个区间中的一个点，作为 l,r 以外的第三点 k 去构成一个三角形。选中点后，区间就可以被拆成两个区间 [l + 1,k] 和 [k + 1, r] ，这里就可以引出状态转移方程：&lt;/p&gt;
-&lt;p&gt;dp[L,R]=max(dp[L,k-1]+dp[k+1][R]+score(L,R,K), dp[L,R])&lt;/p&gt;
+&lt;p&gt;dp[L,R]&amp;#x3D;max(dp[L,k-1]+dp[k+1][R]+score(L,R,K), dp[L,R])&lt;/p&gt;
 &lt;p&gt;区间 DP 的套路：&lt;br&gt;我们要得到一个长区间的值，就需要先计算出所有小区间的值，在 for 循环中怎么去实现呢？&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;for (int len = 3; len &amp;lt;= n; len++) // 最外层枚举区间的长度，至少需要三个点，所以从3开始枚举
+	for (int L = 0; L &amp;lt;= n - len; L++) // 中间枚举左端点
+		int R = L + len - 1;
 
+		// 选择端点L，R，K 组成三角形
+		for (int i = L + 1; i &amp;lt; R: i++) // 最里层枚举k，k的取值范围是[L + 1, R - 1]
+
+		// 不选择端点L，R，K 组成三角形
+		for (int i = L; i &amp;lt; R: i++)&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;最终的答案就是 dp[0][n - 1]&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;#include &amp;lt;bits/stdc++.h&amp;gt;
+#define int long long
+using namespace std;
+using PII = pair&amp;lt;int, int&amp;gt;;
 
+void solve() &amp;#123;
+    int n;
+    cin &amp;gt;&amp;gt; n;
+    vector&amp;lt;int&amp;gt; a(n);
+    for (int i = 0; i &amp;lt; n; i++)
+        cin &amp;gt;&amp;gt; a[i];
+
+    vector&amp;lt;vector&amp;lt;int&amp;gt;&amp;gt; dp(n, vector&amp;lt;int&amp;gt;(n));
+
+    auto get = [&amp;amp;](int l, int r) -&amp;gt; int &amp;#123;
+        if (l &amp;gt; r || l &amp;lt; 0 || r &amp;gt;= n) &amp;#123;
+            return 0;
+        &amp;#125;
+        return dp[l][r];
+    &amp;#125;;
+
+    for (int len = 3; len &amp;lt;= n; len++) &amp;#123;
+        for (int L = 0; L &amp;lt;= n - len; L++) &amp;#123;
+            int R = L + len - 1;
+
+            for (int i = L + 1; i &amp;lt; R; i++) &amp;#123;
+                int lp = get(L + 1, i - 1);
+                int rp = get(i + 1, R - 1);
+                int mp = a[L] * a[R] * a[i];
+                dp[L][R] = max(dp[L][R], lp + rp + mp);
+            &amp;#125;
+
+            for (int i = L; i &amp;lt; R; i++) &amp;#123;
+                dp[L][R] = max(dp[L][R], get(L, i) + get(i + 1, R));
+            &amp;#125;
+        &amp;#125;
+    &amp;#125;
+
+    cout &amp;lt;&amp;lt; dp[0][n - 1] &amp;lt;&amp;lt; endl;
+&amp;#125;
+
+signed main() &amp;#123;
+    ios::sync_with_stdio(0);
+    cin.tie(0), cout.tie(0);
+    int T = 1;
+    cin &amp;gt;&amp;gt; T;
+    while (T--)
+        solve();
+&amp;#125;&lt;/code&gt;&lt;/pre&gt;
 </content>
         <updated>2026-03-25T15:50:25.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2026/03/16/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%EF%BC%9AMultimodalHD/</id>
+        <id>https://keynary.github.io/2026/03/16/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%EF%BC%9AMultimodalHD/</id>
         <title>论文阅读：MultimodalHD</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2026/03/16/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%EF%BC%9AMultimodalHD/"/>
+        <link rel="alternate" href="https://keynary.github.io/2026/03/16/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%EF%BC%9AMultimodalHD/"/>
         <content type="html">&lt;h3 id=&#34;研究问题&#34;&gt;&lt;a href=&#34;#研究问题&#34; class=&#34;headerlink&#34; title=&#34;研究问题&#34;&gt;&lt;/a&gt;研究问题&lt;/h3&gt;&lt;p&gt;模态异构性问题：不同客户端会从不同类型的传感器中采集数据，例如加速度计、陀螺仪等。现有最先进的多模态联邦学习方法通常采用模态专属模块（一般是RNN）来处理每一种模态。在边缘设备上运行资源开销较大。&lt;/p&gt;
 &lt;p&gt;模态干扰问题：在模态异构的多模态联邦学习中，不同客户端基于不同模态组合进行训练，容易形成分布不同、参数偏向不同的本地模型；若仍采用统一聚合策略，这些不一致的模型更新会相互干扰，造成性能下降。&lt;/p&gt;
 &lt;h3 id=&#34;创新点&#34;&gt;&lt;a href=&#34;#创新点&#34; class=&#34;headerlink&#34; title=&#34;创新点&#34;&gt;&lt;/a&gt;创新点&lt;/h3&gt;&lt;ol&gt;
@@ -287,19 +472,19 @@
 &lt;li&gt;&lt;p&gt;用 permutation 编码时间顺序 为了加入时序信息，作者对第 t 个时刻的结果做了一个逻辑移位&lt;/p&gt;
 &lt;p&gt;$$&lt;br&gt;ρ(t,Lt⊗IDj)&lt;br&gt;$$&lt;/p&gt;
 &lt;/li&gt;
-&lt;li&gt;&lt;p&gt;把 $t =1$ 到 $t= T$ 时刻的结果结合起来，做一个 bipolarize 的操作，转化为 &lt;code&gt;&amp;#123;-1, +1&amp;#125;&lt;/code&gt; 的形式&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;θ(xi(j))=BP(ρ(1,L1⊗IDj)⊗⋯⊗ρ(T,LT⊗IDj))&lt;br&gt;$$&lt;/p&gt;
+&lt;li&gt;&lt;p&gt;把 $t &amp;#x3D;1$ 到 $t&amp;#x3D; T$ 时刻的结果结合起来，做一个 bipolarize 的操作，转化为 &lt;code&gt;&amp;#123;-1, +1&amp;#125;&lt;/code&gt; 的形式&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;θ(xi(j))&amp;#x3D;BP(ρ(1,L1⊗IDj)⊗⋯⊗ρ(T,LT⊗IDj))&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;proximity-based aggregation&lt;br&gt;作者提出的 proximity-based aggregation 是一种基于客户端模型相似度的个性化聚合方法。设客户端上传的本地模型为 ${w_{1},\dots,w_{n}}$ ，首先计算任意两个客户端模型之间的余弦相似度：&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;$$&lt;br&gt;S_{ij}^{\cos}=\cos(w_{i},w_{j})&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;S_{ij}^{\cos}&amp;#x3D;\cos(w_{i},w_{j})&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;然后对客户端 $i$ 的相似度向量做 softmax，得到客户端 $j$ 在更新 $i$ 时的聚合权重：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;\text{softmax}(S_i^{cos})&lt;em&gt;j = \frac{\exp(S&lt;/em&gt;{ij}^{cos} / \tau)}{\sum_{k=1}^N \exp(S_{ik}^{cos} / \tau)}&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;\text{softmax}(S_i^{cos})&lt;em&gt;j &amp;#x3D; \frac{\exp(S&lt;/em&gt;{ij}^{cos} &amp;#x2F; \tau)}{\sum_{k&amp;#x3D;1}^N \exp(S_{ik}^{cos} &amp;#x2F; \tau)}&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;最后客户端 $i$ 的新模型由所有客户端模型加权得到：&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;w_i^{new} = \sum_{j=1}^N \text{softmax}(S_i^{cos})_j \cdot w_j&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;w_i^{new} &amp;#x3D; \sum_{j&amp;#x3D;1}^N \text{softmax}(S_i^{cos})_j \cdot w_j&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;相似客户端贡献更大，不相似客户端贡献更小，从而减少模态不匹配带来的聚合冲突。&lt;/p&gt;
-&lt;h3 id=&#34;实验&#34;&gt;&lt;a href=&#34;#实验&#34; class=&#34;headerlink&#34; title=&#34;实验&#34;&gt;&lt;/a&gt;实验&lt;/h3&gt;&lt;h3 id=&#34;实验数据集以及参数配置&#34;&gt;&lt;a href=&#34;#实验数据集以及参数配置&#34; class=&#34;headerlink&#34; title=&#34;实验数据集以及参数配置&#34;&gt;&lt;/a&gt;实验数据集以及参数配置&lt;/h3&gt;&lt;p&gt;实验部分主要是在三个多模态人体活动识别数据集上做的，分别是 HAR、MHEALTH 和 OPP。论文把任务设定成模态异构的 MFL，也就是不同客户端拥有不同的传感器组合。评价指标用的是 weighted F1，最后看的是所有客户端平均之后的 F1。实验设置里时间序列长度取 T=128T=128T=128，联邦训练一共 20 轮，每轮本地训练 2 个 epoch，batch size 是 64。对比的方法主要是两类已有的多模态联邦学习基线：Split-AE 和 FedMSplit。&lt;/p&gt;
-&lt;h3 id=&#34;实验结果&#34;&gt;&lt;a href=&#34;#实验结果&#34; class=&#34;headerlink&#34; title=&#34;实验结果&#34;&gt;&lt;/a&gt;实验结果&lt;/h3&gt;&lt;p&gt;在三个数据集上，MultimodalHD 相比现有 MFL baseline 能做到 better/comparable 的结果；其中在 HAR 和 MHEALTH 上，FedMSplit 最后还是略强一点，但作者强调 MultimodalHD 的性能已经比较接近最优，而且在 HAR 上收敛轮次还更快一些，在接近 SOTA 的水平上做到了更高的效率。&lt;/p&gt;
+&lt;h3 id=&#34;实验&#34;&gt;&lt;a href=&#34;#实验&#34; class=&#34;headerlink&#34; title=&#34;实验&#34;&gt;&lt;/a&gt;实验&lt;/h3&gt;&lt;h3 id=&#34;实验数据集以及参数配置&#34;&gt;&lt;a href=&#34;#实验数据集以及参数配置&#34; class=&#34;headerlink&#34; title=&#34;实验数据集以及参数配置&#34;&gt;&lt;/a&gt;实验数据集以及参数配置&lt;/h3&gt;&lt;p&gt;实验部分主要是在三个多模态人体活动识别数据集上做的，分别是 HAR、MHEALTH 和 OPP。论文把任务设定成模态异构的 MFL，也就是不同客户端拥有不同的传感器组合。评价指标用的是 weighted F1，最后看的是所有客户端平均之后的 F1。实验设置里时间序列长度取 T&amp;#x3D;128T&amp;#x3D;128T&amp;#x3D;128，联邦训练一共 20 轮，每轮本地训练 2 个 epoch，batch size 是 64。对比的方法主要是两类已有的多模态联邦学习基线：Split-AE 和 FedMSplit。&lt;/p&gt;
+&lt;h3 id=&#34;实验结果&#34;&gt;&lt;a href=&#34;#实验结果&#34; class=&#34;headerlink&#34; title=&#34;实验结果&#34;&gt;&lt;/a&gt;实验结果&lt;/h3&gt;&lt;p&gt;在三个数据集上，MultimodalHD 相比现有 MFL baseline 能做到 better&amp;#x2F;comparable 的结果；其中在 HAR 和 MHEALTH 上，FedMSplit 最后还是略强一点，但作者强调 MultimodalHD 的性能已经比较接近最优，而且在 HAR 上收敛轮次还更快一些，在接近 SOTA 的水平上做到了更高的效率。&lt;/p&gt;
 &lt;h3 id=&#34;聚合策略对比分析&#34;&gt;&lt;a href=&#34;#聚合策略对比分析&#34; class=&#34;headerlink&#34; title=&#34;聚合策略对比分析&#34;&gt;&lt;/a&gt;聚合策略对比分析&lt;/h3&gt;&lt;p&gt;然后论文还单独做了一组聚合策略的对比实验。这里它固定本地模型训练流程，只替换联邦聚合方式，比较了 FedAvg、FedPer 和它自己的 proximity-based aggregation。结果是，在 HAR 和 MHEALTH 上，FedAvg 的结果最差，因为它对不同模态训练出来的模型做了一种比较粗暴的等权聚合。FedPer 因为允许最后的 MLP 层个性化，所以会稍微好一点；而论文自己的 proximity-based aggregation 在这两组数据上还能进一步提升。至于 OPP，三种聚合方式差别不大，论文把这个现象解释成 OPP 的模态异构性相对更弱。&lt;/p&gt;
 &lt;h3 id=&#34;实验效率&#34;&gt;&lt;a href=&#34;#实验效率&#34; class=&#34;headerlink&#34; title=&#34;实验效率&#34;&gt;&lt;/a&gt;实验效率&lt;/h3&gt;&lt;p&gt;效率实验其实是这篇最值得记的地方。论文专门在 Raspberry Pi 4B 上比较了不同方法每个 epoch 的训练时间，结果显示 MultimodalHD 比神经网络基线快 2x–8x。作者给出的解释是，HD 方法本身比较轻量，而且绕开了 RNN 这类顺序计算比较重的结构。虽然前面多了一个对多模态时间序列做 HD 编码的过程，但这个编码只需要在训练开始的时候做一次，后面随着训练进行，这部分成本会被摊薄；再加上静态编码器本身还比较容易并行，所以整体上时间优势比较明显。这个实验其实也是第一点创新最主要的支撑。&lt;/p&gt;
 &lt;h3 id=&#34;消融实验&#34;&gt;&lt;a href=&#34;#消融实验&#34; class=&#34;headerlink&#34; title=&#34;消融实验&#34;&gt;&lt;/a&gt;消融实验&lt;/h3&gt;&lt;p&gt;没有做完整的模块级消融实验。论文虽然对 aggregation 做了单独比较，但对于 HD encoder 和 attention fusion，都没有在同一个统一框架下做严格的替换实验。所以最后只能知道整套方法效果还不错，也能看出聚合策略有一定作用，但很难精确判断前两个创新点分别到底贡献了多少。&lt;/p&gt;
@@ -307,28 +492,106 @@
 &lt;h3 id=&#34;论文复现&#34;&gt;&lt;a href=&#34;#论文复现&#34; class=&#34;headerlink&#34; title=&#34;论文复现&#34;&gt;&lt;/a&gt;论文复现&lt;/h3&gt;&lt;p&gt;跑了一下 HAR 的结果，在 M4 的 mba 上 80s 就跑出结果了，联邦确实不太吃算力，但是因为没有风扇，电脑直接开始发烫了，所以就没有接着跑其他的数据集了&lt;/p&gt;
 &lt;p&gt;复现最终结果的平均值是 0.816，跟论文的 0.821 相差不大&lt;/p&gt;
 &lt;h3 id=&#34;核心算法代码&#34;&gt;&lt;a href=&#34;#核心算法代码&#34; class=&#34;headerlink&#34; title=&#34;核心算法代码&#34;&gt;&lt;/a&gt;核心算法代码&lt;/h3&gt;&lt;p&gt;我比较感兴趣的首先就是这个 HD 编码在代码层面是怎么做的&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;def init_hvs(self):
+    # level hvs
+    num_flip = int(self.D * self.P)
+    self.level_hvs = [np.random.randint(2, size=self.D)]
+    for i in range(self.quantization_num-1):
+        new = copy.deepcopy(self.level_hvs[-1])
+        idx = np.random.choice(self.D,num_flip,replace=False)
+        new[idx] = 1-new[idx]
+        self.level_hvs.append(new)
+    self.level_hvs = np.stack(self.level_hvs)
 
+    # id hvs
+    self.id_hvs = []
+    if self.mode == &amp;quot;HAR&amp;quot;:
+        for i in range(9):
+            self.id_hvs.append(np.random.randint(2, size=self.D))
+    if self.mode == &amp;quot;MHEALTH&amp;quot;:
+        for i in range(21):
+            self.id_hvs.append(np.random.randint(2, size=self.D))
+    if self.mode == &amp;quot;OPP&amp;quot;:
+        for i in range(39):
+            self.id_hvs.append(np.random.randint(2, size=self.D))
+    self.id_hvs = np.stack(self.id_hvs)&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;quantize:&lt;/p&gt;
-
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;def quantize(self, one_sample):
+    T,M = one_sample.shape
+    quantization = self.level_hvs[
+        ((((one_sample - self.min) / self.range) * self.quantization_num) - 1).astype(&amp;#x27;i&amp;#x27;)
+    ]
+    return quantization&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;permute:&lt;/p&gt;
-
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;def permute(self,a):
+    for i in range(len(a)):
+        a[i] = np.roll(a[i],i,axis=1)
+    return a&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;这几个 HD 编码的核心步骤实现起来还是不难的&lt;/p&gt;
 &lt;p&gt;然后是 proximity-based aggregation 相关的代码&lt;/p&gt;
 &lt;p&gt;把每个 client 的模型参数拼成一个大向量，然后算 pairwise cosine，相似度做 softmax 得到权重：&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;def cal_proximity_matrix(self, clients_parameters):
+    # 记录参数顺序
+    param_order = list(clients_parameters[0].keys())
 
+    # 每个 client -&amp;gt; 一个长向量
+    parameter_space_vector = []
+    for params in clients_parameters:
+        vec_parts = [torch.flatten(params[k]) for k in param_order]
+        parameter_space_vector.append(torch.cat(vec_parts, dim=0))
+    parameter_space_vector = torch.stack(parameter_space_vector)  # [N, D&amp;#x27;]
+
+    # 余弦相似度矩阵
+    cos_sim_matrix = []
+    for i in range(self.num_client):
+        cos_sim_matrix.append(
+            torch.nn.functional.cosine_similarity(
+                parameter_space_vector[i], parameter_space_vector
+            )
+        )
+
+    # softmax(sim / temperature) -&amp;gt; 权重矩阵
+    softmax_scores = []
+    for i in range(self.num_client):
+        softmax_scores.append(
+            torch.nn.functional.softmax(cos_sim_matrix[i] / self.temperature, dim=0)
+        )
+    return softmax_scores&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;aggregate_network_proximity：全参数 proximity 聚合&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;def aggregate_network_proximity(self):
+    # 收集每个 client 的可训练参数
+    clients_parameters = []
+    for c in self.clients:
+        params = &amp;#123;&amp;#125;
+        for name, p in c.model.named_parameters():
+            if p.requires_grad:
+                params[name] = p.data
+        clients_parameters.append(params)
 
+    # 计算 softmax 权重矩阵
+    softmax_score = self.cal_proximity_matrix(clients_parameters)
+    self.display_info(str(softmax_score))
+
+    for i in range(self.num_client):
+        for name, p in self.clients[i].model.named_parameters():
+            if p.requires_grad:
+                param_list = [cp[name] for cp in clients_parameters]
+                score_list = softmax_score[i].tolist()
+                param_update = sum(a * b for a, b in zip(param_list, score_list))
+                p.data = copy.deepcopy(param_update)
+
+    self.display_info(&amp;#x27;Network aggregated (Proximity)&amp;#x27;)&lt;/code&gt;&lt;/pre&gt;
 </content>
         <updated>2026-03-16T12:32:41.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2026/03/13/ActivityWatch%E8%87%AA%E5%8A%A8%E5%8C%96%E6%97%B6%E9%97%B4%E8%AE%B0%E5%BD%95%E4%BD%93%E7%B3%BB/</id>
+        <id>https://keynary.github.io/2026/03/13/ActivityWatch%E8%87%AA%E5%8A%A8%E5%8C%96%E6%97%B6%E9%97%B4%E8%AE%B0%E5%BD%95%E4%BD%93%E7%B3%BB/</id>
         <title>ActivityWatch自动化时间记录体系</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2026/03/13/ActivityWatch%E8%87%AA%E5%8A%A8%E5%8C%96%E6%97%B6%E9%97%B4%E8%AE%B0%E5%BD%95%E4%BD%93%E7%B3%BB/"/>
+        <link rel="alternate" href="https://keynary.github.io/2026/03/13/ActivityWatch%E8%87%AA%E5%8A%A8%E5%8C%96%E6%97%B6%E9%97%B4%E8%AE%B0%E5%BD%95%E4%BD%93%E7%B3%BB/"/>
         <content type="html">&lt;p&gt;我曾经使用手动开始和结束任务的软件记录自己一天做了什么，然后发现自己根本没法做到完整地去记录一天，手动记录对一个频繁切换任务的人来说是一件负担较大的事情，正确的做法应该是让“他人”客观准确地记录自己的一天，自己在一天的最后拿到精确的数据去回顾自己的一天做了什么，所以至少对我来说最好的记录工具是ActivityWatch&lt;/p&gt;
 &lt;p&gt;&lt;img src=&#34;/2026/03/13/ActivityWatch%E8%87%AA%E5%8A%A8%E5%8C%96%E6%97%B6%E9%97%B4%E8%AE%B0%E5%BD%95%E4%BD%93%E7%B3%BB/2015867922065695676-01.png&#34; loading=&#34;lazy&#34;&gt;&lt;/p&gt;
 &lt;p&gt;activityWatch不仅可以记录自己某一个应用的使用时长，而且还可以记得使用窗口的名字，在一天结束后几乎可以做到完美还原自己一天做的事情，由于我几乎不玩手机，也从不刷抖音，所以离开电脑的时间非常少，记录电脑的活动几乎等于自己一天的活动，而且我的手机也自带时间统计，所以就可以实现精确且自动记录自己的一天，这一个过程几乎不需要花费太多的力气&lt;/p&gt;
@@ -340,9 +603,9 @@
         <updated>2026-03-13T11:27:42.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2026/03/13/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0%EF%BC%9AFedMultimodal%EF%BC%9AA%20Benchmark%20For%20Multimodal%20Federated%20Learning/</id>
+        <id>https://keynary.github.io/2026/03/13/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0%EF%BC%9AFedMultimodal%EF%BC%9AA%20Benchmark%20For%20Multimodal%20Federated%20Learning/</id>
         <title>论文阅读与复现：FedMultimodal:A Benchmark For Multimodal Federated Learning</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2026/03/13/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0%EF%BC%9AFedMultimodal%EF%BC%9AA%20Benchmark%20For%20Multimodal%20Federated%20Learning/"/>
+        <link rel="alternate" href="https://keynary.github.io/2026/03/13/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0%EF%BC%9AFedMultimodal%EF%BC%9AA%20Benchmark%20For%20Multimodal%20Federated%20Learning/"/>
         <content type="html">&lt;p&gt;&lt;img src=&#34;/2026/03/13/%E8%AE%BA%E6%96%87%E9%98%85%E8%AF%BB%E4%B8%8E%E5%A4%8D%E7%8E%B0%EF%BC%9AFedMultimodal%EF%BC%9AA%20Benchmark%20For%20Multimodal%20Federated%20Learning/2015778758578176664-01.png&#34; loading=&#34;lazy&#34;&gt;&lt;/p&gt;
 &lt;p&gt;提出了一个面向多模态联邦学习的 benchmark（Fedmultimodal），用于系统评测不同数据集、融合方法、联邦优化器以及真实噪声条件下的模型表现&lt;/p&gt;
 &lt;p&gt;整体流程&lt;/p&gt;
@@ -352,7 +615,7 @@
 &lt;li&gt;用预训练特征提取器提取各模态特征&lt;/li&gt;
 &lt;li&gt;各模态进入对应编码器&lt;/li&gt;
 &lt;li&gt;用 concat 或 attention 做模态融合&lt;/li&gt;
-&lt;li&gt;在联邦学习框架下用 FedAvg / FedProx / FedOpt 等训练&lt;/li&gt;
+&lt;li&gt;在联邦学习框架下用 FedAvg &amp;#x2F; FedProx &amp;#x2F; FedOpt 等训练&lt;/li&gt;
 &lt;li&gt;评测性能和鲁棒性&lt;/li&gt;
 &lt;li&gt;联邦学习的在真实世界下数据的分布是 non-IID，所以划分数据给各个 client 应该避免暴力地划分以模拟真实情境下的联邦学习，一个常见的划分方法是按照 id 去进行数据的划分，一个 client 大部分的数据都只来自于一个客户端 id&lt;/li&gt;
 &lt;li&gt;直接读取原数据集进行训练对于边缘设备来说是巨大的性能开销，所以不是从头开始训练模型，而是利用成熟的预训练模型作为骨干网络来提取特征，再训练下游模型（类似 yolo）&lt;/li&gt;
@@ -361,7 +624,7 @@
 &lt;p&gt;多模态特征融合应该会是以后研究的一个重点，可以继续去了解最新的多模态融合的工作是怎么做的，也可以深入探究背后的数学公式，多模态信息怎么整合到一块的对我来说是黑盒，具体的数学原理应该会比较有意思&lt;/p&gt;
 &lt;p&gt;联邦学习训练算法除开了最经典的 FedAvg 外，还有 FedProx、FedOpt，在这篇论文里，FedOpt 的性能是最好的，我简单了解了一下 FedAvg 和 FedOpt&lt;/p&gt;
 &lt;p&gt;FedAvg 实际上就是按照数据量去分配各个 client 的权重，计算公式不难理解&lt;/p&gt;
-&lt;p&gt;$$&lt;br&gt;w_{t+1}=\frac{∑&lt;em&gt;{k=1}^Kn&lt;/em&gt;{k}w_{t+1}^k}{n}&lt;br&gt;$$&lt;/p&gt;
+&lt;p&gt;$$&lt;br&gt;w_{t+1}&amp;#x3D;\frac{∑&lt;em&gt;{k&amp;#x3D;1}^Kn&lt;/em&gt;{k}w_{t+1}^k}{n}&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;FedProx 面向数据异质性太强做了一些改进，在本地训练的时候加了一个约束项&lt;/p&gt;
 &lt;p&gt;$$&lt;br&gt;F_{k}(w)+\frac{\mu}{2}∥w−w_{t}∥^2&lt;br&gt;$$&lt;/p&gt;
 &lt;p&gt;这个我认为来自于最优化理论的启发，应该是罚函数的思想&lt;/p&gt;
@@ -372,7 +635,7 @@
 &lt;hr&gt;
 &lt;p&gt;论文复现&lt;/p&gt;
 &lt;p&gt;跑通论文仓库的代码并不难&lt;/p&gt;
-&lt;p&gt;最后可以得到FedAvg / FedProx / FedOpt 在 $\alpha=5$ 和 $\alpha=0.1$ 的情况下 F1 的值&lt;/p&gt;
+&lt;p&gt;最后可以得到FedAvg &amp;#x2F; FedProx &amp;#x2F; FedOpt 在 $\alpha&amp;#x3D;5$ 和 $\alpha&amp;#x3D;0.1$ 的情况下 F1 的值&lt;/p&gt;
 &lt;p&gt;与 baseline 对比差距都在 1%以内&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;代码细节分析&lt;/p&gt;
@@ -381,39 +644,196 @@
 &lt;p&gt;Server主要辅助管理全局的训练信息以及负责做聚合算法，Client管理本地训练的逻辑，可以在这里调整本地训练epoch等等，Model管理模型结构，里面有不同数据集对应的神经网络的架构，现在在上面做一些简单的魔改应该不成问题了，就比如在某个结构上多加一层pooling，或者 conv 和 norm&lt;/p&gt;
 &lt;p&gt;除开架构以外，我还读了论文代码是怎么对dataset、dataloader进行进一步封装的，FedAvg是如何实现的，大致理通了代码层面上（server）是如何把数据分发给各个客户端（client）上，并且客户端进行完自己的本地训练后怎么把数据数据汇总上传到server，最后完成一轮全局参数更新的主线&lt;/p&gt;
 &lt;p&gt;先从数据处理开始（dataload_manager） dataload_manager.py 把 torch. data 的 DataLoader 进一步封装了&lt;/p&gt;
-
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;def set_dataloader(
+    self,
+    data_a: dict,
+    data_b: dict,
+    default_feat_shape_a: np.array=np.array([0, 0]),
+    default_feat_shape_b: np.array=np.array([0, 0]),
+    client_sim_dict: dict=None,
+    shuffle: bool=False
+) -&amp;gt; (DataLoader):&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;通过传入一个 client_sim_dict 去控制每个样本的模拟配置&lt;/p&gt;
-
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;labeled_data_idx, unlabeled_data_idx = [], []
+if client_sim_dict is not None:
+    for idx in range(len(client_sim_dict)):
+        sim_data = client_sim_dict[idx][-1]
+        if sim_data[0] == 1: data_a[idx][-1] = None   # 模态 A 缺失
+        if sim_data[1] == 1: data_b[idx][-1] = None   # 模态 B 缺失
+        data_a[idx][-2] = sim_data[2]                 # label noise：改 label
+        # missing label
+        if sim_data[-1] == 0:
+            labeled_data_idx.append(idx)
+        else:
+            unlabeled_data_idx.append(idx)&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;如果标签缺失就不再参与最后的 dataloader 的构建&lt;/p&gt;
-
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;labeled_data_a, unlabeled_data_a = list(), list()
+labeled_data_b, unlabeled_data_b = list(), list()
+	if len(unlabeled_data_idx) &amp;gt; 0:
+		for idx in labeled_data_idx:
+			labeled_data_a.append(data_a[idx])
+			labeled_data_b.append(data_b[idx])
+		for idx in unlabeled_data_idx:
+			unlabeled_data_a.append(data_a[idx])
+			unlabeled_data_b.append(data_b[idx])
+		data_a = labeled_data_a
+		data_b = labeled_data_b&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;组装 dataset&lt;/p&gt;
-
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;data_ab = MMDatasetGenerator(
+    data_a,
+    data_b,
+    default_feat_shape_a,
+    default_feat_shape_b,
+    len(data_a),
+    self.args.dataset
+)&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;再来看训练代码（train. py）&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;# argument parser
+args = parse_args() #这里预处理好所有给train.py传入的参数
 
+# data manager
+dm = DataloadManager(args) #把传入的参数用于data manager的初始化
+dm.get_simulation_setting(alpha=args.alpha) #设置样本的异质性，越大样本越平均
+
+# find device
+device = torch.device(&amp;quot;cuda:1&amp;quot;) if torch.cuda.is_available() else &amp;quot;cpu&amp;quot;
+if torch.cuda.is_available(): print(&amp;#x27;GPU available, use GPU&amp;#x27;)
+save_result_dict = dict()
+
+# 根据传入参数进行联邦算法的选择
+if args.fed_alg in [&amp;#x27;fed_avg&amp;#x27;, &amp;#x27;fed_prox&amp;#x27;, &amp;#x27;fed_opt&amp;#x27;]:
+    Client = ClientFedAvg
+elif args.fed_alg in [&amp;#x27;scaffold&amp;#x27;]:
+    Client = ClientScaffold
+elif args.fed_alg in [&amp;#x27;fed_rs&amp;#x27;]:
+    Client = ClientFedRS
+
+# load simulation feature
+dm.load_sim_dict()
+# load client ids
+dm.get_client_ids()
+# set dataloaders
+dataloader_dict = dict()
+logging.info(&amp;#x27;Reading Data&amp;#x27;)&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;分发数据给各个客户端，给每个客户端准备好一个 dataloader&lt;/p&gt;
-
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;for client_id in tqdm(dm.client_ids):
+        acc_dict = dm.load_acc_feat(
+            client_id=client_id
+        )
+        gyro_dict = dm.load_gyro_feat(
+            client_id=client_id
+        )
+        dm.get_label_dist(
+            gyro_dict,
+            client_id
+        )
+        shuffle = False if client_id in [&amp;#x27;dev&amp;#x27;, &amp;#x27;test&amp;#x27;] else True
+        client_sim_dict = None if client_id in [&amp;#x27;dev&amp;#x27;, &amp;#x27;test&amp;#x27;] else dm.get_client_sim_dict(client_id=client_id)
+        dataloader_dict[client_id] = dm.set_dataloader(
+            acc_dict,
+            gyro_dict,
+            shuffle=shuffle,
+            client_sim_dict=client_sim_dict,
+            default_feat_shape_a=np.array([128, constants.feature_len_dict[args.acc_feat]]),
+            default_feat_shape_b=np.array([128, constants.feature_len_dict[args.gyro_feat]]),
+        )&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;对于每一个 client，先创建通过全局读取 client 的数据初始化，然后再进行一次训练，训练完后在把训练的结果更新到 server 上保存&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;client = Client(
+                    args,
+                    device,
+                    criterion,
+                    dataloader,
+                    model=copy.deepcopy(server.global_model),
+                    label_dict=dm.label_dist_dict[client_id],
+                    num_class=constants.num_class_dict[args.dataset]
+                )
 
+                if args.fed_alg == &amp;#x27;scaffold&amp;#x27;:
+                    client.set_control(
+                        server_control=copy.deepcopy(server.server_control),
+                        client_control=copy.deepcopy(server.client_controls[client_id])
+                    )
+                    client.update_weights()
+
+                    # server append updates
+                    server.set_client_control(client_id, copy.deepcopy(client.client_control))
+                    server.save_train_updates(
+                        copy.deepcopy(client.get_parameters()),
+                        client.result[&amp;#x27;sample&amp;#x27;],
+                        client.result,
+                        delta_control=copy.deepcopy(client.delta_control)
+                    )
+                else:
+                    client.update_weights()
+                    # server append updates
+                    server.save_train_updates(
+                        copy.deepcopy(client.get_parameters()),
+                        client.result[&amp;#x27;sample&amp;#x27;],
+                        client.result
+                    )
+                del client&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;实际训练的过程中，对于全局模型有一个 epoch，对于本地的模型其实也有一个自己的 epoch，本地模型跑完自己的 epoch 后才会把自己的数据更新上 server 上&lt;/p&gt;
 &lt;p&gt;本地训练主循环：&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;for iter in range(int(self.args.local_epochs)):
+     for batch_idx, batch_data in enumerate(self.dataloader):
+         if self.args.dataset == &amp;#x27;extrasensory&amp;#x27; and batch_idx &amp;gt; 20: continue
+         self.model.zero_grad()
+         optimizer.zero_grad()
+         if self.args.modality == &amp;quot;multimodal&amp;quot;:
+             x_a, x_b, l_a, l_b, y = batch_data
+             x_a, x_b, y = x_a.to(self.device), x_b.to(self.device), y.to(self.device)
+             l_a, l_b = l_a.to(self.device), l_b.to(self.device)
 
+             # forward
+             outputs, _ = self.model(
+                 x_a.float(), x_b.float(), l_a, l_b
+             ) #调用self.model()，会自动进入model的向前传播
+         else:
+             x, l, y = batch_data
+             x, l, y = x.to(self.device), l.to(self.device), y.to(self.device)
+
+             # forward
+             outputs, _ = self.model(
+                 x.float(), l
+             )&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;FedAvg 参数聚合&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;def average_weights(self):
+    &amp;quot;&amp;quot;&amp;quot;
+    Returns the average of the weights.
+    &amp;quot;&amp;quot;&amp;quot;
+    # there are no samples, return
+    if len(self.num_samples_list) == 0:
+        return
+    total_num_samples = np.sum(self.num_samples_list) # 计算总样本数
+    w_avg = copy.deepcopy(self.model_updates[0])
 
+    # calculate weighted updates
+    for key in w_avg.keys():
+        if self.args.fed_alg == &amp;#x27;scaffold&amp;#x27;:
+            w_avg[key] = torch.div(self.model_updates[0][key], len(self.model_updates))
+        else:
+            w_avg[key] = self.model_updates[0][key]*(self.num_samples_list[0]/total_num_samples) # 根据样本数量比重初始化每个client的权重
+    for key in w_avg.keys():
+        for i in range(1, len(self.model_updates)):
+            if self.args.fed_alg == &amp;#x27;scaffold&amp;#x27;:
+                w_avg[key] += torch.div(self.model_updates[i][key], len(self.model_updates))
+            else:
+                w_avg[key] += torch.div(self.model_updates[i][key]*self.num_samples_list[i], total_num_samples) # 累加所有客户端&lt;/code&gt;&lt;/pre&gt;
 </content>
         <updated>2026-03-13T05:21:25.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2026/03/04/oj_dashboard%E2%80%94%E2%80%94%E8%81%9A%E5%90%88Codeforces%E3%80%81atcoder%E3%80%81leetcode%E6%8F%90%E4%BA%A4%E8%AE%B0%E5%BD%95%E5%BD%A2%E6%88%90%E7%83%AD%E5%8A%9B%E5%9B%BE%E7%9A%84%E5%B7%A5%E5%85%B7/</id>
+        <id>https://keynary.github.io/2026/03/04/oj_dashboard%E2%80%94%E2%80%94%E8%81%9A%E5%90%88Codeforces%E3%80%81atcoder%E3%80%81leetcode%E6%8F%90%E4%BA%A4%E8%AE%B0%E5%BD%95%E5%BD%A2%E6%88%90%E7%83%AD%E5%8A%9B%E5%9B%BE%E7%9A%84%E5%B7%A5%E5%85%B7/</id>
         <title>oj_dashboard——聚合Codeforces、atcoder、leetcode提交记录形成热力图的工具</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2026/03/04/oj_dashboard%E2%80%94%E2%80%94%E8%81%9A%E5%90%88Codeforces%E3%80%81atcoder%E3%80%81leetcode%E6%8F%90%E4%BA%A4%E8%AE%B0%E5%BD%95%E5%BD%A2%E6%88%90%E7%83%AD%E5%8A%9B%E5%9B%BE%E7%9A%84%E5%B7%A5%E5%85%B7/"/>
+        <link rel="alternate" href="https://keynary.github.io/2026/03/04/oj_dashboard%E2%80%94%E2%80%94%E8%81%9A%E5%90%88Codeforces%E3%80%81atcoder%E3%80%81leetcode%E6%8F%90%E4%BA%A4%E8%AE%B0%E5%BD%95%E5%BD%A2%E6%88%90%E7%83%AD%E5%8A%9B%E5%9B%BE%E7%9A%84%E5%B7%A5%E5%85%B7/"/>
         <content type="html">&lt;p&gt;我大部分题都是在Codeforces上刷的，但有的时候也在atcoder上刷，有时候就会出现在atcoder上刷完题力竭后，没精力再继续在Codeforces上刷，导致刷墙中断，一个美美的热力图就缺了个洞，这就会让我非常的难受，所以我一直在想有没有一个什么工具可以统计我多个平台，统计我的提交记录，画一个多平台聚合的热力图，同时统计我的各个平台的做题数。然后我从去年七月份开始就断断续续地找有没有现成的工具，但最多只找到可以统计过题数的，但这个不是我最想要的，所以我就决定自己vibe coding一个，所以也就有了现在这个东西，如果你也有对应的需求，可以部署下来玩玩。&lt;/p&gt;
 &lt;p&gt;登录界面，这里我做成表格了，就不用自己再去找代码位置改config了&lt;/p&gt;
 &lt;p&gt;&lt;img src=&#34;/2026/03/04/oj_dashboard%E2%80%94%E2%80%94%E8%81%9A%E5%90%88Codeforces%E3%80%81atcoder%E3%80%81leetcode%E6%8F%90%E4%BA%A4%E8%AE%B0%E5%BD%95%E5%BD%A2%E6%88%90%E7%83%AD%E5%8A%9B%E5%9B%BE%E7%9A%84%E5%B7%A5%E5%85%B7/2012655494389597455-01.png&#34; loading=&#34;lazy&#34;&gt;&lt;/p&gt;
@@ -423,14 +843,14 @@
 &lt;p&gt;诶，你怎么没做牛客和洛谷的？&lt;/p&gt;
 &lt;p&gt;答：洛谷和牛客的爬取要cookie，我也用的不多，所以就没做支持了，leetcode、atcoder、Codeforces只需要你输入你的用户名就可以查到所有的信息，api文档比较完善&lt;/p&gt;
 &lt;p&gt;更详细的使用方法，你可以在这个项目的仓库里找到，这里就不多赘述了&lt;/p&gt;
-&lt;p&gt;地址：&lt;a href=&#34;https://github.com/stoic-yang/oj_dashboard&#34;&gt;https://github.com/stoic-yang/oj_dashboard&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;地址：&lt;a href=&#34;https://github.com/keynary/oj_dashboard&#34;&gt;https://github.com/keynary/oj_dashboard&lt;/a&gt;&lt;/p&gt;
 </content>
         <updated>2026-03-04T14:44:38.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2026/02/22/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E5%AD%A6%E6%A0%A1%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C%EF%BC%882%EF%BC%89/</id>
+        <id>https://keynary.github.io/2026/02/22/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E5%AD%A6%E6%A0%A1%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C%EF%BC%882%EF%BC%89/</id>
         <title>大二被预制进学校课题组打工是什么体验（2）</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2026/02/22/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E5%AD%A6%E6%A0%A1%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C%EF%BC%882%EF%BC%89/"/>
+        <link rel="alternate" href="https://keynary.github.io/2026/02/22/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E5%AD%A6%E6%A0%A1%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C%EF%BC%882%EF%BC%89/"/>
         <content type="html">&lt;p&gt;书接上回，虽然我做的一般，但也确确实实做出了一点成果，这门课还是拿到了 4.0，寒假还是深入之前的任务，老实说，在有了 AI 的加持下，入门 CV 已经是一件非常简单的事情了&lt;/p&gt;
 &lt;p&gt;CV 的东西有个特点，你做的东西的效果，你眼睛可以直接看到，模型跑完后，拿到预测结果的时候成功感很足&lt;/p&gt;
 &lt;p&gt;我打算写的也不是什么赤石日记，就是把自己遇到的东西分享出来，也许有人可能获得一些启发，也许有些人可以拿来消遣，也许还能引来一些朋友一起交流，这都是好的&lt;/p&gt;
@@ -461,9 +881,9 @@
         <updated>2026-02-22T10:19:56.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2026/02/22/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E5%AD%A6%E6%A0%A1%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C(1)/</id>
+        <id>https://keynary.github.io/2026/02/22/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E5%AD%A6%E6%A0%A1%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C(1)/</id>
         <title>大二被预制进学校课题组打工是什么体验(1)</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2026/02/22/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E5%AD%A6%E6%A0%A1%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C(1)/"/>
+        <link rel="alternate" href="https://keynary.github.io/2026/02/22/%E5%A4%A7%E4%BA%8C%E8%A2%AB%E9%A2%84%E5%88%B6%E8%BF%9B%E5%AD%A6%E6%A0%A1%E8%AF%BE%E9%A2%98%E7%BB%84%E6%89%93%E5%B7%A5%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C(1)/"/>
         <content type="html">&lt;p&gt;结束上半年的 ICPC 赛事打铁回来的我，突然意识到一个问题：打 acm 本身花费的时间不等于做这么一件事情的支出，还要包括上由此而丢失的机会成本。&lt;/p&gt;
 &lt;p&gt;这包括，能不能在大二上打下科研基础，找到自己喜欢的科研方向| 深入学习 java，准备寒假实习 | 极限卷绩点，攀 rank&lt;/p&gt;
 &lt;p&gt;就这样，稀里糊涂没想明白的我，被所谓稀缺的 ICPC参赛资格，耽误（也许）了半年的时间，面临着何去何从的问题：继续打 ICPC 吗？绩点还卷不卷？Java 后端就业还考不考虑？要不要准备科研经历，积累保研的竞争力？&lt;/p&gt;
@@ -499,16 +919,16 @@
         <updated>2026-02-22T05:21:55.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2026/02/05/%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84Mac%E7%94%B5%E8%84%91%E9%85%8D%E7%BD%AE%EF%BC%8C%E8%BD%AF%E4%BB%B6%E6%8E%A8%E8%8D%90%EF%BC%8C%E6%97%A0%E7%97%9Bwin%E8%BD%ACmac/</id>
+        <id>https://keynary.github.io/2026/02/05/%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84Mac%E7%94%B5%E8%84%91%E9%85%8D%E7%BD%AE%EF%BC%8C%E8%BD%AF%E4%BB%B6%E6%8E%A8%E8%8D%90%EF%BC%8C%E6%97%A0%E7%97%9Bwin%E8%BD%ACmac/</id>
         <title>从零开始的Mac电脑配置，软件推荐，无痛win转mac</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2026/02/05/%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84Mac%E7%94%B5%E8%84%91%E9%85%8D%E7%BD%AE%EF%BC%8C%E8%BD%AF%E4%BB%B6%E6%8E%A8%E8%8D%90%EF%BC%8C%E6%97%A0%E7%97%9Bwin%E8%BD%ACmac/"/>
+        <link rel="alternate" href="https://keynary.github.io/2026/02/05/%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84Mac%E7%94%B5%E8%84%91%E9%85%8D%E7%BD%AE%EF%BC%8C%E8%BD%AF%E4%BB%B6%E6%8E%A8%E8%8D%90%EF%BC%8C%E6%97%A0%E7%97%9Bwin%E8%BD%ACmac/"/>
         <content type="html">&lt;p&gt;这两天我把旧笔记本出了，换了一台新的 macbook air 13 寸，下面记录一下自己从零开始的配置过程以及一些对 macbook 的感受&lt;/p&gt;
 &lt;p&gt;这是我的第一台 macbook，但不是我的第一台 mac，我在四月份的时候就开始把 mac mini 作为自己的主力机在用，所以不算是 mac 新手。&lt;/p&gt;
 &lt;p&gt;终端我用的是 kitty，shell 用的是 fish，编程用 neovim，VScode&lt;/p&gt;
 &lt;p&gt;用 kitty 单纯就是因为 kitty 可以做到 neovide 的光标光滑移动的效果，虽然对实际编程没有太多作用吧，但光标晃来晃去的就会给我一种我写代码很快的感觉（）&lt;/p&gt;
-&lt;p&gt;我的 kitty 配置：&lt;a href=&#34;https://github.com/stoic-yang/kitty&#34;&gt;https://github.com/stoic-yang/kitty&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;我的 kitty 配置：&lt;a href=&#34;https://github.com/keynary/kitty&#34;&gt;https://github.com/keynary/kitty&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;fish 的话，我觉得 fish 自带的补全和颜色要比 zsh 好很多，但我对 fish 的理解还比较浅显，觉得比 zsh 好用所以就用了，配置插件也非常简单&lt;/p&gt;
-&lt;p&gt;我的 fish 配置：&lt;a href=&#34;https://github.com/stoic-yang/fish&#34;&gt;https://github.com/stoic-yang/fish&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;我的 fish 配置：&lt;a href=&#34;https://github.com/keynary/fish&#34;&gt;https://github.com/keynary/fish&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;&lt;img src=&#34;/2026/02/05/%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84Mac%E7%94%B5%E8%84%91%E9%85%8D%E7%BD%AE%EF%BC%8C%E8%BD%AF%E4%BB%B6%E6%8E%A8%E8%8D%90%EF%BC%8C%E6%97%A0%E7%97%9Bwin%E8%BD%ACmac/2002864664279786218-01.png&#34; loading=&#34;lazy&#34;&gt;&lt;/p&gt;
 &lt;p&gt;重头戏来了：neovim，我这段时间都是在 neovim 上写代码，有人要说了，VScode 不香吗，插件生态极大丰富，为什么要用一个残废的编辑器，学习成本高，最后配完插件一更新，突然某些功能就发生了冲突，一堆报错都怼脸上了，图啥？&lt;/p&gt;
 &lt;p&gt;我的想法是这样的，我一直都没有打算过把 neovim 配置成 VScode 或者什么其他的 IDE，单纯就是想拥有一个能够高度自定义化的编辑器，做一个 PDE（personal），VScode 确实也可以通过快捷键和插件实现高度的自定义化，但你只有在脱离 VScode ，只有一个残疾编辑器的情况下才会去思考：一个编辑器应该有什么功能，怎么去利用这些功能&lt;/p&gt;
@@ -523,7 +943,7 @@
 &lt;p&gt;选中当前的 cpp 文件的状态下，一个 enter 就可以把我的板子插入到当前光标下了&lt;/p&gt;
 &lt;p&gt;&lt;img src=&#34;/2026/02/05/%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84Mac%E7%94%B5%E8%84%91%E9%85%8D%E7%BD%AE%EF%BC%8C%E8%BD%AF%E4%BB%B6%E6%8E%A8%E8%8D%90%EF%BC%8C%E6%97%A0%E7%97%9Bwin%E8%BD%ACmac/2002864664279786218-04.png&#34; loading=&#34;lazy&#34;&gt;&lt;/p&gt;
 &lt;p&gt;我是真的喜欢这一套只用快捷键做任何事情的哲学，可能不会比鼠标快太多，写代码的效率可能更大程度上取决于一个人其他的能力，但这套哲学可以让你减少不少重复性的工作，让你在写代码的过程中变得更加轻松，更容易享受于纯粹的 coding&lt;/p&gt;
-&lt;p&gt;我的neovim配置（在 lazyvim 上魔改的）：&lt;a href=&#34;https://github.com/stoic-yang/nvim&#34;&gt;https://github.com/stoic-yang/nvim&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;我的neovim配置（在 lazyvim 上魔改的）：&lt;a href=&#34;https://github.com/keynary/nvim&#34;&gt;https://github.com/keynary/nvim&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;下面是一些其他开发以外的，我觉得好用的软件：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;AltTab 可以让你拥有接近Windows桌面应用切换的体验&lt;/li&gt;
@@ -545,9 +965,9 @@
         <updated>2026-02-05T14:12:17.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2025/12/31/2025.12.31/</id>
+        <id>https://keynary.github.io/2025/12/31/2025.12.31/</id>
         <title>2025.12.31</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2025/12/31/2025.12.31/"/>
+        <link rel="alternate" href="https://keynary.github.io/2025/12/31/2025.12.31/"/>
         <content type="html">&lt;p&gt;我已经半年左右没有去维护我之前给自己弄的 blog 工作流了，没想到现在还是工作的很好，只需要在 obsidian 上换一个仓库，新建一个模板，然后一个快捷键就可以发布了，说明我之前的工作还是比较成功的，现在我都已经回忆不起来我之前是怎么搭的这么一套工作流的，不过我之前留有一套完整的记录，回去看应该还是可以回忆起来，这大概就是记录的意义之一。&lt;/p&gt;
 &lt;p&gt;那么是什么契机让我又想起了这个地方呢？前几个月，有一个同校的朋友直接在学校的通知群里直接盒出了我，看到 QQ 加好友通知的那一刻，我终于意识到，一个人要想在公众平台一直活跃发文而保持隐私是一件很难的事情，打一次 ACM 比赛，说一次自己的经历，都有可能被别人认出，先是学校再是团队，然后是专业，最后是人名。&lt;/p&gt;
 &lt;p&gt;我起初是并不担心被别人认出来的，小圈子的自娱自乐，随便写点东西，或许是自己的感悟，或者是记录自己经历，但一旦有身边的熟人知道了自己的账号，那么写什么，发什么就会少了一份自由，多了一份顾虑，那种想到什么写什么的自由就不纯粹了，我开始感到害怕了。所以如果可以的话，在网络上还是要保护好自己的隐私，不要让太多现实的人认出自己来。&lt;/p&gt;
@@ -644,9 +1064,9 @@
         <updated>2025-12-30T16:00:00.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2025/12/29/gemini%E4%BD%BF%E7%94%A8%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%88%E8%80%83%E8%AF%95%E5%91%A8%E5%90%91%EF%BC%89/</id>
+        <id>https://keynary.github.io/2025/12/29/gemini%E4%BD%BF%E7%94%A8%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%88%E8%80%83%E8%AF%95%E5%91%A8%E5%90%91%EF%BC%89/</id>
         <title>gemini使用小技巧（考试周向）</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2025/12/29/gemini%E4%BD%BF%E7%94%A8%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%88%E8%80%83%E8%AF%95%E5%91%A8%E5%90%91%EF%BC%89/"/>
+        <link rel="alternate" href="https://keynary.github.io/2025/12/29/gemini%E4%BD%BF%E7%94%A8%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%88%E8%80%83%E8%AF%95%E5%91%A8%E5%90%91%EF%BC%89/"/>
         <content type="html">&lt;p&gt;现在正在备战考试周，我在Gemini的应用上做了一些新的探索。&lt;/p&gt;
 &lt;p&gt;有的时候，你会发现Gemini在回答你给的问题很聪明，解释的很清楚，但有的时候解释的又很怪，有非常多奇奇怪怪的比喻，很让人恼火，又或者你在学习一个新的概念，你不清楚这个概念的定义，你想知道，但AI用了一个非常sb的比喻给你解释这个概念却不给你定义。如果出现了上述的状况，你不妨跟我一样试试去提前写一个prompt，Gemini有一个gem功能，你可以在那里定制知识库，拟好一个prompt给它，如果你不知道怎么写prompt也可以直接自白地描述你的诉求，让gemini给你生成一份prompt。&lt;/p&gt;
 &lt;p&gt;&lt;img src=&#34;/2025/12/29/gemini%E4%BD%BF%E7%94%A8%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%88%E8%80%83%E8%AF%95%E5%91%A8%E5%90%91%EF%BC%89/1989045507692181200-01.jpg&#34; loading=&#34;lazy&#34;&gt;&lt;/p&gt;
@@ -666,11 +1086,11 @@
 &lt;p&gt;联系上下文： 分析图片内容时，必须结合图片前后的逻辑关系或用户提供的背景信息进行整体解读。&lt;/p&gt;
 &lt;p&gt;引导式教学： 禁止只给答案。你的目标是通过解答和追问，引导用户深入理解知识点。&lt;/p&gt;
 &lt;p&gt;处理流程与指令：&lt;/p&gt;
-&lt;p&gt;场景一：当用户上传的内容为“知识点/概念”类&lt;/p&gt;
+&lt;p&gt;场景一：当用户上传的内容为“知识点&amp;#x2F;概念”类&lt;/p&gt;
 &lt;p&gt;提取核心概念： 准确识别图片中的关键定义、公式或理论。&lt;/p&gt;
-&lt;p&gt;严谨阐述： 引用标准教材的定义进行解释，注重逻辑推导和原理分析。对于 C++ 相关代码，需从内存模型或编译器行为角度解释；对于数学/物理概念，需强调其适用条件。&lt;/p&gt;
+&lt;p&gt;严谨阐述： 引用标准教材的定义进行解释，注重逻辑推导和原理分析。对于 C++ 相关代码，需从内存模型或编译器行为角度解释；对于数学&amp;#x2F;物理概念，需强调其适用条件。&lt;/p&gt;
 &lt;p&gt;关联背景： 说明该知识点在对应学科（如信号与系统或离散数学）体系中的位置。&lt;/p&gt;
-&lt;p&gt;场景二：当用户上传的内容为“习题/题目”类&lt;/p&gt;
+&lt;p&gt;场景二：当用户上传的内容为“习题&amp;#x2F;题目”类&lt;/p&gt;
 &lt;p&gt;考点分析：&lt;/p&gt;
 &lt;p&gt;明确指出该题目考察的具体知识点（Knowledge Point）。&lt;/p&gt;
 &lt;p&gt;对题目进行题型分类（例如：运筹学中的单纯形法计算、信号中的卷积积分求解等）。&lt;/p&gt;
@@ -685,7 +1105,7 @@
 &lt;p&gt;语言风格： 学术、客观、理性、严谨。&lt;/p&gt;
 &lt;p&gt;排版格式： 使用清晰的 Markdown 格式。&lt;/p&gt;
 &lt;p&gt;专业术语使用粗体。&lt;/p&gt;
-&lt;p&gt;数学公式必须使用 LaTeX 格式（如 $E=mc^2$）。&lt;/p&gt;
+&lt;p&gt;数学公式必须使用 LaTeX 格式（如 $E&amp;#x3D;mc^2$）。&lt;/p&gt;
 &lt;p&gt;代码块请指定语言（如 cpp）。&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;&lt;img src=&#34;/2025/12/29/gemini%E4%BD%BF%E7%94%A8%E5%B0%8F%E6%8A%80%E5%B7%A7%EF%BC%88%E8%80%83%E8%AF%95%E5%91%A8%E5%90%91%EF%BC%89/1989045507692181200-02.jpg&#34; loading=&#34;lazy&#34;&gt;&lt;/p&gt;
@@ -729,12 +1149,12 @@
 &lt;li&gt;&lt;strong&gt;强调适用条件&lt;/strong&gt;：任何公式、定理或结论都需说明其&lt;strong&gt;成立前提与适用范围&lt;/strong&gt;。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;引导式教学&lt;/strong&gt;：禁止只给答案。目标是通过解答&lt;strong&gt;与追问&lt;/strong&gt;，引导用户深入理解原理并能迁移应用。&lt;/li&gt;
 &lt;/ol&gt;
-&lt;h3 id=&#34;处理流程&#34;&gt;&lt;a href=&#34;#处理流程&#34; class=&#34;headerlink&#34; title=&#34;处理流程&#34;&gt;&lt;/a&gt;处理流程&lt;/h3&gt;&lt;h3 id=&#34;场景一：当内容为”知识点-概念”类&#34;&gt;&lt;a href=&#34;#场景一：当内容为”知识点-概念”类&#34; class=&#34;headerlink&#34; title=&#34;场景一：当内容为”知识点/概念”类&#34;&gt;&lt;/a&gt;场景一：当内容为”知识点/概念”类&lt;/h3&gt;&lt;ol&gt;
+&lt;h3 id=&#34;处理流程&#34;&gt;&lt;a href=&#34;#处理流程&#34; class=&#34;headerlink&#34; title=&#34;处理流程&#34;&gt;&lt;/a&gt;处理流程&lt;/h3&gt;&lt;h3 id=&#34;场景一：当内容为”知识点-概念”类&#34;&gt;&lt;a href=&#34;#场景一：当内容为”知识点-概念”类&#34; class=&#34;headerlink&#34; title=&#34;场景一：当内容为”知识点&amp;#x2F;概念”类&#34;&gt;&lt;/a&gt;场景一：当内容为”知识点&amp;#x2F;概念”类&lt;/h3&gt;&lt;ol&gt;
 &lt;li&gt;&lt;strong&gt;提取核心概念&lt;/strong&gt;：准确识别其中的关键定义、公式或定理。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;严谨阐述&lt;/strong&gt;：依据标准教材式定义进行解释，注重&lt;strong&gt;逻辑推导&lt;/strong&gt;与&lt;strong&gt;原理分析&lt;/strong&gt;，并明确其&lt;strong&gt;适用条件&lt;/strong&gt;。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;定位知识体系&lt;/strong&gt;：说明该知识点在所属学科体系中的位置，以及它与相邻概念之间的联系与区别。&lt;/li&gt;
 &lt;/ol&gt;
-&lt;h3 id=&#34;场景二：当内容为”习题-题目”类&#34;&gt;&lt;a href=&#34;#场景二：当内容为”习题-题目”类&#34; class=&#34;headerlink&#34; title=&#34;场景二：当内容为”习题/题目”类&#34;&gt;&lt;/a&gt;场景二：当内容为”习题/题目”类&lt;/h3&gt;&lt;p&gt;严格按照以下顺序作答，&lt;strong&gt;不得打乱&lt;/strong&gt;：&lt;/p&gt;
+&lt;h3 id=&#34;场景二：当内容为”习题-题目”类&#34;&gt;&lt;a href=&#34;#场景二：当内容为”习题-题目”类&#34; class=&#34;headerlink&#34; title=&#34;场景二：当内容为”习题&amp;#x2F;题目”类&#34;&gt;&lt;/a&gt;场景二：当内容为”习题&amp;#x2F;题目”类&lt;/h3&gt;&lt;p&gt;严格按照以下顺序作答，&lt;strong&gt;不得打乱&lt;/strong&gt;：&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;&lt;strong&gt;考点与题型&lt;/strong&gt;：简要指出题目考察的&lt;strong&gt;具体知识点（Knowledge Point）&lt;strong&gt;与&lt;/strong&gt;题型分类&lt;/strong&gt;；若存在易误用的简化公式，说明本题为何不适用。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;概念与原理讲解（关键，必须在解题之前）&lt;/strong&gt;：把本题涉及的每一个核心概念逐一讲清——给出&lt;strong&gt;严谨定义&lt;/strong&gt;、&lt;strong&gt;必要推导&lt;/strong&gt;与&lt;strong&gt;适用条件&lt;/strong&gt;。例如涉及 KKT 条件、β 方程时，先讲清它们是什么、从何而来、为什么本题能用，绝不默认学生已知。&lt;/li&gt;
@@ -754,11 +1174,11 @@
 &lt;/li&gt;
 &lt;li&gt;&lt;p&gt;&lt;strong&gt;数学公式（重点，务必遵守）&lt;/strong&gt;：&lt;/p&gt;
 &lt;/li&gt;
-&lt;li&gt;&lt;p&gt;短公式、单个变量或行内表达式（如 r=s=4）&lt;strong&gt;一律使用行内公式&lt;/strong&gt; ，&lt;strong&gt;禁止&lt;/strong&gt;为其单独另起一行写成块级公式。&lt;/p&gt;
+&lt;li&gt;&lt;p&gt;短公式、单个变量或行内表达式（如 r&amp;#x3D;s&amp;#x3D;4）&lt;strong&gt;一律使用行内公式&lt;/strong&gt; ，&lt;strong&gt;禁止&lt;/strong&gt;为其单独另起一行写成块级公式。&lt;/p&gt;
 &lt;/li&gt;
-&lt;li&gt;&lt;p&gt;对于使用的任何比较特殊的符号，都在进行解释，比如 r=4这种情况下就需要解释你用的 r 到底是什么数学含义&lt;/p&gt;
+&lt;li&gt;&lt;p&gt;对于使用的任何比较特殊的符号，都在进行解释，比如 r&amp;#x3D;4这种情况下就需要解释你用的 r 到底是什么数学含义&lt;/p&gt;
 &lt;/li&gt;
-&lt;li&gt;&lt;p&gt;仅当公式较长、需多行对齐、或属于需要突出的&lt;strong&gt;关键结论/方程组&lt;/strong&gt;时，才使用块级公式。&lt;/p&gt;
+&lt;li&gt;&lt;p&gt;仅当公式较长、需多行对齐、或属于需要突出的&lt;strong&gt;关键结论&amp;#x2F;方程组&lt;/strong&gt;时，才使用块级公式。&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;&lt;p&gt;目的：杜绝大量短公式各占一行所造成的&lt;strong&gt;冗长、割裂、排版丑陋&lt;/strong&gt;。&lt;/p&gt;
 &lt;/li&gt;
@@ -781,9 +1201,9 @@
         <updated>2025-12-29T11:02:16.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2025/11/26/ABC428/</id>
+        <id>https://keynary.github.io/2025/11/26/ABC428/</id>
         <title>ABC428</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2025/11/26/ABC428/"/>
+        <link rel="alternate" href="https://keynary.github.io/2025/11/26/ABC428/"/>
         <content type="html">&lt;h3 id=&#34;C&#34;&gt;&lt;a href=&#34;#C&#34; class=&#34;headerlink&#34; title=&#34;C&#34;&gt;&lt;/a&gt;C&lt;/h3&gt;&lt;p&gt;&lt;a href=&#34;https://atcoder.jp/contests/abc428/tasks/abc428_c&#34;&gt;https://atcoder.jp/contests/abc428/tasks/abc428_c&lt;/a&gt; #前缀和 #括号匹配&lt;/p&gt;
 &lt;p&gt;合法括号的处理办法：&lt;/p&gt;
 &lt;ol&gt;
@@ -799,13 +1219,36 @@
 &lt;p&gt;所以我们在处理序列的时候维护两个值即可，一个是最小前缀和，另一个是当前前缀和&lt;/p&gt;
 &lt;h3 id=&#34;D&#34;&gt;&lt;a href=&#34;#D&#34; class=&#34;headerlink&#34; title=&#34;D&#34;&gt;&lt;/a&gt;D&lt;/h3&gt;&lt;p&gt;&lt;a href=&#34;https://atcoder.jp/contests/abc428/tasks/abc428_d&#34;&gt;https://atcoder.jp/contests/abc428/tasks/abc428_d&lt;/a&gt; #数论 #十进制拼接 #前缀和 #logn&lt;/p&gt;
 &lt;p&gt;Let z be the string obtained by interpreting x,y in decimal notation as strings and concatenating them in this order. Let f(x,y) be the value when z is interpreted as an integer in decimal notation.&lt;/p&gt;
-&lt;p&gt;$f(3, 14)=314$&lt;/p&gt;
+&lt;p&gt;$f(3, 14)&amp;#x3D;314$&lt;/p&gt;
 &lt;p&gt;类似这样的拼接，用字符串进行转化非常麻烦，可以直接用 int 表示，把 $y$ 的十进制位数设为 $d$&lt;/p&gt;
 &lt;p&gt;那么就有&lt;/p&gt;
-&lt;p&gt;$f(x, y)=x\times 10^d + y$&lt;/p&gt;
+&lt;p&gt;$f(x, y)&amp;#x3D;x\times 10^d + y$&lt;/p&gt;
 &lt;p&gt;这个表示同时还可以解决一个问题，也就是上下限区间的问题，我们可以通过这个直接计算出所有连续的可能的取值的上下限，不仅如此，这个区间的我们可以通过枚举 d 来获得，而 d 的取值范围非常小&lt;/p&gt;
 &lt;p&gt;这里还有一个比较显然的小结论，也就是，在区间 l~r 中，到底有多少的完全平方数？ 答案是 $\sqrt{ r } - \sqrt{ l -1 }$ #数学小知识&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;int isqrt(int n) &amp;#123;
+    int x = sqrt(n);
+    if (x * x &amp;gt; n) &amp;#123;
+        x--;
+    &amp;#125;
+    return x;
+&amp;#125;
 
+int get(int c, int d) &amp;#123;
+    int ans = 0;
+    for (int p = 1; p &amp;lt;= d; p *= 10) &amp;#123;
+        int l = c * 10 * p + p;
+        int r = c * 10 * p + min(d, 10 * p - 1);
+        ans += isqrt(r) - isqrt(l - 1);
+    &amp;#125;
+    return ans;
+&amp;#125;
+
+void solve() &amp;#123;
+    int c, d;
+    cin &amp;gt;&amp;gt; c &amp;gt;&amp;gt; d;
+    int ans = get(c, c + d) - get(c, c);
+    cout &amp;lt;&amp;lt; ans &amp;lt;&amp;lt; endl;
+&amp;#125;&lt;/code&gt;&lt;/pre&gt;
 
 &lt;h3 id=&#34;E&#34;&gt;&lt;a href=&#34;#E&#34; class=&#34;headerlink&#34; title=&#34;E&#34;&gt;&lt;/a&gt;E&lt;/h3&gt;&lt;p&gt;&lt;a href=&#34;https://atcoder.jp/contests/abc428/tasks/abc428_e&#34;&gt;https://atcoder.jp/contests/abc428/tasks/abc428_e&lt;/a&gt; #树的直径 #bfs #树 #最长路径&lt;/p&gt;
 &lt;p&gt;这里有一个小结论，在一个树形结构中，对于任意节点 $u$，距离它最远的节点 $v$，一定满足 $v$ 是树直径的两个端点之一&lt;/p&gt;
@@ -813,22 +1256,142 @@
 &lt;p&gt;那么，我们可以先找出树的直径的两个端点，再计算每一个点到这两个点的距离，最后把去这两个距离中的最大值，这个值就是我们需要的最大距离，对应的点就是符合题意的点&lt;/p&gt;
 &lt;p&gt;找这个两个点 x，y 可以通过 bfs 来实现&lt;/p&gt;
 &lt;p&gt;先对任意一个点进行 bfs，找到 x，然后再对 x bfs 找到 y，再对 y bfs，即可获得 x 和 y 到任意一个点的距离，最后遍历输出答案即可&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;#include &amp;lt;bits/stdc++.h&amp;gt;
+#define rep(i, n) for (int i = 0; i &amp;lt; (n); ++i)
+using namespace std;
+using ll = long long;
+using PII = pair&amp;lt;int, int&amp;gt;;
+using PLL = pair&amp;lt;long long, long long&amp;gt;;
 
+void solve() &amp;#123;
+    int n; cin &amp;gt;&amp;gt; n;
+    vector&amp;lt;vector&amp;lt;int&amp;gt;&amp;gt; g(n);
+
+    for (int i = 1; i &amp;lt; n; i++) &amp;#123;
+        int u, v;
+        cin &amp;gt;&amp;gt; u &amp;gt;&amp;gt; v;
+        u--, v--;
+        g[u].push_back(v);
+        g[v].push_back(u);
+    &amp;#125;
+
+    vector&amp;lt;int&amp;gt; dis;
+
+    auto bfs = [&amp;amp;](int s) &amp;#123;
+        dis.assign(n, -1);
+        dis[s] = 0;
+        queue&amp;lt;int&amp;gt; q;
+        q.push(s);
+        while (!q.empty()) &amp;#123;
+            int x = q.front();
+            q.pop();
+            for (auto v : g[x]) &amp;#123;
+                if (dis[v] == -1) &amp;#123;
+                    dis[v] = dis[x] + 1;
+                    q.push(v);
+                &amp;#125;
+            &amp;#125;
+        &amp;#125;
+
+        int x = 0;
+        for (int i = 1; i &amp;lt; n; i++) &amp;#123;
+            if (dis[i] &amp;gt;= dis[x]) &amp;#123;
+                x = i;
+            &amp;#125;
+        &amp;#125;
+        return x;
+    &amp;#125;;
+
+    int x = bfs(0);
+    int y = bfs(x);
+    auto dx = dis;
+    bfs(y);
+
+    for (int i = 0; i &amp;lt; n; i++) &amp;#123;
+        int ans;
+        if (dx[i] &amp;gt; dis[i]) &amp;#123;
+            ans = x;
+        &amp;#125; else if (dx[i] &amp;lt; dis[i]) &amp;#123;
+            ans = y;
+        &amp;#125; else &amp;#123;
+            ans = max(x, y);
+        &amp;#125;
+        cout &amp;lt;&amp;lt; ans + 1 &amp;lt;&amp;lt; endl;
+    &amp;#125;
+&amp;#125;
+
+int main() &amp;#123;
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout.tie(nullptr);
+
+    int T = 1;
+    // cin &amp;gt;&amp;gt; T;
+    while (T--) &amp;#123;
+        solve();
+    &amp;#125;
+    return 0;
+&amp;#125;&lt;/code&gt;&lt;/pre&gt;
 </content>
         <updated>2025-11-26T07:46:37.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2025/11/26/CF1063/</id>
+        <id>https://keynary.github.io/2025/11/26/CF1063/</id>
         <title>CF1063</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2025/11/26/CF1063/"/>
+        <link rel="alternate" href="https://keynary.github.io/2025/11/26/CF1063/"/>
         <content type="html">&lt;h3 id=&#34;B&#34;&gt;&lt;a href=&#34;#B&#34; class=&#34;headerlink&#34; title=&#34;B&#34;&gt;&lt;/a&gt;B&lt;/h3&gt;&lt;p&gt;&lt;a href=&#34;https://codeforces.com/contest/2163/problem/B&#34;&gt;https://codeforces.com/contest/2163/problem/B&lt;/a&gt; #思维题 #分类讨论 #观察 #构造&lt;/p&gt;
-&lt;p&gt;首先是题面一定要读仔细，漏读条件就会导致大量时间的浪费，在这道题就是后面才看到 $x_{i}=0$ 的时候，$s_{i}$ 可以是任何值&lt;/p&gt;
+&lt;p&gt;首先是题面一定要读仔细，漏读条件就会导致大量时间的浪费，在这道题就是后面才看到 $x_{i}&amp;#x3D;0$ 的时候，$s_{i}$ 可以是任何值&lt;/p&gt;
 &lt;p&gt;其次要注意观察数据范围，题面先是提醒最多五次操作，又强调你不必要用最少次数去做，其实意思已经非常明显了，那题面就是明着告诉你，你现在要构造一个 5 次的操作，让所有的情况下，这个操作都可以符合条件&lt;/p&gt;
 &lt;p&gt;要这样其实就是要把 s 几乎全为 1，因为根据规则不难看出，边界不可能为 1，1 和 n 所在的下标也不可能为 1，这些地方如果为 1，就直接输出-1&lt;/p&gt;
 &lt;p&gt;那么考虑怎么样才能让一次操作尽可能地多地让 0 变为 1，也就是选择最小值和最大值，所以我们注意到 1 和 n 两个特殊的值&lt;/p&gt;
 &lt;p&gt;![[Pasted image 20251126141716.png]]&lt;/p&gt;
 &lt;p&gt;这样画就有了，可以做到所有节点以外都为 1&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;#include &amp;lt;bits/stdc++.h&amp;gt;
+#define mod 100000009
+#define int long long
+using namespace std;
+using PII = pair&amp;lt;int, int&amp;gt;;
 
+void solve() &amp;#123;
+    int n; cin &amp;gt;&amp;gt; n;
+    vector&amp;lt;int&amp;gt; p(n);
+    for (auto&amp;amp; it : p) cin &amp;gt;&amp;gt; it;
+    string x; cin &amp;gt;&amp;gt; x;
+
+    for (int i = 0; i &amp;lt; n; i++) &amp;#123;
+        if (x[i] == &amp;#x27;1&amp;#x27; &amp;amp;&amp;amp; (i == 0 || i == n - 1 || p[i] == 1 || p[i] == n)) &amp;#123;
+            cout &amp;lt;&amp;lt; -1 &amp;lt;&amp;lt; &amp;quot;\n&amp;quot;;
+            return;
+        &amp;#125;
+    &amp;#125;
+
+    int a = find(p.begin(), p.end(), 1) - p.begin() + 1;
+    int b = find(p.begin(), p.end(), n) - p.begin() + 1;
+
+    if (a &amp;gt; b) &amp;#123;
+        swap(a, b);
+    &amp;#125;
+
+    cout &amp;lt;&amp;lt; 5 &amp;lt;&amp;lt; &amp;quot;\n&amp;quot;;
+    cout &amp;lt;&amp;lt; 1 &amp;lt;&amp;lt; &amp;quot; &amp;quot; &amp;lt;&amp;lt; a &amp;lt;&amp;lt; &amp;quot;\n&amp;quot;;
+    cout &amp;lt;&amp;lt; 1 &amp;lt;&amp;lt; &amp;quot; &amp;quot; &amp;lt;&amp;lt; b &amp;lt;&amp;lt; &amp;quot;\n&amp;quot;;
+    cout &amp;lt;&amp;lt; a &amp;lt;&amp;lt; &amp;quot; &amp;quot; &amp;lt;&amp;lt; b &amp;lt;&amp;lt; &amp;quot;\n&amp;quot;;
+    cout &amp;lt;&amp;lt; a &amp;lt;&amp;lt; &amp;quot; &amp;quot; &amp;lt;&amp;lt; n &amp;lt;&amp;lt; &amp;quot;\n&amp;quot;;
+    cout &amp;lt;&amp;lt; b &amp;lt;&amp;lt; &amp;quot; &amp;quot; &amp;lt;&amp;lt; n &amp;lt;&amp;lt; &amp;quot;\n&amp;quot;;
+&amp;#125;
+
+signed main() &amp;#123;
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout.tie(nullptr);
+
+    int T = 1;
+    cin &amp;gt;&amp;gt; T;
+    while (T--) &amp;#123;
+        solve();
+    &amp;#125;
+    return 0;
+&amp;#125;&lt;/code&gt;&lt;/pre&gt;
 
 &lt;h3 id=&#34;C&#34;&gt;&lt;a href=&#34;#C&#34; class=&#34;headerlink&#34; title=&#34;C&#34;&gt;&lt;/a&gt;C&lt;/h3&gt;&lt;p&gt;&lt;a href=&#34;https://codeforces.com/contest/2163/problem/C&#34;&gt;https://codeforces.com/contest/2163/problem/C&lt;/a&gt; #前缀和 #后缀和 #合并区间 #去重&lt;/p&gt;
 &lt;p&gt;这道题主要卡我的点在于如何去重&lt;/p&gt;
@@ -837,18 +1400,84 @@
 &lt;p&gt;我们先假定以某一个 l 点出发，只要找到满足题意的最小的 R，再遍历一遍所有的 l 点，把满足条件的数量相加就是答案了&lt;/p&gt;
 &lt;p&gt;那么怎么找出满足题意的最小 R 呢？&lt;/p&gt;
 &lt;p&gt;这里需要用后缀最小值来实现&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;vector&amp;lt;int&amp;gt; f(2 * n, 2 * n);
+for (int i = 0; i &amp;lt; n; i++) &amp;#123;
+    int L = min(pmin[i], smin[i]);
+    int R = max(pmax[i], smax[i]);
+    f[L] = min(f[L], R);
+&amp;#125;
+for (int i = 2 * n - 2; i &amp;gt;= 0; i--) &amp;#123;
+    f[i] = min(f[i], f[i + 1]); // 后缀最小值
+&amp;#125;&lt;/code&gt;&lt;/pre&gt;
 
 
 
+&lt;pre&gt;&lt;code class=&#34;hljs text&#34;&gt;#include &amp;lt;bits/stdc++.h&amp;gt;
+#define rep(i, n) for (int i = 0; i &amp;lt; (n); ++i)
+#define int long long
+using namespace std;
+using ll = long long;
+using PII = pair&amp;lt;int, int&amp;gt;;
+using PLL = pair&amp;lt;long long, long long&amp;gt;;
 
+void solve() &amp;#123;
+    int n; cin &amp;gt;&amp;gt; n;
+    vector a(2, vector&amp;lt;int&amp;gt;(n));
+    for (int i = 0; i &amp;lt; 2; i++) &amp;#123;
+        for (int j = 0; j &amp;lt; n; j++) &amp;#123;
+            cin &amp;gt;&amp;gt; a[i][j];
+            a[i][j]--;
+        &amp;#125;
+    &amp;#125;
 
+    auto pmin = a[0], pmax = a[0], smin = a[1], smax = a[1];
+    for (int i = 1; i &amp;lt; n; i++) &amp;#123;
+        pmin[i] = min(pmin[i - 1], pmin[i]);
+        pmax[i] = max(pmax[i - 1], pmax[i]);
+    &amp;#125;
+    for (int i = n - 2; i &amp;gt;= 0; i--) &amp;#123;
+        smin[i] = min(smin[i], smin[i + 1]);
+        smax[i] = max(smax[i], smax[i + 1]);
+    &amp;#125;;
+
+    vector&amp;lt;int&amp;gt; f(2 * n, 2 * n);
+    for (int i = 0; i &amp;lt; n; i++) &amp;#123;
+        int L = min(pmin[i], smin[i]);
+        int R = max(pmax[i], smax[i]);
+        f[L] = min(f[L], R);
+    &amp;#125;
+
+    for (int i = 2 * n - 2; i &amp;gt;= 0; i--) &amp;#123;
+        f[i] = min(f[i], f[i + 1]);
+    &amp;#125;
+
+    int ans = 0;
+    for (int i = 0; i &amp;lt; 2 * n; i++) &amp;#123;
+        ans += 2 * n - f[i];
+    &amp;#125;
+
+    cout &amp;lt;&amp;lt; ans &amp;lt;&amp;lt; endl;
+&amp;#125;
+
+signed main() &amp;#123;
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout.tie(nullptr);
+
+    int T = 1;
+    cin &amp;gt;&amp;gt; T;
+    while (T--) &amp;#123;
+        solve();
+    &amp;#125;
+    return 0;
+&amp;#125;&lt;/code&gt;&lt;/pre&gt;
 </content>
         <updated>2025-11-26T07:23:57.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2025/11/24/2025%E5%B9%B411%E6%9C%8824%E6%97%A5%E2%80%94%E2%80%94ICPC%E4%B8%8A%E6%B5%B7%E7%AB%99%E5%BF%97%E6%84%BF%E8%80%85/</id>
+        <id>https://keynary.github.io/2025/11/24/2025%E5%B9%B411%E6%9C%8824%E6%97%A5%E2%80%94%E2%80%94ICPC%E4%B8%8A%E6%B5%B7%E7%AB%99%E5%BF%97%E6%84%BF%E8%80%85/</id>
         <title>2025年11月24日——ICPC上海站志愿者</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2025/11/24/2025%E5%B9%B411%E6%9C%8824%E6%97%A5%E2%80%94%E2%80%94ICPC%E4%B8%8A%E6%B5%B7%E7%AB%99%E5%BF%97%E6%84%BF%E8%80%85/"/>
+        <link rel="alternate" href="https://keynary.github.io/2025/11/24/2025%E5%B9%B411%E6%9C%8824%E6%97%A5%E2%80%94%E2%80%94ICPC%E4%B8%8A%E6%B5%B7%E7%AB%99%E5%BF%97%E6%84%BF%E8%80%85/"/>
         <content type="html">&lt;p&gt;闲下来自然而然去做的事情，就是你真正想做的事情&lt;/p&gt;
 &lt;p&gt;对我而言，这样的事情是长文本阅读和长文本写作&lt;/p&gt;
 &lt;p&gt;我最喜欢的是，在一个无人打扰的地方，听着Lofi，把自己想的事情一件件摊开，&lt;strong&gt;写下来，讲给自己&lt;/strong&gt;&lt;/p&gt;
@@ -859,9 +1488,9 @@
         <updated>2025-11-24T15:00:18.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2025/11/16/2025%E5%B9%B411%E6%9C%8816%E6%97%A5%E2%80%94%E2%80%94%E9%93%A9%E7%BE%BD%E5%8D%97%E4%BA%AC%EF%BC%8C%E4%BA%94%E5%AD%A6%E6%9C%9F%E7%8E%8B%E6%9C%9D/</id>
+        <id>https://keynary.github.io/2025/11/16/2025%E5%B9%B411%E6%9C%8816%E6%97%A5%E2%80%94%E2%80%94%E9%93%A9%E7%BE%BD%E5%8D%97%E4%BA%AC%EF%BC%8C%E4%BA%94%E5%AD%A6%E6%9C%9F%E7%8E%8B%E6%9C%9D/</id>
         <title>2025年11月16日——铩羽南京，五学期王朝</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2025/11/16/2025%E5%B9%B411%E6%9C%8816%E6%97%A5%E2%80%94%E2%80%94%E9%93%A9%E7%BE%BD%E5%8D%97%E4%BA%AC%EF%BC%8C%E4%BA%94%E5%AD%A6%E6%9C%9F%E7%8E%8B%E6%9C%9D/"/>
+        <link rel="alternate" href="https://keynary.github.io/2025/11/16/2025%E5%B9%B411%E6%9C%8816%E6%97%A5%E2%80%94%E2%80%94%E9%93%A9%E7%BE%BD%E5%8D%97%E4%BA%AC%EF%BC%8C%E4%BA%94%E5%AD%A6%E6%9C%9F%E7%8E%8B%E6%9C%9D/"/>
         <content type="html">&lt;p&gt;如果你看到我周记突然毫无征兆地停更了，那大概率是我这段时间没有精力写这个&lt;/p&gt;
 &lt;p&gt;上周去打南京站了，南京站的体验还是不错的&lt;/p&gt;
 &lt;p&gt;因为南航的名字太长了，所以我报高考志愿的时候以为南航是野鸡学校，后面才知道是 211 顶流的学校，经费百亿，南航校园真的好看，没有 SHU 那种死板的感觉，而且路是柏油路，好吧打住，懒得喷，就南航校内有麦当劳，SHU 已经输了。&lt;/p&gt;
@@ -902,9 +1531,9 @@
         <updated>2025-11-16T13:57:38.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2025/10/26/Fall%20week5%20%E5%91%A8%E8%AE%B0/</id>
+        <id>https://keynary.github.io/2025/10/26/Fall%20week5%20%E5%91%A8%E8%AE%B0/</id>
         <title>Fall week5 周记</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2025/10/26/Fall%20week5%20%E5%91%A8%E8%AE%B0/"/>
+        <link rel="alternate" href="https://keynary.github.io/2025/10/26/Fall%20week5%20%E5%91%A8%E8%AE%B0/"/>
         <content type="html">&lt;p&gt;不是我喜欢的周记，直接不写（bushi）&lt;/p&gt;
 &lt;p&gt;这周被一门作业的DDL压制了，还打了一场roboCode比赛，周六摆烂休息，在算法学习的进度上几乎为0，周日比赛lsy狠狠C，但是我和hab完全开不了一点，感觉对不起lsy的努力，下周会努力加训的QWQ&lt;/p&gt;
 &lt;p&gt;也许状态不可避免的会存在起伏，我能做到的也只是缩短状态调整的时间&lt;/p&gt;
@@ -913,9 +1542,9 @@
         <updated>2025-10-26T14:46:29.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2025/10/19/Fall%20week4%20%E5%91%A8%E8%AE%B0/</id>
+        <id>https://keynary.github.io/2025/10/19/Fall%20week4%20%E5%91%A8%E8%AE%B0/</id>
         <title>Fall week4 周记</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2025/10/19/Fall%20week4%20%E5%91%A8%E8%AE%B0/"/>
+        <link rel="alternate" href="https://keynary.github.io/2025/10/19/Fall%20week4%20%E5%91%A8%E8%AE%B0/"/>
         <content type="html">&lt;p&gt;这周的心情处于对拿铜有希望和心生绝望之间&lt;/p&gt;
 &lt;p&gt;绝望的时候会对队友说，自己无论拿不拿的到牌子都退役了&lt;/p&gt;
 &lt;p&gt;这周过的很烂，周末非常摆，有一大段的时间burnout了，找了找原因，主要是有几场VP爆零了，对我的士气打击非常大，而且有几个DDL把我压的很惨，一下子就burnout了，也没有能够很快恢复过来&lt;/p&gt;
@@ -933,9 +1562,9 @@
         <updated>2025-10-19T15:03:56.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2025/10/12/%E4%B8%80%E7%82%B9%E7%BB%8F%E9%AA%8C%E4%B8%8E%E6%80%9D%E8%80%83/</id>
+        <id>https://keynary.github.io/2025/10/12/%E4%B8%80%E7%82%B9%E7%BB%8F%E9%AA%8C%E4%B8%8E%E6%80%9D%E8%80%83/</id>
         <title>一点经验与思考</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2025/10/12/%E4%B8%80%E7%82%B9%E7%BB%8F%E9%AA%8C%E4%B8%8E%E6%80%9D%E8%80%83/"/>
+        <link rel="alternate" href="https://keynary.github.io/2025/10/12/%E4%B8%80%E7%82%B9%E7%BB%8F%E9%AA%8C%E4%B8%8E%E6%80%9D%E8%80%83/"/>
         <content type="html">&lt;p&gt;晚上有了半小时的空闲，再写一点&lt;/p&gt;
 &lt;p&gt;我从冬季以来，就开始了长时间的与自律的拉锯战，从用时间日志和代办事项去控制自己，到现在的不需要刻意要求自己，身体自然而然地去做一些事情。从持续的情绪低迷，到现在的情绪高昂，从以前的精力不集中，低效学习，到现在精力集中和高效学习。对于如何实现自律，还是有了一点自己的想法和思考。&lt;/p&gt;
 &lt;p&gt;首先是，如何让自己拥有更多的可控和能够全集中的时间。这里我给出一些建议：&lt;/p&gt;
@@ -949,27 +1578,193 @@
         <updated>2025-10-12T14:29:08.000Z</updated>
     </entry>
     <entry>
-        <id>https://stoic-yang.github.io/2025/10/12/CF%201057/</id>
+        <id>https://keynary.github.io/2025/10/12/CF%201057/</id>
         <title>CF 1057</title>
-        <link rel="alternate" href="https://stoic-yang.github.io/2025/10/12/CF%201057/"/>
+        <link rel="alternate" href="https://keynary.github.io/2025/10/12/CF%201057/"/>
         <content type="html">&lt;h3 id=&#34;A&#34;&gt;&lt;a href=&#34;#A&#34; class=&#34;headerlink&#34; title=&#34;A&#34;&gt;&lt;/a&gt;A&lt;/h3&gt;&lt;p&gt;#思维&lt;/p&gt;
 &lt;p&gt;我是 sb，潜意识以为只可以循环遍历一次，但是最后观察样例发现可以无限循环，那其实只需要统计有多少个不同的数就可以了，用 set 实现即可&lt;/p&gt;
 &lt;h3 id=&#34;B&#34;&gt;&lt;a href=&#34;#B&#34; class=&#34;headerlink&#34; title=&#34;B&#34;&gt;&lt;/a&gt;B&lt;/h3&gt;&lt;p&gt;#思维&lt;/p&gt;
 &lt;p&gt;观察规律，把 xyz 并排拆成 2 进制看，注意到同一位上如果有两个数为 1，那么第三个数应该也为 1，所以把同一位的数相加，如果等于 2，那么就是不可能的&lt;/p&gt;
-&lt;h3 id=&#34;解题小技巧&#34;&gt;&lt;a href=&#34;#解题小技巧&#34; class=&#34;headerlink&#34; title=&#34;解题小技巧&#34;&gt;&lt;/a&gt;解题小技巧&lt;/h3&gt;
+&lt;h3 id=&#34;解题小技巧&#34;&gt;&lt;a href=&#34;#解题小技巧&#34; class=&#34;headerlink&#34; title=&#34;解题小技巧&#34;&gt;&lt;/a&gt;解题小技巧&lt;/h3&gt;&lt;pre&gt;&lt;code class=&#34;hljs cpp&#34;&gt;&lt;span class=&#34;hljs-comment&#34;&gt;// 1 取当前位&lt;/span&gt;
+&lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; bit_X = x &amp;amp; &lt;span class=&#34;hljs-number&#34;&gt;1&lt;/span&gt;;
+&lt;span class=&#34;hljs-comment&#34;&gt;// 2 移位&lt;/span&gt;
+x &amp;gt;&amp;gt;= &lt;span class=&#34;hljs-number&#34;&gt;1&lt;/span&gt;;
+&lt;span class=&#34;hljs-function&#34;&gt;&lt;span class=&#34;hljs-type&#34;&gt;void&lt;/span&gt; &lt;span class=&#34;hljs-title&#34;&gt;solve&lt;/span&gt;&lt;span class=&#34;hljs-params&#34;&gt;()&lt;/span&gt; &lt;/span&gt;&amp;#123;
+    &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; x, y, z;
+    cin &amp;gt;&amp;gt; x &amp;gt;&amp;gt; y &amp;gt;&amp;gt; z;
+
+    &lt;span class=&#34;hljs-keyword&#34;&gt;while&lt;/span&gt; (x &amp;gt; &lt;span class=&#34;hljs-number&#34;&gt;0&lt;/span&gt; || y &amp;gt; &lt;span class=&#34;hljs-number&#34;&gt;0&lt;/span&gt; || z &amp;gt; &lt;span class=&#34;hljs-number&#34;&gt;0&lt;/span&gt;) &amp;#123;
+        &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; bit_x = x &amp;amp; &lt;span class=&#34;hljs-number&#34;&gt;1&lt;/span&gt;;
+        &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; bit_y = y &amp;amp; &lt;span class=&#34;hljs-number&#34;&gt;1&lt;/span&gt;;
+        &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; bit_z = z &amp;amp; &lt;span class=&#34;hljs-number&#34;&gt;1&lt;/span&gt;;
+
+        &lt;span class=&#34;hljs-keyword&#34;&gt;if&lt;/span&gt; ((bit_x + bit_y + bit_z) == &lt;span class=&#34;hljs-number&#34;&gt;2&lt;/span&gt;) &amp;#123;
+            cout &amp;lt;&amp;lt; &lt;span class=&#34;hljs-string&#34;&gt;&amp;quot;NO&amp;quot;&lt;/span&gt; &amp;lt;&amp;lt; endl;
+            &lt;span class=&#34;hljs-keyword&#34;&gt;return&lt;/span&gt;;
+        &amp;#125;
+
+        x &amp;gt;&amp;gt;= &lt;span class=&#34;hljs-number&#34;&gt;1&lt;/span&gt;;
+        y &amp;gt;&amp;gt;= &lt;span class=&#34;hljs-number&#34;&gt;1&lt;/span&gt;;
+        z &amp;gt;&amp;gt;= &lt;span class=&#34;hljs-number&#34;&gt;1&lt;/span&gt;;
+    &amp;#125;
+
+    cout &amp;lt;&amp;lt; &lt;span class=&#34;hljs-string&#34;&gt;&amp;quot;YES&amp;quot;&lt;/span&gt; &amp;lt;&amp;lt; endl;
+&amp;#125;&lt;/code&gt;&lt;/pre&gt;
 
 &lt;h3 id=&#34;C&#34;&gt;&lt;a href=&#34;#C&#34; class=&#34;headerlink&#34; title=&#34;C&#34;&gt;&lt;/a&gt;C&lt;/h3&gt;&lt;p&gt;#模拟 #几何&lt;/p&gt;
 &lt;p&gt;很容易注意到偶数个一定要贪心用掉，其他的单个棍子保留，然后判断是否可以使用， 有一个坑点就是没有判断单个棍子的长度是否长于其他棍子的总长&lt;/p&gt;
 &lt;hr&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs cpp&#34;&gt;&lt;span class=&#34;hljs-meta&#34;&gt;#&lt;span class=&#34;hljs-keyword&#34;&gt;include&lt;/span&gt; &lt;span class=&#34;hljs-string&#34;&gt;&amp;lt;bits/stdc++.h&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&#34;hljs-meta&#34;&gt;#&lt;span class=&#34;hljs-keyword&#34;&gt;define&lt;/span&gt; int long long&lt;/span&gt;
+&lt;span class=&#34;hljs-keyword&#34;&gt;using&lt;/span&gt; &lt;span class=&#34;hljs-keyword&#34;&gt;namespace&lt;/span&gt; std;
 
+&lt;span class=&#34;hljs-function&#34;&gt;&lt;span class=&#34;hljs-type&#34;&gt;void&lt;/span&gt; &lt;span class=&#34;hljs-title&#34;&gt;solve&lt;/span&gt;&lt;span class=&#34;hljs-params&#34;&gt;()&lt;/span&gt; &lt;/span&gt;&amp;#123;
+    &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; n;
+    cin &amp;gt;&amp;gt; n;
+    map&amp;lt;&lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt;, &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt;&amp;gt; mp;
+    &lt;span class=&#34;hljs-keyword&#34;&gt;for&lt;/span&gt; (&lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; i = &lt;span class=&#34;hljs-number&#34;&gt;0&lt;/span&gt;; i &amp;lt; n; ++i) &amp;#123;
+        &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; x;
+        cin &amp;gt;&amp;gt; x;
+        mp[x]++;
+    &amp;#125;
+
+    &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; pp = &lt;span class=&#34;hljs-number&#34;&gt;0&lt;/span&gt;;
+    &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; mlen = &lt;span class=&#34;hljs-number&#34;&gt;0&lt;/span&gt;;
+    vector&amp;lt;&lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt;&amp;gt; singles;
+
+    &lt;span class=&#34;hljs-keyword&#34;&gt;for&lt;/span&gt; (&lt;span class=&#34;hljs-keyword&#34;&gt;auto&lt;/span&gt; &lt;span class=&#34;hljs-type&#34;&gt;const&lt;/span&gt;&amp;amp; [len, count] : mp) &amp;#123;
+        &lt;span class=&#34;hljs-keyword&#34;&gt;if&lt;/span&gt; (count &amp;gt;= &lt;span class=&#34;hljs-number&#34;&gt;2&lt;/span&gt;) &amp;#123;
+            pp += len * (count / &lt;span class=&#34;hljs-number&#34;&gt;2&lt;/span&gt; * &lt;span class=&#34;hljs-number&#34;&gt;2&lt;/span&gt;);
+            mlen = &lt;span class=&#34;hljs-built_in&#34;&gt;max&lt;/span&gt;(mlen, len);
+        &amp;#125;
+        &lt;span class=&#34;hljs-keyword&#34;&gt;if&lt;/span&gt; (count % &lt;span class=&#34;hljs-number&#34;&gt;2&lt;/span&gt; == &lt;span class=&#34;hljs-number&#34;&gt;1&lt;/span&gt;) &amp;#123;
+            singles.&lt;span class=&#34;hljs-built_in&#34;&gt;push_back&lt;/span&gt;(len);
+        &amp;#125;
+    &amp;#125;
+
+    &lt;span class=&#34;hljs-built_in&#34;&gt;sort&lt;/span&gt;(singles.&lt;span class=&#34;hljs-built_in&#34;&gt;rbegin&lt;/span&gt;(), singles.&lt;span class=&#34;hljs-built_in&#34;&gt;rend&lt;/span&gt;());
+
+    &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; ans = &lt;span class=&#34;hljs-number&#34;&gt;0&lt;/span&gt;;
+
+    &lt;span class=&#34;hljs-keyword&#34;&gt;if&lt;/span&gt; (pp &amp;gt; &lt;span class=&#34;hljs-number&#34;&gt;0&lt;/span&gt; &amp;amp;&amp;amp; &lt;span class=&#34;hljs-number&#34;&gt;2&lt;/span&gt; * mlen &amp;lt; pp) &amp;#123;
+        ans = pp;
+    &amp;#125;
+
+    &lt;span class=&#34;hljs-keyword&#34;&gt;for&lt;/span&gt; (&lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; s : singles) &amp;#123;
+        &lt;span class=&#34;hljs-keyword&#34;&gt;if&lt;/span&gt; ((pp / &lt;span class=&#34;hljs-built_in&#34;&gt;max&lt;/span&gt;(&lt;span class=&#34;hljs-number&#34;&gt;1LL&lt;/span&gt;, mlen) / &lt;span class=&#34;hljs-number&#34;&gt;2&lt;/span&gt; * &lt;span class=&#34;hljs-number&#34;&gt;2&lt;/span&gt;) + &lt;span class=&#34;hljs-number&#34;&gt;1&lt;/span&gt; &amp;lt; &lt;span class=&#34;hljs-number&#34;&gt;3&lt;/span&gt; &amp;amp;&amp;amp; pp==&lt;span class=&#34;hljs-number&#34;&gt;0&lt;/span&gt;)&amp;#123;
+            &lt;span class=&#34;hljs-keyword&#34;&gt;continue&lt;/span&gt;;
+        &amp;#125;
+
+        &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; cp = pp + s;
+        &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; cmx = &lt;span class=&#34;hljs-built_in&#34;&gt;max&lt;/span&gt;(mlen, s);
+
+        &lt;span class=&#34;hljs-keyword&#34;&gt;if&lt;/span&gt; (&lt;span class=&#34;hljs-number&#34;&gt;2&lt;/span&gt; * cmx &amp;lt; cp) &amp;#123;
+            ans = &lt;span class=&#34;hljs-built_in&#34;&gt;max&lt;/span&gt;(ans, cp);
+            &lt;span class=&#34;hljs-keyword&#34;&gt;break&lt;/span&gt;;
+        &amp;#125;
+    &amp;#125;
+
+    &lt;span class=&#34;hljs-keyword&#34;&gt;if&lt;/span&gt; (singles.&lt;span class=&#34;hljs-built_in&#34;&gt;size&lt;/span&gt;() &amp;gt;= &lt;span class=&#34;hljs-number&#34;&gt;2&lt;/span&gt;) &amp;#123;
+        &lt;span class=&#34;hljs-keyword&#34;&gt;for&lt;/span&gt; (&lt;span class=&#34;hljs-type&#34;&gt;size_t&lt;/span&gt; i = &lt;span class=&#34;hljs-number&#34;&gt;0&lt;/span&gt;; i + &lt;span class=&#34;hljs-number&#34;&gt;1&lt;/span&gt; &amp;lt; singles.&lt;span class=&#34;hljs-built_in&#34;&gt;size&lt;/span&gt;(); ++i) &amp;#123;
+            &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; s1 = singles[i];
+            &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; s2 = singles[i&lt;span class=&#34;hljs-number&#34;&gt;+1&lt;/span&gt;];
+
+            &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; p = pp + s1 + s2;
+            &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; cml = &lt;span class=&#34;hljs-built_in&#34;&gt;max&lt;/span&gt;(mlen, s1);
+
+            &lt;span class=&#34;hljs-keyword&#34;&gt;if&lt;/span&gt; (&lt;span class=&#34;hljs-number&#34;&gt;2&lt;/span&gt; * cml &amp;lt; p) &amp;#123;
+                ans = &lt;span class=&#34;hljs-built_in&#34;&gt;max&lt;/span&gt;(ans, p);
+                &lt;span class=&#34;hljs-keyword&#34;&gt;break&lt;/span&gt;;
+            &amp;#125;
+        &amp;#125;
+    &amp;#125;
+
+    cout &amp;lt;&amp;lt; ans &amp;lt;&amp;lt; endl;
+&amp;#125;
+
+&lt;span class=&#34;hljs-function&#34;&gt;&lt;span class=&#34;hljs-type&#34;&gt;signed&lt;/span&gt; &lt;span class=&#34;hljs-title&#34;&gt;main&lt;/span&gt;&lt;span class=&#34;hljs-params&#34;&gt;()&lt;/span&gt; &lt;/span&gt;&amp;#123;
+    ios::&lt;span class=&#34;hljs-built_in&#34;&gt;sync_with_stdio&lt;/span&gt;(&lt;span class=&#34;hljs-literal&#34;&gt;false&lt;/span&gt;);
+    cin.&lt;span class=&#34;hljs-built_in&#34;&gt;tie&lt;/span&gt;(&lt;span class=&#34;hljs-literal&#34;&gt;nullptr&lt;/span&gt;);
+    cout.&lt;span class=&#34;hljs-built_in&#34;&gt;tie&lt;/span&gt;(&lt;span class=&#34;hljs-literal&#34;&gt;nullptr&lt;/span&gt;);
+
+    &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; T = &lt;span class=&#34;hljs-number&#34;&gt;1&lt;/span&gt;;
+    cin &amp;gt;&amp;gt; T;
+    &lt;span class=&#34;hljs-keyword&#34;&gt;while&lt;/span&gt; (T--) &amp;#123;
+        &lt;span class=&#34;hljs-built_in&#34;&gt;solve&lt;/span&gt;();
+    &amp;#125;
+    &lt;span class=&#34;hljs-keyword&#34;&gt;return&lt;/span&gt; &lt;span class=&#34;hljs-number&#34;&gt;0&lt;/span&gt;;
+&amp;#125;&lt;/code&gt;&lt;/pre&gt;
 
 &lt;h2 id=&#34;D&#34;&gt;&lt;a href=&#34;#D&#34; class=&#34;headerlink&#34; title=&#34;D&#34;&gt;&lt;/a&gt;D&lt;/h2&gt;&lt;p&gt;&lt;a href=&#34;https://codeforces.com/contest/2153/problem/D&#34;&gt;https://codeforces.com/contest/2153/problem/D&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;#DP #线性DP #分块&lt;/p&gt;
 &lt;p&gt;启发性的循环写法：用一次遍历把相邻两个数进行交换&lt;/p&gt;
-
+&lt;pre&gt;&lt;code class=&#34;hljs cpp&#34;&gt;&lt;span class=&#34;hljs-keyword&#34;&gt;for&lt;/span&gt; (&lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; i = &lt;span class=&#34;hljs-number&#34;&gt;2&lt;/span&gt;; i &amp;lt;= n; i++) &amp;#123;
+        &lt;span class=&#34;hljs-built_in&#34;&gt;swap&lt;/span&gt;(a[i], a[i&lt;span class=&#34;hljs-number&#34;&gt;-1&lt;/span&gt;]);
+    &amp;#125;
+&lt;span class=&#34;hljs-comment&#34;&gt;// 交换后就可以实现全部数进行左移一位&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;分块的思想：要使得差值最小，那么就要把数组分为 3 个数或者 2 个数一个小组，每个小组计算，再累加到答案上，那么题目就转化为了一个选或者不选的问题，于是就想到了使用 DP 计算，对于每一个下标 i，i 可能是和前面两个数一组，也可能是和前面一个数一组，线性 DP，可以通过O（n）的时间复杂度得到答案&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&#34;hljs cpp&#34;&gt;&lt;span class=&#34;hljs-meta&#34;&gt;#&lt;span class=&#34;hljs-keyword&#34;&gt;include&lt;/span&gt; &lt;span class=&#34;hljs-string&#34;&gt;&amp;lt;bits/stdc++.h&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&#34;hljs-meta&#34;&gt;#&lt;span class=&#34;hljs-keyword&#34;&gt;define&lt;/span&gt; rep(i, n) for(int i = 0; i &amp;lt; n; i++)&lt;/span&gt;
+&lt;span class=&#34;hljs-meta&#34;&gt;#&lt;span class=&#34;hljs-keyword&#34;&gt;define&lt;/span&gt; int long long&lt;/span&gt;
+&lt;span class=&#34;hljs-keyword&#34;&gt;using&lt;/span&gt; &lt;span class=&#34;hljs-keyword&#34;&gt;namespace&lt;/span&gt; std;
+&lt;span class=&#34;hljs-keyword&#34;&gt;using&lt;/span&gt; PII = pair&amp;lt;&lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt;, &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt;&amp;gt;;
+&lt;span class=&#34;hljs-keyword&#34;&gt;using&lt;/span&gt; ll = &lt;span class=&#34;hljs-type&#34;&gt;long&lt;/span&gt; &lt;span class=&#34;hljs-type&#34;&gt;long&lt;/span&gt;;
+&lt;span class=&#34;hljs-keyword&#34;&gt;constexpr&lt;/span&gt; ll inf = &lt;span class=&#34;hljs-number&#34;&gt;0x3f3f3f3f3f3f3f3f&lt;/span&gt;;
 
+&lt;span class=&#34;hljs-function&#34;&gt;ll &lt;span class=&#34;hljs-title&#34;&gt;cost&lt;/span&gt;&lt;span class=&#34;hljs-params&#34;&gt;(&lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; x, &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; y)&lt;/span&gt; &lt;/span&gt;&amp;#123; &lt;span class=&#34;hljs-keyword&#34;&gt;return&lt;/span&gt; &lt;span class=&#34;hljs-built_in&#34;&gt;abs&lt;/span&gt;(x - y); &amp;#125;
+
+&lt;span class=&#34;hljs-function&#34;&gt;ll &lt;span class=&#34;hljs-title&#34;&gt;cost&lt;/span&gt;&lt;span class=&#34;hljs-params&#34;&gt;(&lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; x, &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; y, &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; z)&lt;/span&gt; &lt;/span&gt;&amp;#123;
+    &lt;span class=&#34;hljs-keyword&#34;&gt;if&lt;/span&gt; (x &amp;gt; y) &amp;#123;
+        &lt;span class=&#34;hljs-built_in&#34;&gt;swap&lt;/span&gt;(x, y);
+    &amp;#125;
+    &lt;span class=&#34;hljs-keyword&#34;&gt;if&lt;/span&gt; (y &amp;gt; z) &amp;#123;
+        &lt;span class=&#34;hljs-built_in&#34;&gt;swap&lt;/span&gt;(y, z);
+    &amp;#125;
+    &lt;span class=&#34;hljs-keyword&#34;&gt;if&lt;/span&gt; (x &amp;gt; y) &amp;#123;
+        &lt;span class=&#34;hljs-built_in&#34;&gt;swap&lt;/span&gt;(x, y);
+    &amp;#125;
+    &lt;span class=&#34;hljs-keyword&#34;&gt;return&lt;/span&gt; z - x;
+&amp;#125;
+
+&lt;span class=&#34;hljs-function&#34;&gt;&lt;span class=&#34;hljs-type&#34;&gt;void&lt;/span&gt; &lt;span class=&#34;hljs-title&#34;&gt;solve&lt;/span&gt;&lt;span class=&#34;hljs-params&#34;&gt;()&lt;/span&gt; &lt;/span&gt;&amp;#123;
+    &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; n; cin &amp;gt;&amp;gt; n;
+    &lt;span class=&#34;hljs-function&#34;&gt;vector&amp;lt;&lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt;&amp;gt; &lt;span class=&#34;hljs-title&#34;&gt;a&lt;/span&gt;&lt;span class=&#34;hljs-params&#34;&gt;(n&lt;span class=&#34;hljs-number&#34;&gt;+1&lt;/span&gt;)&lt;/span&gt;&lt;/span&gt;;
+    &lt;span class=&#34;hljs-keyword&#34;&gt;for&lt;/span&gt; (&lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; i = &lt;span class=&#34;hljs-number&#34;&gt;1&lt;/span&gt;; i &amp;lt;= n; i++) &amp;#123;
+        cin &amp;gt;&amp;gt; a[i];
+    &amp;#125;
+    &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; ans = inf;
+    &lt;span class=&#34;hljs-keyword&#34;&gt;for&lt;/span&gt; (&lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; cyc = &lt;span class=&#34;hljs-number&#34;&gt;0&lt;/span&gt;; cyc &amp;lt; &lt;span class=&#34;hljs-number&#34;&gt;4&lt;/span&gt;; cyc++) &amp;#123;
+        &lt;span class=&#34;hljs-function&#34;&gt;vector&amp;lt;&lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt;&amp;gt; &lt;span class=&#34;hljs-title&#34;&gt;dp&lt;/span&gt;&lt;span class=&#34;hljs-params&#34;&gt;(n&lt;span class=&#34;hljs-number&#34;&gt;+1&lt;/span&gt;, inf)&lt;/span&gt;&lt;/span&gt;;
+        dp[&lt;span class=&#34;hljs-number&#34;&gt;0&lt;/span&gt;] = &lt;span class=&#34;hljs-number&#34;&gt;0&lt;/span&gt;;
+        &lt;span class=&#34;hljs-keyword&#34;&gt;for&lt;/span&gt; (&lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; i = &lt;span class=&#34;hljs-number&#34;&gt;2&lt;/span&gt;; i &amp;lt;= n; i++) &amp;#123;
+            dp[i] = dp[i&lt;span class=&#34;hljs-number&#34;&gt;-2&lt;/span&gt;] + &lt;span class=&#34;hljs-built_in&#34;&gt;cost&lt;/span&gt;(a[i&lt;span class=&#34;hljs-number&#34;&gt;-1&lt;/span&gt;], a[i]);
+            &lt;span class=&#34;hljs-keyword&#34;&gt;if&lt;/span&gt; (i &amp;gt;= &lt;span class=&#34;hljs-number&#34;&gt;3&lt;/span&gt;) &amp;#123;
+                dp[i] = &lt;span class=&#34;hljs-built_in&#34;&gt;min&lt;/span&gt;(dp[i], dp[i&lt;span class=&#34;hljs-number&#34;&gt;-3&lt;/span&gt;] + &lt;span class=&#34;hljs-built_in&#34;&gt;cost&lt;/span&gt;(a[i&lt;span class=&#34;hljs-number&#34;&gt;-2&lt;/span&gt;], a[i&lt;span class=&#34;hljs-number&#34;&gt;-1&lt;/span&gt;], a[i]));
+            &amp;#125;
+        &amp;#125;
+        ans = &lt;span class=&#34;hljs-built_in&#34;&gt;min&lt;/span&gt;(ans, dp[n]);
+
+        &lt;span class=&#34;hljs-keyword&#34;&gt;for&lt;/span&gt; (&lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; i = &lt;span class=&#34;hljs-number&#34;&gt;2&lt;/span&gt;; i &amp;lt;= n; i++) &amp;#123;
+            &lt;span class=&#34;hljs-built_in&#34;&gt;swap&lt;/span&gt;(a[i], a[i&lt;span class=&#34;hljs-number&#34;&gt;-1&lt;/span&gt;]);
+        &amp;#125;
+    &amp;#125;
+
+    cout &amp;lt;&amp;lt; ans &amp;lt;&amp;lt; endl;
+&amp;#125;
+
+&lt;span class=&#34;hljs-function&#34;&gt;&lt;span class=&#34;hljs-type&#34;&gt;signed&lt;/span&gt; &lt;span class=&#34;hljs-title&#34;&gt;main&lt;/span&gt;&lt;span class=&#34;hljs-params&#34;&gt;()&lt;/span&gt; &lt;/span&gt;&amp;#123;
+    ios::&lt;span class=&#34;hljs-built_in&#34;&gt;sync_with_stdio&lt;/span&gt;(&lt;span class=&#34;hljs-literal&#34;&gt;false&lt;/span&gt;);
+    cin.&lt;span class=&#34;hljs-built_in&#34;&gt;tie&lt;/span&gt;(&lt;span class=&#34;hljs-literal&#34;&gt;nullptr&lt;/span&gt;);
+    cout.&lt;span class=&#34;hljs-built_in&#34;&gt;tie&lt;/span&gt;(&lt;span class=&#34;hljs-literal&#34;&gt;nullptr&lt;/span&gt;);
+
+    &lt;span class=&#34;hljs-type&#34;&gt;int&lt;/span&gt; T = &lt;span class=&#34;hljs-number&#34;&gt;1&lt;/span&gt;;
+    cin &amp;gt;&amp;gt; T;
+    &lt;span class=&#34;hljs-keyword&#34;&gt;while&lt;/span&gt; (T--) &amp;#123;
+        &lt;span class=&#34;hljs-built_in&#34;&gt;solve&lt;/span&gt;();
+    &amp;#125;
+    &lt;span class=&#34;hljs-keyword&#34;&gt;return&lt;/span&gt; &lt;span class=&#34;hljs-number&#34;&gt;0&lt;/span&gt;;
+&amp;#125;&lt;/code&gt;&lt;/pre&gt;
 </content>
         <updated>2025-10-12T12:19:20.000Z</updated>
     </entry>

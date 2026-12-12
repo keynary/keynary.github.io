@@ -32,15 +32,15 @@
   <meta name="author" content="keynary">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f5f2" id="meta-theme-color">
-  <link rel="canonical" href="https://stoic-yang.github.io/2025/03/10/obsidian+hexo%E7%AC%94%E8%AE%B0%E6%B5%81/">
+  <link rel="canonical" href="https://keynary.github.io/2025/03/10/obsidian+hexo%E7%AC%94%E8%AE%B0%E6%B5%81/">
   <meta property="og:site_name" content="keynary">
   <meta property="og:title" content="obsidian+hexo笔记流">
   <meta property="og:description" content="最终效果用 obsidian 写笔记并在 obsidian 内进行 hexo 文件的上传，上传后的网页可以渲染复制粘贴到 obsidian 的图片（比如刷网课时上的截图等等），不需要自己调整图片的格式。 附：笔者主题：shoka，GitHubpages 部署，理论上，这套方法兼容所有 hexo 主题且可以迁移应用...">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://stoic-yang.github.io/2025/03/10/obsidian+hexo%E7%AC%94%E8%AE%B0%E6%B5%81/">
+  <meta property="og:url" content="https://keynary.github.io/2025/03/10/obsidian+hexo%E7%AC%94%E8%AE%B0%E6%B5%81/">
   <meta property="og:locale" content="zh_CN">
   
-    <meta property="og:image" content="https://stoic-yang.github.io/2025/03/10/obsidian+hexo%E7%AC%94%E8%AE%B0%E6%B5%81/obsidian+hexo%E7%AC%94%E8%AE%B0%E6%B5%81-20250227201347079.png">
+    <meta property="og:image" content="https://keynary.github.io/2025/03/10/obsidian+hexo%E7%AC%94%E8%AE%B0%E6%B5%81/obsidian+hexo%E7%AC%94%E8%AE%B0%E6%B5%81-20250227201347079.png">
     <meta name="twitter:card" content="summary_large_image">
   
   
@@ -54,11 +54,9 @@
     <link rel="alternate" type="application/atom+xml" title="keynary" href="/atom.xml">
   
   
-    <link rel="stylesheet" href="/vendor/katex/katex.min.css?v=20260716-archive-fix">
+    <link rel="stylesheet" href="/vendor/katex/katex.min.css?v=20261212-pages">
   
-  
-<link rel="stylesheet" href="/css/style.css?v=20260716-archive-fix">
-
+  <link rel="stylesheet" href="/css/style.css?v=20261212-pages">
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body class="site-shell">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -102,9 +100,9 @@
     <div class="post-meta">
       <time datetime="2025-03-09T16:00:00.000Z">2025-03-10</time>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>约 3.0k 字</span>
+      <span>约 3.1k 字</span>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>7 分钟</span>
+      <span>8 分钟</span>
       
         <span class="meta-sep" aria-hidden="true">·</span>
         
@@ -135,7 +133,8 @@
 <p>所以为什么会渲染不出来呢？第一 hexo 不支持渲染 <code>![[ ... ]]</code> 的图片格式，另外你的图片在你的 obsidian 仓库本地，你没搬上 hexo 文件夹上。</p>
 <p>于是我开始了我的思考</p>
 <h3 id="我的探索（只想看解决方案跳过这部分）"><a href="#我的探索（只想看解决方案跳过这部分）" class="headerlink" title="我的探索（只想看解决方案跳过这部分）"></a>我的探索（只想看解决方案跳过这部分）</h3><h4 id="回合一（直接调整）"><a href="#回合一（直接调整）" class="headerlink" title="回合一（直接调整）"></a>回合一（直接调整）</h4><p>我想到的第一个方案是把图片挪到对应的 hexo 里面的 md 文件的同一个文件夹下面，在 md 文件（以下统一为 hexo 源文件下的 md 文件）上手动调整图片的格式，给图片写一个相对位置。我有一篇笔记就是这样渲染上去的</p>
-<p><a href="https://stoic-yang.github.io/2024/12/12/%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE/">二分查找</a></p>
+<a href="/2024/12/12/%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE/" title="二分查找">二分查找</a>
+
 <p>但是你应该很容易察觉这种方法对于一个追求效率和自动化的人是无法接受的，图片一旦开始多起来，人绝对会疯掉的，而且对于一个计算机学生来说，这个方法是不是太蠢了😅。</p>
 <h4 id="回合二（“曲线救国”）"><a href="#回合二（“曲线救国”）" class="headerlink" title="回合二（“曲线救国”）"></a>回合二（“曲线救国”）</h4><p>要是这么麻烦，我为什么不直接用现成的带有 markdown 编辑支持功能的平台，于是我直接弃用了 hexo，直接换用了知乎来写笔记，但是问题依旧存在，我在 obsidian 的笔记上的图片还是很难迁移到知乎上，只是知乎的话，我可以直接导入 markdown 文件，但是知乎对 md 文件的支持，懂的都懂，经常导入进去后直接就乱位了，而且渲染出来也不好看，有一些格式还渲染不出来，只能算是勉强能用，知乎的好处也很明显，比起 hexo 有流量，手机也可以发布文章，等等。但是关键问题还是没有解决，图片怎么办？</p>
 <p>这对于其他的平台也是合理的，比如 halo，mkdocs，其实我觉得 mkdocs 还挺不错的，但是实在没有找到喜欢的主题，由奢入简难啊。</p>
@@ -153,12 +152,16 @@
 <p>安装 shellcommands，新建一个指令（命名为发布博客），再配置一下快捷键</p>
 <p><img src="/2025/03/10/obsidian+hexo%E7%AC%94%E8%AE%B0%E6%B5%81/obsidian+hexo%E7%AC%94%E8%AE%B0%E6%B5%81-20250310103424487.png" loading="lazy"></p>
 <p>这里你的命令可能会是</p>
+<pre><code class="hljs shell">hexo c
+hexo g
+hexo d</code></pre>
 
-
-<p>在 /scaffolds 文件夹下面创建一个模板，这里需要先安装 Templater 插件</p>
+<p>在 &#x2F;scaffolds 文件夹下面创建一个模板，这里需要先安装 Templater 插件</p>
 <p><img src="/2025/03/10/obsidian+hexo%E7%AC%94%E8%AE%B0%E6%B5%81/obsidian+hexo%E7%AC%94%E8%AE%B0%E6%B5%81-20250310103733400.png" loading="lazy"></p>
 <p>这个模板的意思是自动给 md 文件添加元属性，你就不用在命令行 hexo new (hugo new) 了，或者说你复制粘贴到一个新的 md 文件就不用手动添加</p>
-
+<pre><code class="hljs plaintext">---
+其他
+---</code></pre>
 <p>这个插入同样是可以通过快捷键形成的</p>
 <p>现在你写一篇 hexo 笔记就被简化为了</p>
 <p><code>obsidian内创建笔记+写标题</code> + <code>alt+I插入模板</code> + <code>写笔记</code> + <code>alt+P发布笔记</code></p>
@@ -166,9 +169,9 @@
 <h4 id="实现简单复制粘贴的图片也可以正确被渲染"><a href="#实现简单复制粘贴的图片也可以正确被渲染" class="headerlink" title="实现简单复制粘贴的图片也可以正确被渲染"></a>实现简单复制粘贴的图片也可以正确被渲染</h4><p>对的，这个问题明显还没有被解决，前面只是做到了把操作简化而已。</p>
 <p>这里我们要搞明白为什么我们复制粘贴到 obsidian 的文件是没法正确渲染到 hexo 的</p>
 <p>如果你直接上传你复制粘贴的笔记，你应该会看到你的图片变成了下面的文字</p>
-
+<pre><code class="hljs md">![[12313.png]]</code></pre>
 <p>因为 obsidian 默认的设置不是原生的 md 格式的图片，要恢复原始 md 的格式</p>
-
+<pre><code class="hljs md">例如![](<span class="hljs-link">obsidian+hexo笔记流-20250310103733400.png</span>)</code></pre>
 <p>你需要调整一下你的设置<br><img src="/2025/03/10/obsidian+hexo%E7%AC%94%E8%AE%B0%E6%B5%81/obsidian+hexo%E7%AC%94%E8%AE%B0%E6%B5%81-20250310105312955.png" loading="lazy"><br>把使用 wiki 链接这个关掉，渲染出来的就是原生的 markdown 格式了</p>
 <p>这个还不够，因为你会发现，你还是渲染不出来图片，因为你的图片都没有被上传到 GitHub 仓库。</p>
 <p>我对这个 hexo 上传的原理不太明白，但是如果你把图片放在了跟笔记同名的文件夹下，这个图片就可以顺利地上传到 GitHub 仓库，通过相对路径被识别到。</p>
@@ -183,13 +186,13 @@
 <li>obsidian（vim 模式）</li>
 </ul>
 <p>hexo 是支持 latex 渲染的，你可以通过安装插件和添加元属性来渲染（注意我的主题 shoka 是支持的，其他主题我不太清楚）</p>
+<pre><code class="hljs plaintext">math: true</code></pre>
 
-
-<p>这一点你可以直接看主题作者的教程 <a target="_blank" rel="noopener" href="https://shoka.lostyu.me/computer-science/note/theme-shoka-doc/special/">Step.4 主题特殊功能 - Theme Shoka Documentation - 二进制杂谈 - 计算机科学 | Yume Shoka = 有夢書架 = 吾乃天，壶中之天</a></p>
-<p>说实话，这个主题的配置需要很强的动手能力，文档有一些细节是缺失的，不推荐第一次接触 hexo/hugo 的朋友去配置这个主题。</p>
+<p>这一点你可以直接看主题作者的教程 <a target="_blank" rel="noopener" href="https://shoka.lostyu.me/computer-science/note/theme-shoka-doc/special/">Step.4 主题特殊功能 - Theme Shoka Documentation - 二进制杂谈 - 计算机科学 | Yume Shoka &#x3D; 有夢書架 &#x3D; 吾乃天，壶中之天</a></p>
+<p>说实话，这个主题的配置需要很强的动手能力，文档有一些细节是缺失的，不推荐第一次接触 hexo&#x2F;hugo 的朋友去配置这个主题。</p>
 <h4 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h4><p><a target="_blank" rel="noopener" href="https://sagi-rastar.github.io/2023/11/10/%E5%85%B3%E4%BA%8E%E6%88%91%E4%BD%BF%E7%94%A8obsidian%E5%8A%A0hexo%E9%83%A8%E7%BD%B2%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E7%9A%84%E8%BF%87%E7%A8%8B/">关于我使用obsidian加hexo部署个人博客的过程 - SagiRastar’s Blog</a></p>
 <p><a target="_blank" rel="noopener" href="https://segmentfault.com/a/1190000042111566">Hexo + Obsidian + Git 完美的博客部署与编辑方案 - 个人文章 - SegmentFault 思否</a></p>
-<p><a target="_blank" rel="noopener" href="https://shoka.lostyu.me/computer-science/note/theme-shoka-doc/special/">Step.4 主题特殊功能 - Theme Shoka Documentation - 二进制杂谈 - 计算机科学 | Yume Shoka = 有夢書架 = 吾乃天，壶中之天</a></p>
+<p><a target="_blank" rel="noopener" href="https://shoka.lostyu.me/computer-science/note/theme-shoka-doc/special/">Step.4 主题特殊功能 - Theme Shoka Documentation - 二进制杂谈 - 计算机科学 | Yume Shoka &#x3D; 有夢書架 &#x3D; 吾乃天，壶中之天</a></p>
 <h4 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h4><p>教程写得很简陋，更多在于记录自己捣鼓 hexo 和 obsidian 的过程，因为这个教程是断断续续写的，如果教程有错误的地方，请联系我。</p>
 <p>其实可以不那么折腾的，有更简单便捷的办法去解决图片的问题，但是折腾本身还是很有乐趣的，我也知道还有其他解决方案，也许用 VScode 更好等等。</p>
 <p>但是，我觉得这些教程的意义就是在于提供一个新的方向，告诉你这个方向是可以走通的，而不是说在不同方案下去争吵什么方法、什么工作流更好。所以最后，希望我的这套自动化的方法可以帮到你，希望你可以找到你自己喜欢的做笔记的软件或者方式🥰。</p>
@@ -249,7 +252,7 @@
           <a href="/atom.xml">RSS</a>
         
         
-          <a href="https://github.com/stoic-yang" rel="me noopener" target="_blank">GitHub</a>
+          <a href="https://github.com/keynary" rel="me noopener" target="_blank">GitHub</a>
         
       </nav>
     </div>
@@ -261,13 +264,11 @@
     </svg>
   </button>
 
+  <script src="/js/ambient.js?v=20261212-pages"></script>
+  <script defer src="/js/main.js?v=20261212-pages"></script>
   
-<script src="/js/ambient.js?v=20260716-archive-fix"></script>
-
-  <script defer src="/js/main.js?v=20260716-archive-fix"></script>
-  
-    <script defer src="/vendor/katex/katex.min.js?v=20260716-archive-fix"></script>
-    <script defer src="/js/math.js?v=20260716-archive-fix"></script>
+    <script defer src="/vendor/katex/katex.min.js?v=20261212-pages"></script>
+    <script defer src="/js/math.js?v=20261212-pages"></script>
   
 </body>
 </html>

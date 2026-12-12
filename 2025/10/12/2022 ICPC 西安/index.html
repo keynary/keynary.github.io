@@ -28,19 +28,19 @@
     })();
   </script>
   <title>2022 ICPC 西安 · keynary</title>
-  <meta name="description" content="Jhttps://codeforces.com/gym/104077/problem/J 签到题，仔细观察发现最多选两个数，那选最大的两个非负数就行了 F. Hotel贪心 签到题，对于每一个队伍进行贪心的选择就可以了，这里我思考不周，漏写了一种情况导致 WA 了一发，qwq，而且我写还比较一坨 C . Clon...">
+  <meta name="description" content="Jhttps://codeforces.com/gym/104077/problem/J 签到题，仔细观察发现最多选两个数，那选最大的两个非负数就行了 F. Hotel贪心 签到题，对于每一个队伍进行贪心的选择就可以了，这里我思考不周，漏写了一种情况导致 WA 了一发，qwq，而且我写还比较一坨 #include...">
   <meta name="author" content="keynary">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f5f2" id="meta-theme-color">
-  <link rel="canonical" href="https://stoic-yang.github.io/2025/10/12/2022%20ICPC%20%E8%A5%BF%E5%AE%89/">
+  <link rel="canonical" href="https://keynary.github.io/2025/10/12/2022%20ICPC%20%E8%A5%BF%E5%AE%89/">
   <meta property="og:site_name" content="keynary">
   <meta property="og:title" content="2022 ICPC 西安">
-  <meta property="og:description" content="Jhttps://codeforces.com/gym/104077/problem/J 签到题，仔细观察发现最多选两个数，那选最大的两个非负数就行了 F. Hotel贪心 签到题，对于每一个队伍进行贪心的选择就可以了，这里我思考不周，漏写了一种情况导致 WA 了一发，qwq，而且我写还比较一坨 C . Clon...">
+  <meta property="og:description" content="Jhttps://codeforces.com/gym/104077/problem/J 签到题，仔细观察发现最多选两个数，那选最大的两个非负数就行了 F. Hotel贪心 签到题，对于每一个队伍进行贪心的选择就可以了，这里我思考不周，漏写了一种情况导致 WA 了一发，qwq，而且我写还比较一坨 #include...">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://stoic-yang.github.io/2025/10/12/2022%20ICPC%20%E8%A5%BF%E5%AE%89/">
+  <meta property="og:url" content="https://keynary.github.io/2025/10/12/2022%20ICPC%20%E8%A5%BF%E5%AE%89/">
   <meta property="og:locale" content="zh_CN">
   
-    <meta property="og:image" content="https://stoic-yang.github.io/2025/10/12/2022%20ICPC%20%E8%A5%BF%E5%AE%89/1960800874415781262-01.jpg">
+    <meta property="og:image" content="https://keynary.github.io/2025/10/12/2022%20ICPC%20%E8%A5%BF%E5%AE%89/1960800874415781262-01.jpg">
     <meta name="twitter:card" content="summary_large_image">
   
   
@@ -54,9 +54,7 @@
     <link rel="alternate" type="application/atom+xml" title="keynary" href="/atom.xml">
   
   
-  
-<link rel="stylesheet" href="/css/style.css?v=20260716-archive-fix">
-
+  <link rel="stylesheet" href="/css/style.css?v=20261212-pages">
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body class="site-shell">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -100,9 +98,9 @@
     <div class="post-meta">
       <time datetime="2025-10-12T12:17:56.000Z">2025-10-12</time>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>约 612 字</span>
+      <span>约 3.3k 字</span>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>2 分钟</span>
+      <span>8 分钟</span>
       
     </div>
     <h1>2022 ICPC 西安</h1>
@@ -122,7 +120,44 @@
 <p>签到题，仔细观察发现最多选两个数，那选最大的两个非负数就行了</p>
 <h2 id="F-Hotel"><a href="#F-Hotel" class="headerlink" title="F. Hotel"></a>F. Hotel</h2><p><em>贪心</em></p>
 <p>签到题，对于每一个队伍进行贪心的选择就可以了，这里我思考不周，漏写了一种情况导致 WA 了一发，qwq，而且我写还比较一坨</p>
+<pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> rep(i, n) for(int i = 0; i &lt; n; i++)</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> int long long</span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-keyword">using</span> PII = pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;;
 
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">()</span> </span>&#123;
+    <span class="hljs-type">int</span> n; cin &gt;&gt; n;
+    <span class="hljs-type">int</span> c1, c2;
+    cin &gt;&gt; c1 &gt;&gt; c2;
+    <span class="hljs-function">vector&lt;string&gt; <span class="hljs-title">sex</span><span class="hljs-params">(n)</span></span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span> &amp;it: sex) cin &gt;&gt; it;
+    <span class="hljs-type">int</span> total = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) &#123;
+        <span class="hljs-type">int</span> cost = <span class="hljs-built_in">min</span>(<span class="hljs-number">3</span> * c1, <span class="hljs-number">3</span> * c2);
+        <span class="hljs-type">int</span> cost2 = c1 + c2;
+        <span class="hljs-keyword">if</span> (sex[i][<span class="hljs-number">0</span>] == sex[i][<span class="hljs-number">1</span>] || sex[i][<span class="hljs-number">0</span>] == sex[i][<span class="hljs-number">2</span>] || sex[i][<span class="hljs-number">1</span>] == sex[i][<span class="hljs-number">2</span>]) &#123;
+            cost = <span class="hljs-built_in">min</span>(cost, cost2);
+            cost = <span class="hljs-built_in">min</span>(cost, c2 + c2);
+        &#125;
+        total += cost;
+    &#125;
+
+    cout &lt;&lt; total &lt;&lt; endl;
+&#125;
+
+<span class="hljs-function"><span class="hljs-type">signed</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>&#123;
+    ios::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-literal">false</span>);
+    cin.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">nullptr</span>);
+    cout.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">nullptr</span>);
+
+    <span class="hljs-type">int</span> T = <span class="hljs-number">1</span>;
+    <span class="hljs-comment">// cin &gt;&gt; T;</span>
+    <span class="hljs-keyword">while</span> (T--) &#123;
+        <span class="hljs-built_in">solve</span>();
+    &#125;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+&#125;</code></pre>
 
 <h3 id="C-Clone-Ranran"><a href="#C-Clone-Ranran" class="headerlink" title="C . Clone Ranran"></a>C . Clone Ranran</h3><p>#模拟 #倍增 #贪心</p>
 <p>不难看出，在复制前进行生产一定是亏的，所以最后的时间一定都是在进行操作二，所以先复制，再生产</p>
@@ -130,15 +165,140 @@
 <p>在除以一个数的时候，应该考虑这个数是否可能为 0，lz 因为没有检查这个 RE 了一发，lz 写到这里的时候大脑有点宕机，竟然没有在 10 分钟想到解法，太惭愧了，严肃加训</p>
 <h2 id="Problem-E-Find-Maximum"><a href="#Problem-E-Find-Maximum" class="headerlink" title="Problem E. Find Maximum"></a>Problem E. Find Maximum</h2><p>#dfs #暴力</p>
 <p>找规律，队友干出来的，被狠狠带飞</p>
+<pre><code class="hljs perl"><span class="hljs-comment">#include&lt;bits/stdc++.h&gt;</span>
+using namespace std;
+<span class="hljs-comment">#define ll long long</span>
+ll f(ll <span class="hljs-keyword">x</span>)&#123;
+        <span class="hljs-keyword">if</span>(<span class="hljs-keyword">x</span>&lt;<span class="hljs-number">0</span>)<span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>;<span class="hljs-regexp">//</span>防止出问题
+        <span class="hljs-keyword">if</span>(<span class="hljs-keyword">x</span>==<span class="hljs-number">0</span>)<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+        <span class="hljs-keyword">if</span>(<span class="hljs-keyword">x</span><span class="hljs-variable">%3</span>==<span class="hljs-number">0</span>)<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>+f(<span class="hljs-keyword">x</span>/<span class="hljs-number">3</span>);
+        <span class="hljs-keyword">return</span> f(<span class="hljs-keyword">x</span>-<span class="hljs-number">1</span>)+<span class="hljs-number">1</span>;
+&#125;
+ll solve(ll l,ll r)&#123;
+        ll ans=-<span class="hljs-number">1</span>;
+        <span class="hljs-keyword">if</span>(!l)l++,ans=<span class="hljs-number">1</span>;<span class="hljs-regexp">//</span>!!!
 
+
+        ll lp=l;ll rp=r;
+        <span class="hljs-keyword">while</span>(lp<span class="hljs-variable">%3</span>)&#123;
+                ans=max(ans,f(lp));lp++;
+        &#125;
+        <span class="hljs-keyword">while</span>(rp<span class="hljs-variable">%3</span>!=<span class="hljs-number">2</span> &amp;&amp; rp&gt;=<span class="hljs-number">0</span>)&#123;
+                ans=max(ans,f(rp));rp--;
+        &#125;
+        //<span class="hljs-regexp">//</span><span class="hljs-regexp">//</span><span class="hljs-regexp">//</span><span class="hljs-regexp">//</span><span class="hljs-regexp">//</span><span class="hljs-regexp">//</span><span class="hljs-regexp">//</span><span class="hljs-regexp">//</span><span class="hljs-regexp">//</span><span class="hljs-regexp">//</span><span class="hljs-regexp">//</span><span class="hljs-regexp">//</span><span class="hljs-regexp">/</span>
+<span class="hljs-regexp">        if(rp&lt;=lp)&#123;</span>
+<span class="hljs-regexp">                ans=-1;</span>
+<span class="hljs-regexp">                for(auto p=l;p&lt;=r;p++)ans=max(ans,f(p));</span>
+<span class="hljs-regexp">                return ans;</span>
+<span class="hljs-regexp">        &#125;</span>
+<span class="hljs-regexp">        else&#123;</span>
+<span class="hljs-regexp">                return max(ans,3+solve(lp/</span><span class="hljs-number">3</span>,(rp-<span class="hljs-number">2</span>)/<span class="hljs-number">3</span>));
+        &#125;
+&#125;
+<span class="hljs-keyword">int</span> main()&#123;
+        <span class="hljs-keyword">int</span> t;cin&gt;&gt;t;
+        ll l,r;
+        <span class="hljs-keyword">for</span>(<span class="hljs-keyword">int</span> i=<span class="hljs-number">0</span>;i&lt;t;i++)cin&gt;&gt;l&gt;&gt;r,cout&lt;&lt;solve(l,r)&lt;&lt;endl;
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+&#125;</code></pre>
 
 <h2 id="G-Perfect-Word"><a href="#G-Perfect-Word" class="headerlink" title="G. Perfect Word"></a>G. Perfect Word</h2><p>#字符串 #思维 #观察</p>
 <p>对于一个合法字符串来说，一个字符也是子串，所以一个合法的字符串肯定是一堆在给定字符串中的字符拼接而成的，假设一个长度大于 1 的字串合法，那么两个长度大于 1 的字串拼接而成的字串肯定合法，由此可以推断出，一个字串合法，肯定是由两个小于当前字串的子串拼接而成，也就是说，一个字串合法，那么它第一个字符肯定出现在集合中，最后一个字符也出现在集合中，这样拼接出来的字串合法</p>
+<pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> int long long</span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-keyword">using</span> PII = pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;;
 
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">()</span> </span>&#123;
+    <span class="hljs-type">int</span> n; cin &gt;&gt; n;
+    <span class="hljs-function">vector&lt;string&gt; <span class="hljs-title">s</span><span class="hljs-params">(n)</span></span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">auto</span>&amp; it : s) cin &gt;&gt; it;
+    <span class="hljs-built_in">sort</span>(s.<span class="hljs-built_in">begin</span>(), s.<span class="hljs-built_in">end</span>(), [](<span class="hljs-type">const</span> string a, <span class="hljs-type">const</span> string b) &#123;
+        <span class="hljs-keyword">return</span> a.<span class="hljs-built_in">size</span>() &lt; b.<span class="hljs-built_in">size</span>();
+    &#125;);
+
+    set&lt;string&gt; st;
+    <span class="hljs-type">int</span> res = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) &#123;
+        <span class="hljs-keyword">if</span> (s[i].<span class="hljs-built_in">size</span>() == <span class="hljs-number">1</span> || (st.<span class="hljs-built_in">count</span>(s[i].<span class="hljs-built_in">substr</span>(<span class="hljs-number">0</span>, s[i].<span class="hljs-built_in">size</span>() - <span class="hljs-number">1</span>)) &amp;&amp; st.<span class="hljs-built_in">count</span>(s[i].<span class="hljs-built_in">substr</span>(<span class="hljs-number">1</span>)))) &#123;
+            st.<span class="hljs-built_in">insert</span>(s[i]);
+            res = <span class="hljs-built_in">max</span>(res, (<span class="hljs-type">int</span>)s[i].<span class="hljs-built_in">size</span>());
+        &#125;
+    &#125;
+
+    cout &lt;&lt; res &lt;&lt; endl;
+&#125;
+
+<span class="hljs-function"><span class="hljs-type">signed</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>&#123;
+    ios::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-literal">false</span>);
+    cin.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">nullptr</span>);
+    cout.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">nullptr</span>);
+
+    <span class="hljs-type">int</span> T = <span class="hljs-number">1</span>;
+    <span class="hljs-comment">// cin &gt;&gt; T;</span>
+    <span class="hljs-keyword">while</span> (T--) &#123;
+        <span class="hljs-built_in">solve</span>();
+    &#125;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+&#125;</code></pre>
 
 <h2 id="L-Tree"><a href="#L-Tree" class="headerlink" title="L. Tree"></a>L. Tree</h2><p>#树 #入度 #反链 #构造</p>
 <p><img src="/2025/10/12/2022%20ICPC%20%E8%A5%BF%E5%AE%89/1960800874415781262-01.jpg" loading="lazy"></p>
+<pre><code class="hljs cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> int long long</span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+<span class="hljs-keyword">using</span> PII = pair&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt;;
 
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> N = <span class="hljs-number">1e6</span> + <span class="hljs-number">10</span>;
+<span class="hljs-type">int</span> in[N];
+<span class="hljs-type">int</span> n;
+<span class="hljs-type">int</span> fa[N];
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">solve</span><span class="hljs-params">()</span> </span>&#123;
+    <span class="hljs-type">int</span> n; cin &gt;&gt; n;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++) &#123;
+        <span class="hljs-type">int</span> x; cin &gt;&gt; x;
+        fa[i] = x;
+        in[i]++, in[x]++;
+    &#125;
+
+    queue&lt;<span class="hljs-type">int</span>&gt; q;
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++) &#123;
+        <span class="hljs-keyword">if</span> (in[i] == <span class="hljs-number">1</span>) q.<span class="hljs-built_in">push</span>(i);
+        in[i]--;
+    &#125;
+
+    <span class="hljs-type">int</span> k = <span class="hljs-number">0</span>;
+    <span class="hljs-type">int</span> ans = n;
+
+    <span class="hljs-keyword">while</span> (q.<span class="hljs-built_in">size</span>()) &#123;
+        <span class="hljs-type">int</span> sz = q.<span class="hljs-built_in">size</span>();
+        ans = <span class="hljs-built_in">min</span>(ans, sz + k);
+        k++;
+        <span class="hljs-keyword">while</span> (sz--) &#123;
+            <span class="hljs-type">int</span> u = q.<span class="hljs-built_in">front</span>(); q.<span class="hljs-built_in">pop</span>();
+            <span class="hljs-keyword">if</span> (!fa[u]) <span class="hljs-keyword">continue</span>;
+            in[fa[u]]--;
+            <span class="hljs-keyword">if</span> (!in[fa[u]]) q.<span class="hljs-built_in">push</span>(fa[u]);
+        &#125;
+    &#125;
+
+    cout &lt;&lt; ans &lt;&lt; endl;
+&#125;
+
+<span class="hljs-function"><span class="hljs-type">signed</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>&#123;
+    ios::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-literal">false</span>);
+    cin.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">nullptr</span>);
+    cout.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">nullptr</span>);
+
+    <span class="hljs-type">int</span> T = <span class="hljs-number">1</span>;
+    cin &gt;&gt; T;
+    <span class="hljs-keyword">while</span> (T--) &#123;
+        <span class="hljs-built_in">solve</span>();
+    &#125;
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+&#125;</code></pre>
 
 <p>参考：<a target="_blank" rel="noopener" href="https://blog.csdn.net/Euphria/article/details/132245077">https://blog.csdn.net/Euphria/article/details/132245077</a></p>
 
@@ -172,7 +332,7 @@
           <a href="/atom.xml">RSS</a>
         
         
-          <a href="https://github.com/stoic-yang" rel="me noopener" target="_blank">GitHub</a>
+          <a href="https://github.com/keynary" rel="me noopener" target="_blank">GitHub</a>
         
       </nav>
     </div>
@@ -184,10 +344,8 @@
     </svg>
   </button>
 
-  
-<script src="/js/ambient.js?v=20260716-archive-fix"></script>
-
-  <script defer src="/js/main.js?v=20260716-archive-fix"></script>
+  <script src="/js/ambient.js?v=20261212-pages"></script>
+  <script defer src="/js/main.js?v=20261212-pages"></script>
   
 </body>
 </html>

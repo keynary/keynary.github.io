@@ -32,15 +32,15 @@
   <meta name="author" content="keynary">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f5f2" id="meta-theme-color">
-  <link rel="canonical" href="https://stoic-yang.github.io/2025/03/23/%E8%8B%8D%E7%A9%B9%E5%A4%96%E5%8D%96/">
+  <link rel="canonical" href="https://keynary.github.io/2025/03/23/%E8%8B%8D%E7%A9%B9%E5%A4%96%E5%8D%96/">
   <meta property="og:site_name" content="keynary">
   <meta property="og:title" content="苍穹外卖">
   <meta property="og:description" content="该贴将记录笔者在学习该项目时遇到的问题及解决方法、笔记、想法和工作日志 Day 1初始环境的问题以及解决方案第一次运行这个项目的人，基本上会遇到初始环境启动问题。 前端，注意你的 80 端口是否被占用以及 nginx 文件是否放在了全英文文件夹下面如果你的 80 端口被占用，可以去修改 nginx. conf 下...">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://stoic-yang.github.io/2025/03/23/%E8%8B%8D%E7%A9%B9%E5%A4%96%E5%8D%96/">
+  <meta property="og:url" content="https://keynary.github.io/2025/03/23/%E8%8B%8D%E7%A9%B9%E5%A4%96%E5%8D%96/">
   <meta property="og:locale" content="zh_CN">
   
-    <meta property="og:image" content="https://stoic-yang.github.io/2025/03/23/%E8%8B%8D%E7%A9%B9%E5%A4%96%E5%8D%96/%E8%8B%8D%E7%A9%B9%E5%A4%96%E5%8D%96-20250313102731024.png">
+    <meta property="og:image" content="https://keynary.github.io/2025/03/23/%E8%8B%8D%E7%A9%B9%E5%A4%96%E5%8D%96/%E8%8B%8D%E7%A9%B9%E5%A4%96%E5%8D%96-20250313102731024.png">
     <meta name="twitter:card" content="summary_large_image">
   
   
@@ -54,9 +54,7 @@
     <link rel="alternate" type="application/atom+xml" title="keynary" href="/atom.xml">
   
   
-  
-<link rel="stylesheet" href="/css/style.css?v=20260716-archive-fix">
-
+  <link rel="stylesheet" href="/css/style.css?v=20261212-pages">
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body class="site-shell">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -100,9 +98,9 @@
     <div class="post-meta">
       <time datetime="2025-03-22T16:00:00.000Z">2025-03-23</time>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>约 2.7k 字</span>
+      <span>约 6.1k 字</span>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>7 分钟</span>
+      <span>15 分钟</span>
       
         <span class="meta-sep" aria-hidden="true">·</span>
         
@@ -145,7 +143,7 @@
 <li>保证后端服务安全，后端服务不对外开放</li>
 </ul>
 <p><img src="/2025/03/23/%E8%8B%8D%E7%A9%B9%E5%A4%96%E5%8D%96/%E8%8B%8D%E7%A9%B9%E5%A4%96%E5%8D%96-20250313110103496.png" loading="lazy"></p>
-<p>前端的/api/经过 nginx 转化为配置的路径</p>
+<p>前端的&#x2F;api&#x2F;经过 nginx 转化为配置的路径</p>
 <h2 id="接口"><a href="#接口" class="headerlink" title="接口"></a>接口</h2><p>接口一般是在项目开始写之前就确定好的，跟信息办对接的时候，我可以自己尝试去写写接口文档</p>
 <h2 id="Swagger"><a href="#Swagger" class="headerlink" title="Swagger"></a>Swagger</h2><p>Swagger 是一个规范和完整的框架，用于生成、描述、调用和可视化 RESTful 风格的 Web 服务(<a target="_blank" rel="noopener" href="https://swagger.io/">https://swagger.io/</a>)。它的主要作用是：</p>
 <ol>
@@ -164,7 +162,11 @@
 <h2 id="员工编辑"><a href="#员工编辑" class="headerlink" title="员工编辑"></a>员工编辑</h2><p>没有在 controler 层传入@RequetBody 这类注解，导致 200 但是没有修改成功</p>
 <h2 id="Mapper-xml-文件配置错误"><a href="#Mapper-xml-文件配置错误" class="headerlink" title="Mapper xml 文件配置错误"></a>Mapper xml 文件配置错误</h2><p>在写新增分类的时候，我只留了一个空的 xml 配置文件，于是报错了。</p>
 <p>修正的办法就是把 xml 需要的基本信息填上</p>
-
+<pre><code class="hljs xml"><span class="hljs-meta">&lt;?xml version=<span class="hljs-string">&quot;1.0&quot;</span> encoding=<span class="hljs-string">&quot;UTF-8&quot;</span> ?&gt;</span>  
+<span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">mapper</span> <span class="hljs-keyword">PUBLIC</span> <span class="hljs-string">&quot;-//mybatis.org//DTD Mapper 3.0//EN&quot;</span> <span class="hljs-string">&quot;http://mybatis.org/dtd/mybatis-3-mapper.dtd&quot;</span>&gt;</span>  
+<span class="hljs-tag">&lt;<span class="hljs-name">mapper</span> <span class="hljs-attr">namespace</span>=<span class="hljs-string">&quot;com.sky.mapper.CategoryMapper&quot;</span>&gt;</span>  
+    <span class="hljs-comment">&lt;!-- Your mapping statements here --&gt;</span>  
+<span class="hljs-tag">&lt;/<span class="hljs-name">mapper</span>&gt;</span></code></pre>
 
 <h2 id="手戳分类接口遇到的问题"><a href="#手戳分类接口遇到的问题" class="headerlink" title="手戳分类接口遇到的问题"></a>手戳分类接口遇到的问题</h2><ol>
 <li>没有注意到一些可能的出错，菜品分为套餐和单菜，菜品如果关联了套餐，那么删去菜品应该是一个业务异常</li>
@@ -180,13 +182,15 @@
 <p>通过注解来实现，很有意思，这就是面向注解编程？</p>
 <h2 id="刷课与写代码的思考"><a href="#刷课与写代码的思考" class="headerlink" title="刷课与写代码的思考"></a>刷课与写代码的思考</h2><p>前面是我之前学过的内容，开始出现新的知识我就更不上了，现在是打算先刷完理解完，再开始写代码，应该效果会更好</p>
 <h2 id="文件上传的配置"><a href="#文件上传的配置" class="headerlink" title="文件上传的配置"></a>文件上传的配置</h2><p>报错了一下代码</p>
-
+<pre><code class="hljs cmd"><span class="hljs-number">2025</span>-<span class="hljs-number">03</span>-<span class="hljs-number">19</span> <span class="hljs-number">17</span>:<span class="hljs-number">07</span>:<span class="hljs-number">51</span>.<span class="hljs-number">827</span> WARN <span class="hljs-number">36248</span> --- [nio-<span class="hljs-number">8080</span>-exec-<span class="hljs-number">6</span>] com.aliyun.oss : [Server]Unable to execute HTTP request: 返回结果无效，无法解析。 [ErrorCode]: InvalidResponse [RequestId]: <span class="hljs-number">67</span>DA89671171CD3234C8E6C0 [HostId]: null [ResponseError]: &lt;?xml version=&quot;<span class="hljs-number">1</span>.<span class="hljs-number">0</span>&quot; encoding=&quot;UTF-<span class="hljs-number">8</span>&quot;?&gt; &lt;Error&gt; &lt;Code&gt;AccessDenied&lt;/Code&gt; &lt;Message&gt;You have no right to access this object because of bucket acl.&lt;/Message&gt; &lt;RequestId&gt;<span class="hljs-number">67</span>DA89671171CD3234C8E6C0&lt;/RequestId&gt; &lt;HostId&gt;sky-out-zarathu.oss-cn-shanghai.aliyuncs.com&lt;/HostId&gt; &lt;AccessDeniedDetail&gt; &lt;PolicyType&gt;ResourceGroupLevelIdentityBasedPolicy&lt;/PolicyType&gt; &lt;AuthPrincipalOwnerId&gt;<span class="hljs-number">1714730636296908</span>&lt;/AuthPrincipalOwnerId&gt; &lt;AuthPrincipalType&gt;SubUser&lt;/AuthPrincipalType&gt; &lt;AuthPrincipalDisplayName&gt;<span class="hljs-number">205048742374127396</span>&lt;/AuthPrincipalDisplayName&gt; &lt;NoPermissionType&gt;ImplicitDeny&lt;/NoPermissionType&gt; &lt;AuthAction&gt;oss:PutObject&lt;/AuthAction&gt; &lt;EncodedDiagnosticMessage&gt;AQIBIAAAAAXk6QgsKp+RYlwgCW666r1JkbmrSdNMn1Kb0yJGFEQ/<span class="hljs-number">0</span>K8DAZmABfew77VxtxSXLWNCLI9/s4RLehxiDvAc40iWO+<span class="hljs-number">2</span>kxpU23lFBemcVX+vPOWkokr36KMMzxgb97aLdm/<span class="hljs-number">1</span>YWBkvZT0C6ZFjHsc6XaEb0ViXOSWccswWsoXp1Il8eMjlJuuUuxCUThgsBtSfXzEAgZw2WH4sL10CJeTGusHVjILyRpADuM50tY0Si1zuufYPuqBvVcP7F5tcdFhsKGVmyW7UJHxnTxON3pJfVFCy4YaUX0Fklav+iOxeO3ohIiM+Yg8LWfRz4TO5rCpY7Bpk/KM5SP5rHRIIf0L+G5FEq/Qb9Rcf8050X7ZQ2I5aFyN4dAfgxw1hbFtOULG9P/Z/lOYrAiaHq3on2v8mpLX5P6PR6hsUUK2crXkOp1UYKAF5R6rOuZVTmovMoCGdym+<span class="hljs-number">2</span>LXWHhLpCeJpY/<span class="hljs-number">2</span>BoDQceeFNcbecSasfVjMyQb5axvj3Ep5NQ/GCU7XxuY+O/UlKo/Di8SOM0zBGOJh8wz+saDfEdhv9/+rIEY+z0ClmIT+NncQjcSwZ8fVnHqlIAdMl3FvgXFiXKVnqva46eFbp6ZNvmAwO1Y6ifaT47ZseQ0ClK7BAU3oFI80Z8pnHNlu3ZjTKiZU0KYHGXn1tKnIq11Q5PeubUSlxRQthtyJpAbpGzB1hnqADuI2Ryzbv/lAB4KX2iqdEadfik/gjIK+<span class="hljs-number">7</span>fNk3e/<span class="hljs-number">7</span>k7+<span class="hljs-number">6</span>Hw/mxn8arg3+l0pGwgG81Jrs98mCizOdsbWa7howlTVu7Uy4uhBHBTgqvaIzZhlCUoCL0Sx8+EOHV1q+ZUlznwfxiPc7x6LFv98P0E8COjjwbXQVq7XFco/<span class="hljs-number">5</span>sy8CO/J2kWJeg7cX2ak+nr+SveprCfpTcMZ61+vQ==&lt;/EncodedDiagnosticMessage&gt; &lt;/AccessDeniedDetail&gt; &lt;EC&gt;<span class="hljs-number">0003</span>-<span class="hljs-number">00000001</span>&lt;/EC&gt; &lt;RecommendDoc&gt;https://api.aliyun.com/troubleshoot?q=<span class="hljs-number">0003</span>-<span class="hljs-number">00000001</span>&lt;/RecommendDoc&gt; &lt;/Error&gt; Caught an OSSException, which means your request made it to OSS, but was rejected with an error response <span class="hljs-keyword">for</span> some reason. Error Message:返回结果无效，无法解析。 Error Code:InvalidResponse Request ID:<span class="hljs-number">67</span>DA89671171CD3234C8E6C0 Host ID:null <span class="hljs-number">2025</span>-<span class="hljs-number">03</span>-<span class="hljs-number">19</span> <span class="hljs-number">17</span>:<span class="hljs-number">07</span>:<span class="hljs-number">51</span>.<span class="hljs-number">827</span> INFO <span class="hljs-number">36248</span> --- [nio-<span class="hljs-number">8080</span>-exec-<span class="hljs-number">6</span>] com.sky.utils.AliOssUtil : 文件上传到:https://sky-out-zarathu.oss-cn-shanghai.aliyuncs.com/aa6588d7-<span class="hljs-number">3049</span>-<span class="hljs-number">4</span>cfd-<span class="hljs-number">9</span>d21-<span class="hljs-number">36</span>fd9e493b7d.jpg</code></pre>
 
 <p>最后检查出问题是权限没有给够，很奇怪，我之前用的云账号 AccessKey 没有出错，后面按照 deepseek 的建议，改用了 RAM 用户 AccessKey，在操作栏下面点击添加权限</p>
 <p><img src="/2025/03/23/%E8%8B%8D%E7%A9%B9%E5%A4%96%E5%8D%96/%E8%8B%8D%E7%A9%B9%E5%A4%96%E5%8D%96-20250319180208040.png" loading="lazy"></p>
 <p>在此之前应该要重启一下 IDEA，重新运行 Java 程序</p>
 <p>重新填上配置信息后就成功了</p>
-<h2 id="幽默-debug（新增菜品功能）"><a href="#幽默-debug（新增菜品功能）" class="headerlink" title="幽默 debug（新增菜品功能）"></a>幽默 debug（新增菜品功能）</h2>
+<h2 id="幽默-debug（新增菜品功能）"><a href="#幽默-debug（新增菜品功能）" class="headerlink" title="幽默 debug（新增菜品功能）"></a>幽默 debug（新增菜品功能）</h2><pre><code class="hljs java"><span class="hljs-comment">//获取insert语句生成的主键值  </span>
+dishMapper.insert(dish);  
+<span class="hljs-type">Long</span> <span class="hljs-variable">dishId</span> <span class="hljs-operator">=</span> dish.getId();</code></pre>
 
 <p>这里要先进行插入，自动生成后才能 get 到 id</p>
 <p>debug 的时候尤其要注意是否有 null 的存在，遇到问题可以去弹幕看看别人的提示</p>
@@ -195,14 +199,36 @@
 <p>开发的时候要多注意一些细节，防止在业务上线后出现漏洞</p>
 <h1 id="Day-4"><a href="#Day-4" class="headerlink" title="Day 4"></a>Day 4</h1><p>写根据分类查询菜品接口的时候参数没成功传进去，检查出来是在 controller 层传入的参数要与请求参数的名字对应，才能成功赋值</p>
 <p><img src="/2025/03/23/%E8%8B%8D%E7%A9%B9%E5%A4%96%E5%8D%96/%E8%8B%8D%E7%A9%B9%E5%A4%96%E5%8D%96-20250322102903610.png" loading="lazy"><br>这里我最开始用的是 id，debug 发现 id 的值变成了 null，把 id 改为 categoryId 后问题解决了</p>
-<h1 id="Day-5-实战"><a href="#Day-5-实战" class="headerlink" title="Day 5 (实战)"></a>Day 5 (实战)</h1><p><code>@RestController</code>&nbsp;注解<strong>不接受任何参数</strong>。您尝试像&nbsp;<code>@RequestMapping</code>&nbsp;那样传递路径参数给它，这是不正确的。</p>
-
+<h1 id="Day-5-实战"><a href="#Day-5-实战" class="headerlink" title="Day 5 (实战)"></a>Day 5 (实战)</h1><p><code>@RestController</code> 注解<strong>不接受任何参数</strong>。您尝试像 <code>@RequestMapping</code> 那样传递路径参数给它，这是不正确的。</p>
+<pre><code class="hljs java"><span class="hljs-meta">@RestController</span>  <span class="hljs-comment">// 无参数</span>
+<span class="hljs-meta">@RequestMapping(&quot;/admin/setmeal&quot;)</span>  <span class="hljs-comment">// 路径应该在这里指定</span>
+<span class="hljs-meta">@Slf4j</span></code></pre>
 <p>错误写法：</p>
-
+<pre><code class="hljs java"><span class="hljs-meta">@RestController(&quot;/admin/setmeal&quot;)</span>
+<span class="hljs-meta">@Slf4j</span></code></pre>
 
 <p>写业务代码很重要的一点就是要理清楚表与表之间的关系，我的 serviceImpl 应该是对表进行什么样的操作？</p>
 <p>涉及多个表的操作要记得加上 <code>@Transactional</code> 注解</p>
-
+<pre><code class="hljs java"><span class="hljs-comment">//新增套餐  </span>
+<span class="hljs-meta">@Transactional</span>  
+<span class="hljs-meta">@Override</span>  
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">addSetmeal</span><span class="hljs-params">(SetmealDTO setmealDTO)</span> &#123;  
+    <span class="hljs-type">Setmeal</span> <span class="hljs-variable">setmeal</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Setmeal</span>();  
+    BeanUtils.copyProperties(setmealDTO,setmeal);  
+    setmeal.setStatus(StatusConstant.DISABLE);  
+    setmealMapper.addSetmeal(setmeal);  
+  
+    List&lt;SetmealDish&gt; setmealDishes= setmealDTO.getSetmealDishes();  
+  
+    <span class="hljs-comment">//获取生成的套餐id  </span>
+    <span class="hljs-type">Long</span> <span class="hljs-variable">setmealId</span> <span class="hljs-operator">=</span> setmeal.getId();  
+  
+    setmealDishes.forEach(setmealDish -&gt; &#123;  
+        setmealDish.setSetmealId(setmealId);  
+    &#125;);  
+  
+    setmealDishMapper.save(setmealDishes);  
+&#125;</code></pre>
 
 <p>还需要注意对表操作的先后顺序</p>
 <p>例如在这段业务代码上，<code>setmealDish</code> 需要套餐的 id，因此先对套餐表进行插入操作，再从套餐表获取 id 值，通过 forEach 和 set 函数将 id 放入 setmealDish</p>
@@ -270,7 +296,7 @@
           <a href="/atom.xml">RSS</a>
         
         
-          <a href="https://github.com/stoic-yang" rel="me noopener" target="_blank">GitHub</a>
+          <a href="https://github.com/keynary" rel="me noopener" target="_blank">GitHub</a>
         
       </nav>
     </div>
@@ -282,10 +308,8 @@
     </svg>
   </button>
 
-  
-<script src="/js/ambient.js?v=20260716-archive-fix"></script>
-
-  <script defer src="/js/main.js?v=20260716-archive-fix"></script>
+  <script src="/js/ambient.js?v=20261212-pages"></script>
+  <script defer src="/js/main.js?v=20261212-pages"></script>
   
 </body>
 </html>

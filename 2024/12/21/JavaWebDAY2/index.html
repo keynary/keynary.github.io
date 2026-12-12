@@ -28,16 +28,16 @@
     })();
   </script>
   <title>JavaWebDAY2 · keynary</title>
-  <meta name="description" content="JSON字符串与JS对象的相互转化 DOM树（原来整个网页其实一个树！）![[Pasted image 20241221192036.png]] - DOM的核心思想：将网页的内容当做对象来处理，标签的所有属性在该对象上都可以找到，并且修改这个对象的属性，就会自动映射到标签身上。 - document对象 - 网...">
+  <meta name="description" content="JSON字符串与JS对象的相互转化JSON.stringify(...)：作用就是将js对象，转换为json格式的字符串。 JSON.parse(...)：作用就是将json格式的字符串，转为js对象。 DOM树（原来整个网页其实一个树！）![[Pasted image 20241221192036.png]] ...">
   <meta name="author" content="keynary">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f5f2" id="meta-theme-color">
-  <link rel="canonical" href="https://stoic-yang.github.io/2024/12/21/JavaWebDAY2/">
+  <link rel="canonical" href="https://keynary.github.io/2024/12/21/JavaWebDAY2/">
   <meta property="og:site_name" content="keynary">
   <meta property="og:title" content="JavaWebDAY2">
-  <meta property="og:description" content="JSON字符串与JS对象的相互转化 DOM树（原来整个网页其实一个树！）![[Pasted image 20241221192036.png]] - DOM的核心思想：将网页的内容当做对象来处理，标签的所有属性在该对象上都可以找到，并且修改这个对象的属性，就会自动映射到标签身上。 - document对象 - 网...">
+  <meta property="og:description" content="JSON字符串与JS对象的相互转化JSON.stringify(...)：作用就是将js对象，转换为json格式的字符串。 JSON.parse(...)：作用就是将json格式的字符串，转为js对象。 DOM树（原来整个网页其实一个树！）![[Pasted image 20241221192036.png]] ...">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://stoic-yang.github.io/2024/12/21/JavaWebDAY2/">
+  <meta property="og:url" content="https://keynary.github.io/2024/12/21/JavaWebDAY2/">
   <meta property="og:locale" content="zh_CN">
   
     <meta name="twitter:card" content="summary">
@@ -53,9 +53,7 @@
     <link rel="alternate" type="application/atom+xml" title="keynary" href="/atom.xml">
   
   
-  
-<link rel="stylesheet" href="/css/style.css?v=20260716-archive-fix">
-
+  <link rel="stylesheet" href="/css/style.css?v=20261212-pages">
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body class="site-shell">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -99,9 +97,9 @@
     <div class="post-meta">
       <time datetime="2024-12-21T15:13:26.000Z">2024-12-21</time>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>约 891 字</span>
+      <span>约 2.7k 字</span>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>2 分钟</span>
+      <span>7 分钟</span>
       
     </div>
     <h1>JavaWebDAY2</h1>
@@ -117,14 +115,35 @@
   
 
   <div class="post-content">
-    <h3 id="JSON字符串与JS对象的相互转化"><a href="#JSON字符串与JS对象的相互转化" class="headerlink" title="JSON字符串与JS对象的相互转化"></a>JSON字符串与JS对象的相互转化</h3>
+    <h3 id="JSON字符串与JS对象的相互转化"><a href="#JSON字符串与JS对象的相互转化" class="headerlink" title="JSON字符串与JS对象的相互转化"></a>JSON字符串与JS对象的相互转化</h3><pre><code class="hljs js"><span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(...)：作用就是将js对象，转换为json格式的字符串。
+<span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(...)：作用就是将json格式的字符串，转为js对象。</code></pre>
 
 <h3 id="DOM树（原来整个网页其实一个树！）"><a href="#DOM树（原来整个网页其实一个树！）" class="headerlink" title="DOM树（原来整个网页其实一个树！）"></a>DOM树（原来整个网页其实一个树！）</h3><p>![[Pasted image 20241221192036.png]] - <em>DOM的核心思想：将网页的内容当做对象来处理，标签的所有属性在该对象上都可以找到，并且修改这个对象的属性，就会自动映射到标签身上。</em> - document对象 - 网页中所有内容都封装在document对象中 - 它提供的属性和方法都是用来访问和操作网页内容的，如：document.write(…) - DOM操作步骤: - 获取DOM元素对象 - 操作DOM对象的属性或方法 - 我们可以通过如下两种方式来获取DOM元素。</p>
+<pre><code class="hljs text">- 根据CSS选择器来获取DOM元素，获取到匹配到的第一个元素：`document.querySelector(&#x27;CSS选择器&#x27;);`
 
+- 根据CSS选择器来获取DOM元素，获取匹配到的所有元素：`document.querySelectorAll(&#x27;CSS选择器&#x27;);`
+&lt;body&gt;
+
+&lt;h1 id=&quot;title1&quot;&gt;11111&lt;/h1&gt;
+&lt;h1&gt;22222&lt;/h1&gt;
+&lt;h1&gt;33333&lt;/h1&gt;
+
+&lt;script&gt;
+  //1. 修改第一个h1标签中的文本内容
+  //1.1 获取DOM对象
+  // let h1 = document.querySelector(&#x27;#title1&#x27;);
+  //let h1 = document.querySelector(&#x27;h1&#x27;); // 获取第一个h1标签
+
+  let hs = document.querySelectorAll(&#x27;h1&#x27;);
+
+  //1.2 调用DOM对象中属性或方法
+  hs[2].innerHTML = &#x27;修改后的文本内容&#x27;;//修改&#x27;33333&#x27;为&#x27;修改后的文本内容&#x27;
+&lt;/script&gt;
+&lt;/body&gt;</code></pre>
 
 <h3 id="JS事件监听"><a href="#JS事件监听" class="headerlink" title="JS事件监听"></a>JS事件监听</h3><p>什么是事件呢？HTML事件是发生在HTML元素上的 “事情”，例如： - 按钮被点击 - 鼠标移到元素上 - 输入框失去焦点 - 按下键盘按键</p>
 <p>JS事件监听的语法:</p>
-
+<pre><code class="hljs js">事件源.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;事件类型&#x27;</span>, 要执行的函数);</code></pre>
 
 <p>在上述的语法中包含三个要素:</p>
 <ul>
@@ -136,18 +155,66 @@
 </li>
 </ul>
 <p>![[Pasted image 20241221194342.png]]</p>
-<h3 id="Vue"><a href="#Vue" class="headerlink" title="Vue"></a>Vue</h3><p>Vue（读音 /vjuː /, 类似于 view），是一款用于<strong>构建用户界面</strong>的<strong>渐进式</strong>的JavaScript<strong>框架</strong></p>
+<h3 id="Vue"><a href="#Vue" class="headerlink" title="Vue"></a>Vue</h3><p>Vue（读音 &#x2F;vjuː &#x2F;, 类似于 view），是一款用于<strong>构建用户界面</strong>的<strong>渐进式</strong>的JavaScript<strong>框架</strong></p>
 <blockquote>
 <p>[!note] reflection 像是一种更加简洁快速达到js效果的指令</p>
 </blockquote>
 <p><a target="_blank" rel="noopener" href="https://heuqqdmbyk.feishu.cn/wiki/FxTdw2K9mieDgAkhSqucg59Cn8f">黑马文档</a></p>
 <h3 id="Ajax"><a href="#Ajax" class="headerlink" title="Ajax"></a>Ajax</h3><p><strong>Ajax:</strong> 全称Asynchronous JavaScript And XML，异步的JavaScript和XML - 与服务器进行数据交换：通过Ajax可以给服务器发送请求，并获取服务器响应的数据。 - 异步交互：可以在<strong>不重新加载整个页面</strong>的情况下，与服务器交换数据并<strong>更新部分网页</strong>的技术，如：搜索联想、用户名是否可用的校验等等。 XML：（英语：E<strong>x</strong>tensible <strong>M</strong>arkup <strong>L</strong>anguage）可扩展标记语言，本质是一种数据格式，可以用来存储复杂的数据结构。</p>
 <h3 id="Axios"><a href="#Axios" class="headerlink" title="Axios"></a>Axios</h3><p>Axios是对原生的AJAX进行封装，简化书写 引入：</p>
-
+<pre><code class="hljs js">&lt;script src=<span class="hljs-string">&quot;https://unpkg.com/axios/dist/axios.min.js&quot;</span>&gt;&lt;/script&gt;</code></pre>
 
 <p>不是很理解，这一块，我先往后推再回头想一下</p>
 <p>下面是DAY2HW3的vue与axios部分</p>
+<pre><code class="hljs text">&lt;script src=&quot;https://unpkg.com/axios/dist/axios.min.js&quot;&gt;&lt;/script&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import &#123; createApp &#125; from &#x27;https://unpkg.com/vue@3/dist/vue.esm-browser.js&#x27;
 
+  createApp(&#123;
+    data() &#123;
+      return &#123;
+        searchEmp: &#123;
+          name: &#x27;&#x27;,
+          gender: &#x27;&#x27;,
+          job: &#x27;&#x27;
+        &#125;,
+        empList: []
+      &#125;
+    &#125;,
+    methods: &#123;
+      // 查询方法
+      async search() &#123;
+        try &#123;
+          const response = await axios.get(&#x27;https://web-server.itheima.net/emps/list&#x27;, &#123;
+            params: &#123;//- 在 Axios 中，`params` 是一个约定属性名，用于简化添加查询参数的过程，方便用于向服务器发送数据。
+              name: this.searchEmp.name,//获取数据指定为URL查询参数
+              gender: this.searchEmp.gender,
+              job: this.searchEmp.job
+            &#125;
+          &#125;);
+          this.empList = response.data.data;
+        &#125; catch (error) &#123;
+          console.error(&#x27;获取员工数据失败:&#x27;, error);
+        &#125;
+      &#125;,
+      // 清空方法
+      clear() &#123;
+        // 清空搜索条件
+        this.searchEmp = &#123;
+          name: &#x27;&#x27;,
+          gender: &#x27;&#x27;,
+          job: &#x27;&#x27;
+        &#125;;
+        // 重新查询所有数据
+        this.search();
+      &#125;
+    &#125;,
+    // 页面加载时获取所有员工数据
+    mounted() &#123;
+      this.search();
+    &#125;
+  &#125;).mount(&#x27;#container&#x27;)
+&lt;/script&gt;</code></pre>
 
 <p>代码起码还是得自己敲一遍，不然会想不明白，或者以为自己懂了</p>
 
@@ -181,7 +248,7 @@
           <a href="/atom.xml">RSS</a>
         
         
-          <a href="https://github.com/stoic-yang" rel="me noopener" target="_blank">GitHub</a>
+          <a href="https://github.com/keynary" rel="me noopener" target="_blank">GitHub</a>
         
       </nav>
     </div>
@@ -193,10 +260,8 @@
     </svg>
   </button>
 
-  
-<script src="/js/ambient.js?v=20260716-archive-fix"></script>
-
-  <script defer src="/js/main.js?v=20260716-archive-fix"></script>
+  <script src="/js/ambient.js?v=20261212-pages"></script>
+  <script defer src="/js/main.js?v=20261212-pages"></script>
   
 </body>
 </html>

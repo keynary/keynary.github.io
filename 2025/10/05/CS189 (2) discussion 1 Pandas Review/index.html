@@ -28,16 +28,16 @@
     })();
   </script>
   <title>CS189 (2) discussion 1 Pandas Review · keynary</title>
-  <meta name="description" content="Q 1.1How many columns are in the title_basics DataFrame? What is the data type of the startYear column? Does this make sense? Q 1.2What is the value in 101st...">
+  <meta name="description" content="Q 1.1How many columns are in the title_basics DataFrame? What is the data type of the startYear column? Does this make sense? title_basics.info() Q 1.2What i...">
   <meta name="author" content="keynary">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f5f2" id="meta-theme-color">
-  <link rel="canonical" href="https://stoic-yang.github.io/2025/10/05/CS189%20(2)%20discussion%201%20Pandas%20Review/">
+  <link rel="canonical" href="https://keynary.github.io/2025/10/05/CS189%20(2)%20discussion%201%20Pandas%20Review/">
   <meta property="og:site_name" content="keynary">
   <meta property="og:title" content="CS189 (2) discussion 1 Pandas Review">
-  <meta property="og:description" content="Q 1.1How many columns are in the title_basics DataFrame? What is the data type of the startYear column? Does this make sense? Q 1.2What is the value in 101st...">
+  <meta property="og:description" content="Q 1.1How many columns are in the title_basics DataFrame? What is the data type of the startYear column? Does this make sense? title_basics.info() Q 1.2What i...">
   <meta property="og:type" content="article">
-  <meta property="og:url" content="https://stoic-yang.github.io/2025/10/05/CS189%20(2)%20discussion%201%20Pandas%20Review/">
+  <meta property="og:url" content="https://keynary.github.io/2025/10/05/CS189%20(2)%20discussion%201%20Pandas%20Review/">
   <meta property="og:locale" content="zh_CN">
   
     <meta name="twitter:card" content="summary">
@@ -53,11 +53,9 @@
     <link rel="alternate" type="application/atom+xml" title="keynary" href="/atom.xml">
   
   
-    <link rel="stylesheet" href="/vendor/katex/katex.min.css?v=20260716-archive-fix">
+    <link rel="stylesheet" href="/vendor/katex/katex.min.css?v=20261212-pages">
   
-  
-<link rel="stylesheet" href="/css/style.css?v=20260716-archive-fix">
-
+  <link rel="stylesheet" href="/css/style.css?v=20261212-pages">
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body class="site-shell">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -101,9 +99,9 @@
     <div class="post-meta">
       <time datetime="2025-10-05T13:02:15.000Z">2025-10-05</time>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>约 3.0k 字</span>
+      <span>约 5.8k 字</span>
       <span class="meta-sep" aria-hidden="true">·</span>
-      <span>8 分钟</span>
+      <span>14 分钟</span>
       
     </div>
     <h1>CS189 (2) discussion 1 Pandas Review</h1>
@@ -120,50 +118,85 @@
 
   <div class="post-content">
     <h3 id="Q-1-1"><a href="#Q-1-1" class="headerlink" title="Q 1.1"></a>Q 1.1</h3><p>How many columns are in the <code>title_basics</code> <code>DataFrame</code>? What is the data type of the startYear column? Does this make sense?</p>
-
+<pre><code class="hljs python">title_basics.info()</code></pre>
 
 <h3 id="Q-1-2"><a href="#Q-1-2" class="headerlink" title="Q 1.2"></a>Q 1.2</h3><p>What is the value in 101st row of the <code>primaryTitle</code> column of the <code>title_basics</code> <code>DataFrame</code>? <em>HINT: Recall that</em> <code>DataFrame</code> <em>uses 0-indexing</em></p>
+<pre><code class="hljs python"><span class="hljs-comment"># 语法: df.loc[行标签, 列标签]</span>
+value = title_basics.loc[<span class="hljs-number">100</span>, <span class="hljs-string">&quot;primaryTitle&quot;</span>]
+<span class="hljs-built_in">print</span>(value)
 
+<span class="hljs-comment"># 另一种写法 title_basics[&#x27;primaryTitle&#x27;][100]</span></code></pre>
 
 <h3 id="Q-1-3"><a href="#Q-1-3" class="headerlink" title="Q 1.3"></a>Q 1.3</h3><p>Display the first 3 rows and the last 6 rows of the <code>title_basics</code> <code>DataFrame</code> as a single <code>DataFrame</code>.</p>
+<pre><code class="hljs python">pd.concat([title_basics.head(<span class="hljs-number">3</span>), title_basics.tail(<span class="hljs-number">6</span>)])
 
+<span class="hljs-comment"># pd.concat([title_basics.iloc[:3], title_basics[-6:]])</span></code></pre>
 
 <h3 id="Q1-4"><a href="#Q1-4" class="headerlink" title="Q1.4"></a>Q1.4</h3><p>How many unique <code>titleTypes</code> are there in the <code>title_basics</code> <code>DataFrame</code>? Which is the most common</p>
-
+<pre><code class="hljs python">title_basics[<span class="hljs-string">&#x27;titleType&#x27;</span>].value_counts()</code></pre>
 
 <h3 id="Q1-5"><a href="#Q1-5" class="headerlink" title="Q1.5"></a>Q1.5</h3><p>Remove the <code>originalTitle</code> and <code>endYear</code> columns from the <code>title_basics</code> <code>DataFrame</code>. Make sure that the columns are permanently removed from the <code>title_basics</code> <code>DataFrame</code></p>
+<pre><code class="hljs python">title_basics.drop(columns=[<span class="hljs-string">&#x27;originalTitle&#x27;</span>, <span class="hljs-string">&#x27;endYear&#x27;</span>], inplace = <span class="hljs-literal">True</span>);
 
+title_basics.head(</code></pre>
 
 <h3 id="Q1-6"><a href="#Q1-6" class="headerlink" title="Q1.6"></a>Q1.6</h3><p>Rename <code>primaryTitle</code> to <code>title</code> and <code>startYear</code> to <code>year</code> in the <code>title_basics</code> <code>DataFrame</code>. Make sure that the changes are reflected permanently in the <code>title_basics</code> <code>DataFrame</code></p>
+<pre><code class="hljs python">title_basics = title_basics.rename(columns=&#123;<span class="hljs-string">&#x27;primaryTitle&#x27;</span> : <span class="hljs-string">&#x27;title&#x27;</span>, <span class="hljs-string">&#x27;startYear&#x27;</span> : <span class="hljs-string">&#x27;year&#x27;</span>&#125;)
 
+title_basics.head()</code></pre>
 
 <h3 id="Q1-7"><a href="#Q1-7" class="headerlink" title="Q1.7"></a>Q1.7</h3><p>A crucial step in most data processing pipelines for machine learning is dealing with missing or corrupted data. Often, these missing values are represented as a <code>NaN</code> (not a number). Sometimes in the context of machine learning we’d want to estimate a value for a missing feature rather than remove that sample point entirely. Can you think of some simple ways in which we could perform that estimation?</p>
 <p>使用平均值、中位数、邻近数进行插值处理</p>
 <h3 id="Q1-8"><a href="#Q1-8" class="headerlink" title="Q1.8"></a>Q1.8</h3><p>Remove all rows from the <code>title_basics</code> <code>DataFrame</code> where <code>runtimeMinutes</code> or <code>year</code> is `NaNo</p>
-
+<pre><code class="hljs python">initial_length = title_basics.shape[<span class="hljs-number">0</span>]
+title_basics = title_basics.dropna(subset=[<span class="hljs-string">&#x27;runtimeMinutes&#x27;</span>, <span class="hljs-string">&#x27;year&#x27;</span>])
+final_length = title_basics.shape[<span class="hljs-number">0</span>]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;<span class="hljs-subst">&#123;initial_length - final_length&#125;</span> rows removed from dataframe&quot;</span>)</code></pre>
 
 <h3 id="Q1-9"><a href="#Q1-9" class="headerlink" title="Q1.9"></a>Q1.9</h3><p>Change the data type of the <code>year</code> column in the <code>title_basics</code> <code>DataFrame</code> to something that makes more sense. Then confirm that the change is permanently applied.</p>
+<pre><code class="hljs python">title_basics[<span class="hljs-string">&#x27;year&#x27;</span>] = title_basics[<span class="hljs-string">&#x27;year&#x27;</span>].astype(<span class="hljs-built_in">int</span>)
 
+title_basics[<span class="hljs-string">&#x27;year&#x27;</span>].dtype</code></pre>
 
 <p>Let’s practice some more basic filtering and sorting now.</p>
-<h3 id="Q1-10"><a href="#Q1-10" class="headerlink" title="Q1.10"></a>Q1.10</h3><p>Extract the feature films (<code>titleType == "movie"</code>) released in 1954 from the <code>title_basics</code> <code>DataFrame</code> (save this as a new <code>DataFrame</code>, <code>feature_films_1954</code>).</p>
-
+<h3 id="Q1-10"><a href="#Q1-10" class="headerlink" title="Q1.10"></a>Q1.10</h3><p>Extract the feature films (<code>titleType == &quot;movie&quot;</code>) released in 1954 from the <code>title_basics</code> <code>DataFrame</code> (save this as a new <code>DataFrame</code>, <code>feature_films_1954</code>).</p>
+<pre><code class="hljs python">feature_films_1954 = title_basics[(title_basics[<span class="hljs-string">&#x27;titleType&#x27;</span>] == <span class="hljs-string">&#x27;movie&#x27;</span>) &amp; (title_basics[<span class="hljs-string">&#x27;year&#x27;</span>] == <span class="hljs-number">1954</span>)]
+feature_films_1954.head(</code></pre>
 
 <h3 id="Q1-11"><a href="#Q1-11" class="headerlink" title="Q1.11"></a>Q1.11</h3><p>Among the feature films from 1954, which film has the longest runtime? Return its <code>title</code> and <code>runtimeMinutes</code> as a <code>DataFrame</code> extracted from the <code>feature_films_1954</code> <code>DataFrame</code>.</p>
-
+<pre><code class="hljs python">feature_films_1954.sort_values(by=<span class="hljs-string">&#x27;runtimeMinutes&#x27;</span>, ascending=<span class="hljs-literal">False</span>).iloc[<span class="hljs-number">0</span>][[<span class="hljs-string">&#x27;title&#x27;</span>, <span class="hljs-string">&#x27;runtimeMinutes&#x27;</span>]]</code></pre>
 
 <h3 id="Q2-1"><a href="#Q2-1" class="headerlink" title="Q2.1"></a>Q2.1</h3><p>For each <code>genre</code> in the <code>title_basics</code> <code>DataFrame</code>, compute the mean runtime of feature films released since 1960.</p>
 <p>Show the five longest-mean genres.</p>
-
+<pre><code class="hljs python">title_basics[title_basics[<span class="hljs-string">&#x27;year&#x27;</span>] &gt;= <span class="hljs-number">1960</span>].groupby(<span class="hljs-string">&#x27;genres&#x27;</span>)[<span class="hljs-string">&#x27;runtimeMinutes&#x27;</span>].mean().sort_values(ascending=<span class="hljs-literal">False</span>).head()</code></pre>
 
 <h3 id="Q2-2"><a href="#Q2-2" class="headerlink" title="Q2.2"></a>Q2.2</h3><p>Merge the <code>title_ratings</code> <code>DataFrame</code> with the <code>title_basics</code> <code>DataFrame</code> by joining on the <code>tconst</code> column. How many titles are present in the <code>title_basics</code> <code>DataFrame</code> but not in the <code>title_ratings</code> <code>DataFrame</code>? Store the merged <code>DataFrame</code> as <code>merged_df</code>. <strong>Hint:</strong> Recall that because of the genre splitting, the number of titles is not equal to the number of rows.</p>
-
+<pre><code class="hljs python">n_titles_basics = title_basics.groupby(<span class="hljs-string">&#x27;tconst&#x27;</span>).<span class="hljs-built_in">any</span>().shape[<span class="hljs-number">0</span>]
+merged_df = pd.merge(title_basics, title_ratings, on=<span class="hljs-string">&#x27;tconst&#x27;</span>, how=<span class="hljs-string">&#x27;inner&#x27;</span>)
+<span class="hljs-built_in">print</span>(merged_df.head())
+n_titles_merged = merged_df.groupby(<span class="hljs-string">&#x27;tconst&#x27;</span>).<span class="hljs-built_in">any</span>().shape[<span class="hljs-number">0</span>]
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;\nNumber of titles in basics but not in ratings: <span class="hljs-subst">&#123;n_titles_basics - n_titles_merged&#125;</span>&quot;</span>)</code></pre>
 
 <h3 id="Q2-3"><a href="#Q2-3" class="headerlink" title="Q2.3"></a>Q2.3</h3><p>Using the <code>merged_df</code> <code>DataFrame</code> and plotly express, create an interactive scatter plot of the <code>runtimeMinutes</code> vs. <code>numVotes</code> for movies in the <code>merged_df</code> <code>DataFrame</code>. Color the points by the <code>year</code> of the movie and add a title and axis labels to the plot. Also, make sure the movie title is visible when hovering over the data points. <strong>Note:</strong> To make the data easier to visualize, we take a sample of just 2000 movies. That’s why you may not see your favorites on this plot. It’s important not to change the random state as you’ll end up getting different results for the following questions.</p>
+<pre><code class="hljs python">sampled_df = merged_df[merged_df[<span class="hljs-string">&#x27;titleType&#x27;</span>] == <span class="hljs-string">&#x27;movie&#x27;</span>].sample(n=<span class="hljs-number">2000</span>, random_state=SEED)
+px.scatter(sampled_df, x=<span class="hljs-string">&#x27;runtimeMinutes&#x27;</span>, y=<span class="hljs-string">&#x27;numVotes&#x27;</span>, color=<span class="hljs-string">&#x27;year&#x27;</span>, hover_data=[<span class="hljs-string">&#x27;title&#x27;</span>],
+title=<span class="hljs-string">&#x27;Number of Votes vs. Runtime, IMDb Movies&#x27;</span>,
+labels=&#123;<span class="hljs-string">&#x27;runtimeMinutes&#x27;</span>: <span class="hljs-string">&#x27;Runtime (minutes)&#x27;</span>, <span class="hljs-string">&#x27;numVotes&#x27;</span>: <span class="hljs-string">&#x27;Number of Votes&#x27;</span>, <span class="hljs-string">&#x27;year&#x27;</span>: <span class="hljs-string">&#x27;Year of Release&#x27;</span>&#125;)</code></pre>
 
-
-<h3 id="Part-3-Finding-the-perfect-movie"><a href="#Part-3-Finding-the-perfect-movie" class="headerlink" title="Part 3: Finding the perfect movie"></a>Part 3: Finding the perfect movie</h3><p>Aakarsh has spent his whole summer brainrotting and doomscrolling, so now his attention span is COOKED. He wants to pick a movie to watch tonight but wants to make sure it isn’t so long he gets bored. He decides to construct a Brainrot Score (BRS) to help him find the perfect movie: $BRS = \frac{\text{averageRating}}{\sqrt{\text{runtimeMinutes}}}$ He also wants to make sure the following criteria hold: - The title should be a <em>movie</em> made in 1980 or later. - It must have at least 10000 votes. - It must be in the <code>History</code>, <code>Thriller</code>, or <code>Comedy</code> genres. Can you help Aakarsh out by finding the 3 best movies by BRS in each of his preferred genres?</p>
-
+<h3 id="Part-3-Finding-the-perfect-movie"><a href="#Part-3-Finding-the-perfect-movie" class="headerlink" title="Part 3: Finding the perfect movie"></a>Part 3: Finding the perfect movie</h3><p>Aakarsh has spent his whole summer brainrotting and doomscrolling, so now his attention span is COOKED. He wants to pick a movie to watch tonight but wants to make sure it isn’t so long he gets bored. He decides to construct a Brainrot Score (BRS) to help him find the perfect movie: $BRS &#x3D; \frac{\text{averageRating}}{\sqrt{\text{runtimeMinutes}}}$ He also wants to make sure the following criteria hold: - The title should be a <em>movie</em> made in 1980 or later. - It must have at least 10000 votes. - It must be in the <code>History</code>, <code>Thriller</code>, or <code>Comedy</code> genres. Can you help Aakarsh out by finding the 3 best movies by BRS in each of his preferred genres?</p>
+<pre><code class="hljs python"><span class="hljs-comment"># Filter step</span>
+filtered = merged_df[(merged_df[<span class="hljs-string">&#x27;titleType&#x27;</span>] == <span class="hljs-string">&#x27;movie&#x27;</span>) &amp;
+(merged_df[<span class="hljs-string">&#x27;year&#x27;</span>] &gt;= <span class="hljs-number">1980</span>) &amp;
+(merged_df[<span class="hljs-string">&#x27;genres&#x27;</span>].isin([<span class="hljs-string">&#x27;History&#x27;</span>, <span class="hljs-string">&#x27;Thriller&#x27;</span>, <span class="hljs-string">&#x27;Comedy&#x27;</span>])) &amp;
+(merged_df[<span class="hljs-string">&#x27;numVotes&#x27;</span>] &gt;= <span class="hljs-number">10000</span>)
+]
+<span class="hljs-comment"># Calculate BRS</span>
+filtered[<span class="hljs-string">&#x27;BRS&#x27;</span>] = filtered[<span class="hljs-string">&#x27;averageRating&#x27;</span>] / np.sqrt(filtered[<span class="hljs-string">&#x27;runtimeMinutes&#x27;</span>])
+<span class="hljs-comment"># Sort and group by genres</span>
+selections = (filtered.sort_values(by=<span class="hljs-string">&#x27;BRS&#x27;</span>, ascending=<span class="hljs-literal">False</span>)
+.groupby(<span class="hljs-string">&#x27;genres&#x27;</span>)
+.head(<span class="hljs-number">3</span>))
+selections.head(<span class="hljs-number">9</span>)</code></pre>
 
   </div>
 
@@ -195,7 +228,7 @@
           <a href="/atom.xml">RSS</a>
         
         
-          <a href="https://github.com/stoic-yang" rel="me noopener" target="_blank">GitHub</a>
+          <a href="https://github.com/keynary" rel="me noopener" target="_blank">GitHub</a>
         
       </nav>
     </div>
@@ -207,13 +240,11 @@
     </svg>
   </button>
 
+  <script src="/js/ambient.js?v=20261212-pages"></script>
+  <script defer src="/js/main.js?v=20261212-pages"></script>
   
-<script src="/js/ambient.js?v=20260716-archive-fix"></script>
-
-  <script defer src="/js/main.js?v=20260716-archive-fix"></script>
-  
-    <script defer src="/vendor/katex/katex.min.js?v=20260716-archive-fix"></script>
-    <script defer src="/js/math.js?v=20260716-archive-fix"></script>
+    <script defer src="/vendor/katex/katex.min.js?v=20261212-pages"></script>
+    <script defer src="/js/math.js?v=20261212-pages"></script>
   
 </body>
 </html>
