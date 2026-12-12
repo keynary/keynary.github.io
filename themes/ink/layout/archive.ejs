@@ -35,6 +35,7 @@
     : (years[0] || '');
 %>
 
+<div class="archive">
 <header class="page-header">
   <h1><%= archiveTitle %></h1>
   <% if (isMainArchive) { %>
@@ -47,7 +48,7 @@
     <% years.forEach(function(y) { %>
       <a href="#y<%= y %>">
         <span class="nav-year"><%= y %></span>
-        <span class="nav-count"><%= byYear[y].count %></span>
+        <span class="nav-count"><%= byYear[y].count %> 篇</span>
       </a>
     <% }); %>
   </nav>
@@ -57,7 +58,7 @@
   <% years.forEach(function(y) { %>
     <section class="archive-year" id="y<%= y %>" data-year="<%= y %>">
       <h2>
-        <span class="year-label"><%= y %> 年</span>
+        <span class="year-label"><%= y %></span>
         <span class="year-count"><%= byYear[y].count %> 篇</span>
       </h2>
 
@@ -71,7 +72,7 @@
             <ol class="month-posts">
               <% byYear[y].byMonth[m].forEach(function(post) { %>
                 <li>
-                  <time datetime="<%= date_xml(post.date) %>"><%= Number(date(post.date, 'DD')) %> 日</time>
+                  <time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'DD') %> 日</time>
                   <a href="<%= url_for(post.path) %>"><%= post.title || '无题' %></a>
                   <% if (post.categories && post.categories.length) { %>
                     <span class="row-category"><%= post.categories.first().name %></span>
@@ -91,3 +92,4 @@
     <%- paginator({ prev_text: '←', next_text: '→' }) %>
   </nav>
 <% } %>
+</div>

@@ -100,6 +100,7 @@ const postFiles = walk(postsRoot, file => path.extname(file) === '.md' && path.d
 for (const postPath of postFiles) validatePost(postPath);
 
 const htmlFiles = walk(publicRoot, file => path.extname(file) === '.html');
+const articles = new Set();
 const attributePattern = /\b(?:href|src)=(?:"([^"]+)"|'([^']+)')/g;
 for (const htmlPath of htmlFiles) {
   const html = fs.readFileSync(htmlPath, 'utf8');
@@ -108,6 +109,9 @@ for (const htmlPath of htmlFiles) {
   const isRedirect = site.pathname === '/' && relative.startsWith(legacy);
   const destination = isRedirect ? relative.slice(legacy.length) : relative;
   const expected = new URL(destination.replace(/(^|\/)index\.html$/, '$1'), site);
+  if (!isRedirect && /<article class="post(?: has-toc)?">/.test(html)) {
+    articles.add(expected.pathname);
+  }
   if (isRedirect && !html.includes('content="0;url=' + expected.pathname.replace(/&/g, '&amp;') + '"')) {
     problems.push(relative + ' 缺少指向原文的跳转');
   }
@@ -130,6 +134,21 @@ for (const htmlPath of htmlFiles) {
       problems.push(`${path.relative(projectRoot, htmlPath)}: 本地引用不存在 ${reference}`);
     }
   }
+}
+
+// Every search result must identify a different published article, including
+// when the site is built under a project path instead of the domain root.
+try {
+  const index = JSON.parse(fs.readFileSync(path.join(publicRoot, 'search.json'), 'utf8'));
+  if (!Array.isArray(index)) throw new Error('应为文章列表');
+  for (const item of index) {
+    if (!item.title || typeof item.text !== 'string' || !articles.delete(item.path)) {
+      problems.push('搜索条目缺失、重复或未指向文章 ' + item.path);
+    }
+  }
+  if (articles.size) problems.push('有 ' + articles.size + ' 篇文章未被索引');
+} catch (error) {
+  problems.push('无法读取搜索索引 ' + error.message);
 }
 
 const feedPath = path.join(publicRoot, 'atom.xml');

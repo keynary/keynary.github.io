@@ -1,16 +1,24 @@
 <%
-  const plainText = strip_html(page.content || '').replace(/\s/g, '');
-  const charCount = plainText.length;
-  const readMinutes = Math.max(1, Math.round(charCount / 400));
+  const charCount = reading_length(page);
+  const readMinutes = reading_time(page);
   const tocHtml = toc(page.content, { list_number: false, max_depth: 3 })
     .replace(/\$([^$<>]{1,80}?)\$/g, '$1');
   const tocItems = (tocHtml.match(/<li/g) || []).length;
   const showToc = tocItems >= 2;
 %>
-<article class="post">
+<article class="post<%= showToc ? ' has-toc' : '' %>">
   <header class="post-header">
+    <div class="reading-tools">
+      <a href="<%= url_for('archives/') %>">← 文章归档</a>
+      <div class="type-scale" role="group" aria-label="正文字号" hidden>
+        <button type="button" data-size="small" aria-label="小号字" title="小号字">小</button>
+        <button type="button" data-size="medium" aria-label="标准字号" title="标准字号">中</button>
+        <button type="button" data-size="large" aria-label="大号字" title="大号字">大</button>
+      </div>
+    </div>
+    <h1><%- print_title(page.title) %></h1>
     <div class="post-meta">
-      <time datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY-MM-DD') %></time>
+      <time datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY.MM.DD') %></time>
       <span class="meta-sep" aria-hidden="true">·</span>
       <span>约 <%= charCount >= 1000 ? (charCount / 1000).toFixed(1) + 'k' : charCount %> 字</span>
       <span class="meta-sep" aria-hidden="true">·</span>
@@ -22,7 +30,6 @@
         <% }); %>
       <% } %>
     </div>
-    <h1><%= page.title %></h1>
   </header>
 
   <% if (showToc) { %>

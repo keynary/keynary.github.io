@@ -3,7 +3,45 @@ menu:
   归档: /archives/
   关于: /about/
 
-asset_version: "20261212-pages"
-
+asset_version: "20261213-magazine"
 footer:
   github: https://github.com/keynary
+
+# Keys refer to file names in source/_posts, without .md.
+cover:
+  post: 大一回忆录
+  quote: 从后往前看，过去以为的失败似乎并不尽然。
+
+topics:
+  课题组手记:
+    - 大二被预制进学校课题组打工是什么体验(1)
+    - 大二被预制进学校课题组打工是什么体验（2）
+    - 大二被预制进课题组打工是什么体验（3）
+  大学纪事:
+    - 大一秋季回顾
+    - 大一回忆录
+    - 2025年11月16日——铩羽南京，五学期王朝
+    - 2025年11月24日——ICPC上海站志愿者
+    - 归乡一周小记
+  工具与折腾:
+    - ActivityWatch自动化时间记录体系
+    - oj_dashboard——聚合Codeforces、atcoder、leetcode提交记录形成热力图的工具
+    - obsidian+hexo笔记流
+    - 从零开始的Mac电脑配置，软件推荐，无痛win转mac
+  读书札记:
+    - 白夜行
+    - 解忧杂货店
+    - 乔布斯传
+    - 人月神话
+
+# Optional short introductions for the contents page. The posts stay intact.
+introductions:
+  CS231n Softmax 分类器与交叉熵梯度（1）: 从一张变量形状表出发，推一遍交叉熵的梯度，再用 NumPy 写出向量化版本。
+  大二被预制进课题组打工是什么体验（3）: 退出课题组以后，再回头看大二这段做科研的日子。
+  CF2074EFG: CF2074 的 E、F、G 三道题解，从生成随机数的几行代码写起。
+  论文阅读：MultimodalHD: 当不同设备采集到不同的传感器数据，超维计算能怎样处理这些时间序列？
+  论文阅读与复现：FedMultimodal：A Benchmark For Multimodal Federated Learning: 拆开一个多模态联邦学习基准，看数据怎样划分、特征如何融合，以及噪声带来的影响。
+  ActivityWatch自动化时间记录体系: 每切换一次任务就得手动计时，很难坚持。试着让电脑自己记下一天的轨迹。
+  oj_dashboard——聚合Codeforces、atcoder、leetcode提交记录形成热力图的工具: 在不同的 OJ 上刷题，也想留下一张完整的提交热力图。
+  大二被预制进学校课题组打工是什么体验（2）: 从一门课的作业到寒假的科研任务，记录初学计算机视觉的过程。
+  大二被预制进学校课题组打工是什么体验(1): 打完 ICPC 回来，摆在面前的选择有科研、实习和绩点。

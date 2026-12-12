@@ -31,7 +31,7 @@
   const canonicalUrl = page.path
     ? full_url_for(page.path).replace(/index\.html$/, '')
     : config.url;
-  let ogImage = '';
+  let ogImage = is_home() && page.current === 1 ? full_url_for('art/open-book.webp') : '';
   if ((is_post() || is_page()) && page.content) {
     const imgMatch = page.content.match(/<img[^>]+src="([^"]+)"/);
     // Post asset paths already include the Pages subdirectory.
@@ -56,7 +56,7 @@
   const currentPath = url_for(page.path || '/').replace(/index\.html$/, '');
   const isCurrentNav = (target) => {
     const t = url_for(target);
-    if (t === url_for('/')) return currentPath === t;
+    if (t === url_for('/')) return is_home();
     return currentPath === t || currentPath.startsWith(t.replace(/\/$/, '') + '/');
   };
 %>
@@ -75,16 +75,21 @@
         : (media.matches ? 'dark' : 'light');
       var root = document.documentElement;
       root.setAttribute('data-theme', theme);
-      if (!stored && media.addEventListener) {
+      try {
+        var size = localStorage.getItem('ink-size');
+        if (size === 'small' || size === 'large') root.dataset.size = size;
+      } catch (e) {}
+      if (media.addEventListener) {
         media.addEventListener('change', function (event) {
+          try { if (localStorage.getItem('ink-theme')) return; } catch (e) {}
           root.setAttribute('data-theme', event.matches ? 'dark' : 'light');
           var meta = document.getElementById('meta-theme-color');
-          if (meta) meta.content = event.matches ? '#141519' : '#f6f5f2';
+          if (meta) meta.content = event.matches ? '#1c1b19' : '#faf8f1';
         });
       }
       document.addEventListener('DOMContentLoaded', function () {
         var meta = document.getElementById('meta-theme-color');
-        if (meta && root.getAttribute('data-theme') === 'dark') meta.content = '#141519';
+        if (meta && root.getAttribute('data-theme') === 'dark') meta.content = '#1c1b19';
       });
     })();
   </script>
@@ -92,7 +97,7 @@
   <meta name="description" content="<%= metaDescription %>">
   <meta name="author" content="<%= config.author %>">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f5f2" id="meta-theme-color">
+  <meta name="theme-color" content="#faf8f1" id="meta-theme-color">
   <link rel="canonical" href="<%= canonicalUrl %>">
   <meta property="og:site_name" content="<%= config.title %>">
   <meta property="og:title" content="<%= pageTitle || config.title %>">
@@ -109,10 +114,7 @@
   <% if (is_post() && page.date) { %>
     <meta property="article:published_time" content="<%= date_xml(page.date) %>">
   <% } %>
-  <link rel="icon" href="<%= url_for('/images/favicon.ico') %>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="<%= url_for('art/plane.svg') %>">
   <% if (feedPath) { %>
     <link rel="alternate" type="application/atom+xml" title="<%= config.title %>" href="<%= url_for(feedPath) %>">
   <% } %>
@@ -124,32 +126,31 @@
 <body class="site-shell">
   <a class="skip-link" href="#main">跳到正文</a>
 
-  <div class="ambient-background" aria-hidden="true">
-    <span class="ambient-glow ambient-glow--pointer"></span>
-    <span class="ambient-glow ambient-glow--blue"></span>
-    <span class="ambient-glow ambient-glow--warm"></span>
-  </div>
-
   <header class="site-header">
     <div class="container header-inner">
-      <a class="site-title" href="<%= url_for('/') %>"><%= config.title %></a>
+      <a class="site-title" href="<%= url_for('/') %>"><%= config.title %><img src="<%= url_for('art/plane.svg') %>" width="34" height="23" alt=""></a>
       <div class="header-tools">
         <nav class="site-nav" aria-label="主导航">
           <% Object.keys(theme.menu || {}).forEach(function(label) { %>
             <a href="<%= url_for(theme.menu[label]) %>"<%- isCurrentNav(theme.menu[label]) ? ' aria-current="page"' : '' %>><%= label %></a>
           <% }); %>
         </nav>
-        <button class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <button class="search-toggle" type="button" aria-label="搜索文章" title="搜索文章 (⌘ K / Ctrl K)" aria-haspopup="dialog" hidden>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
+          <kbd>⌘ K</kbd>
+        </button>
+        <button hidden class="theme-toggle" type="button" aria-label="切换深浅色模式" title="切换深浅色模式">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <circle cx="12" cy="12" r="4.4"></circle>
             <path d="M12 2.8v2.2M12 19v2.2M2.8 12h2.2M19 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"></path>
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"></path>
           </svg>
         </button>
       </div>
     </div>
+    <% if (is_post()) { %><div class="reading-progress" aria-hidden="true"></div><% } %>
   </header>
 
   <main class="container" id="main">
@@ -159,6 +160,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© <%= new Date().getFullYear() %> <%= config.author %></span>
+      <i><%= config.description %></i>
       <nav class="footer-links" aria-label="页脚链接">
         <% if (feedPath) { %>
           <a href="<%= url_for(feedPath) %>">RSS</a>
@@ -171,12 +173,13 @@
   </footer>
 
   <button class="back-top" type="button" aria-label="回到顶部" title="回到顶部" hidden>
-    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"></path>
     </svg>
   </button>
 
-  <script src="<%- url_for('js/ambient.js') + assetVersion %>"></script>
+  <%- partial('search', { assetVersion }) %>
+  <script defer src="<%- url_for('js/search.js') + assetVersion %>"></script>
   <script defer src="<%- url_for('js/main.js') + assetVersion %>"></script>
   <% if (needsMath) { %>
     <script defer src="<%- url_for('vendor/katex/katex.min.js') + assetVersion %>"></script>

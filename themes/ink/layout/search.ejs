@@ -1,0 +1,10 @@
+<dialog class="search" aria-label="站内搜索" data-index="<%= url_for('search.json') + assetVersion %>">
+  <div class="search-bar">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
+    <input type="search" aria-label="搜索标题或正文" placeholder="搜索标题或正文" autocomplete="off" maxlength="160" autofocus>
+    <button type="button" class="close" aria-label="关闭搜索">关闭</button>
+  </div>
+  <p class="search-status" role="status"></p>
+  <ol class="results" aria-label="搜索结果"></ol>
+  <footer><span>↑ ↓ 选择　↵ 阅读　Esc 关闭</span><a href="<%= url_for('archives/') %>">浏览归档 ↗</a></footer>
+</dialog>

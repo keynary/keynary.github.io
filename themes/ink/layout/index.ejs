@@ -1,45 +1,78 @@
-<% if (is_home() && (!page.current || page.current === 1) && config.description) { %>
-  <section class="home-hero">
-    <h1 class="visually-hidden"><%= config.title %></h1>
-    <p class="hero-line"><%= config.description %></p>
-  </section>
+<%
+  const stem = post => post.source.replace(/^_posts\//, '').replace(/\.md$/, '');
+  const posts = page.posts.toArray();
+  const all = new Map(site.posts.toArray().map(post => [stem(post), post]));
+  const cover = page.current === 1 && theme.cover && posts.find(p => stem(p) === theme.cover.post);
+  const topics = Object.entries(theme.topics || {}).map(([name, keys]) =>
+    [name, keys.map(key => all.get(key)).filter(Boolean)]).filter(([, articles]) => articles.length);
+%>
+<% if (cover) { %>
+  <article class="cover">
+    <div class="cover-text">
+      <div class="cover-label">
+        <svg width="13" height="18" viewBox="0 0 13 18" fill="currentColor" aria-hidden="true"><path d="M0 0h13v18l-6.5-4L0 18z"/></svg>
+        卷首随笔
+        <time datetime="<%= date_xml(cover.date) %>"><%= date(cover.date, 'YYYY.MM.DD') %></time>
+      </div>
+      <h1><a href="<%= url_for(cover.path) %>"><%= cover.title %></a></h1>
+      <p><%= theme.cover.quote %></p>
+      <div class="cover-action">
+        <span class="read-on">阅读全文 <svg width="25" height="16" viewBox="0 0 25 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="M0 8h24m-7-7 7 7-7 7"/></svg></span>
+        <span>约 <%= reading_time(cover) %> 分钟</span>
+      </div>
+    </div>
+    <img class="cover-art" src="<%= url_for('art/open-book.webp') %>" alt="书页间的校园和写字的少年，稿纸在朱红的太阳下飞成一架纸飞机" width="1536" height="1024" fetchpriority="high">
+  </article>
+<% } else { %>
+  <header class="page-header"><h1>文章</h1><p>第 <%= page.current %> 页，共 <%= page.total %> 页</p></header>
 <% } %>
 
-<section class="post-list" aria-label="文章列表">
-  <% page.posts.each(function(post) { %>
-    <article class="post-list-item">
-      <div class="item-meta">
-        <time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
-        <% if (post.categories && post.categories.length) { %>
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <a class="item-category" href="<%= url_for(post.categories.first().path) %>"><%= post.categories.first().name %></a>
-        <% } %>
-        <%
-          const charCount = strip_html(post.content || '').replace(/\s/g, '').length;
-        %>
-        <% if (charCount > 0) { %>
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span><%= charCount >= 1000 ? (charCount / 1000).toFixed(1) + 'k' : charCount %> 字</span>
-        <% } %>
-      </div>
-      <h2>
-        <a href="<%= url_for(post.path) %>"><%= post.title || '无题' %></a>
-      </h2>
-      <%
-        const summary = strip_html(post.excerpt || post.content || '')
-          .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2')
-          .replace(/\[\[([^\]]+)\]\]/g, '$1')
-          .replace(/\[!\w+\][+-]?\s*/g, '')
-          .replace(/\s+/g, ' ')
-          .trim();
-      %>
-      <% if (summary) { %>
-        <p><%= truncate(summary, { length: 150 }) %></p>
-      <% } %>
-    </article>
-  <% }); %>
-</section>
+<div class="contents">
+  <section class="post-list" aria-labelledby="latest">
+    <header class="section-title">
+      <h2 id="latest"><%= page.current > 1 ? '往期文章' : '最近文章' %></h2>
+      <a class="topic-jump" href="#picks">专题选读 ↓</a>
+      <a class="archive-link" href="<%= url_for('archives/') %>">全部 <%= all.size %> 篇 <span aria-hidden="true">↗</span></a>
+    </header>
+    <% posts.filter(post => post !== cover).forEach(function(post) { %>
+      <article class="post-list-item">
+        <div class="item-meta">
+          <time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY.MM.DD') %></time>
+          <span><%= reading_time(post) %> 分钟</span>
+          <% if (post.categories.length) { %><span><a href="<%= url_for(post.categories.first().path) %>"><%= post.categories.first().name %></a></span><% } %>
+        </div>
+        <h3><a href="<%= url_for(post.path) %>"><%- print_title(post.title) %></a></h3>
+        <% const intro = (theme.introductions || {})[stem(post)] || teaser(post); %>
+        <% if (intro) { %><p><%= intro %></p><% } %>
+      </article>
+    <% }); %>
+    <nav class="pagination" aria-label="分页">
+      <%- paginator({ prev_text: '←', next_text: '→', mid_size: 1, end_size: 1 }) %>
+    </nav>
+  </section>
 
-<nav class="pagination" aria-label="分页">
-  <%- paginator({ prev_text: '←', next_text: '→' }) %>
-</nav>
+  <aside class="topics" aria-labelledby="picks">
+    <header class="section-title">
+      <h2 id="picks">专题选读</h2>
+      <svg width="27" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M14 6Q8 2 2 4v15q6-2 12 2 6-4 12-2V4q-6-2-12 2v15M18 13V3l4-1v10l-2-1z"/></svg>
+    </header>
+    <% topics.forEach(function([name, articles], index) { %>
+      <details class="topic">
+        <summary>
+          <i aria-hidden="true"><%= String(index + 1).padStart(2, '0') %></i>
+          <strong><%= name %></strong>
+          <small><%= articles.length %> 篇</small>
+        </summary>
+        <ol>
+          <% articles.forEach(function(post) { %>
+            <li><a href="<%= url_for(post.path) %>"><%= post.title %></a></li>
+          <% }); %>
+        </ol>
+      </details>
+    <% }); %>
+    <button class="shuffle" type="button" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2c5 0 8 14 13 14h3m-3-3 3 3-3 3M3 19h2c5 0 8-14 13-14h3m-3-3 3 3-3 3"/></svg>
+      随手翻一篇
+    </button>
+  </aside>
+</div>

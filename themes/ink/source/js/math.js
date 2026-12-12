@@ -15,6 +15,18 @@
     }
   };
 
+  // Some imported shape tables use bare TeX for matrix dimensions.
+  scope.querySelectorAll('td').forEach(cell => {
+    if (cell.childElementCount) return;
+    const tex = cell.textContent.trim();
+    if (!/^[A-Za-z0-9]+\s*\\times\s*[A-Za-z0-9]+$/.test(tex)) return;
+    const span = document.createElement('span');
+    if (render(tex, span, false)) {
+      cell.classList.add('math-shape');
+      cell.replaceChildren(span);
+    }
+  });
+
   /* ---- display math: whole paragraphs fenced by $$ ---- */
   scope.querySelectorAll('p').forEach((p) => {
     if (p.querySelector('img, pre, .katex')) return;
