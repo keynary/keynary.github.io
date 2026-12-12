@@ -104,7 +104,17 @@ const attributePattern = /\b(?:href|src)=(?:"([^"]+)"|'([^']+)')/g;
 for (const htmlPath of htmlFiles) {
   const html = fs.readFileSync(htmlPath, 'utf8');
   const relative = path.relative(publicRoot, htmlPath).split(path.sep).join('/');
-  const expected = new URL(relative.replace(/(^|\/)index\.html$/, '$1'), site);
+  const legacy = 'stoic-yang.github.io/';
+  const isRedirect = site.pathname === '/' && relative.startsWith(legacy);
+  const destination = isRedirect ? relative.slice(legacy.length) : relative;
+  const expected = new URL(destination.replace(/(^|\/)index\.html$/, '$1'), site);
+  if (isRedirect && !html.includes('content="0;url=' + expected.pathname.replace(/&/g, '&amp;') + '"')) {
+    problems.push(relative + ' 缺少指向原文的跳转');
+  }
+  if (site.pathname === '/' && !isRedirect && path.basename(relative) === 'index.html' &&
+      !fs.existsSync(path.join(publicRoot, legacy, relative))) {
+    problems.push(relative + ' 缺少旧项目路径的兼容入口');
+  }
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   if (!canonical || decodeURI(canonical) !== decodeURI(expected.href)) {
     problems.push(relative + ' 的规范链接与发布地址不一致 ' + canonical);
